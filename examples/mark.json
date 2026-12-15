@@ -1,0 +1,22 @@
+{
+  "title":"折光 M", "art":"@ink", "width":1080, "height":1080,
+  "fps":24, "frames":96, "loop":false, "seed":639,
+  "palette":["#FAF2DF","#1D2544","#E84E32","#F89447","#30A69B","#F6BF54"],
+  "pen":{"weight":1,"noise":0,"ease":"original","tip":true},
+  "shots":[{"from":0,"to":23,"label":"起笔"},{"from":23,"to":54,"label":"折光"},{"from":54,"to":76,"label":"落印"},{"from":76,"to":96,"label":"留白"}],
+  "strokes":[
+    {"id":"west-arc","d":"M146 540A394 394 0 0 1 934 540","start":0,"end":42,"color":1,"width":3,"tip":false},
+    {"id":"east-arc","d":"M934 540A394 394 0 0 1 146 540","start":1,"end":43,"color":1,"width":3,"tip":false},
+    {"id":"eclipse","d":"M540 164A376 376 0 0 1 916 540 M540 916A376 376 0 0 1 164 540","start":9,"end":55,"width":10,"color":3,"reverse":true,"tip":false},
+    {"id":"m-outer","d":"M257 645V465 C257 309 420 277 495 425 L540 513 L585 425 C660 277 823 309 823 465 V645","start":3,"end":50,"width":35,"color":1},
+    {"id":"m-coral","d":"M308 670 V465 C308 361 403 345 451 450 L517 582 Q540 623 563 582 L629 450 C677 345 772 361 772 465 V670","start":10,"end":57,"width":33,"color":2},
+    {"id":"m-amber","d":"M358 694 V465 C358 424 386 409 407 475 L475 609 Q540 712 605 609 L673 475 C694 409 722 424 722 465 V694","start":16,"end":63,"width":31,"color":3},
+    {"id":"m-wave","d":"M406 677 V576 L442 645 Q540 769 638 645 L674 576 V677","start":31,"end":68,"width":28,"color":4},
+    {"id":"star","d":"M540 230 Q542 290 591 305 Q542 320 540 380 Q538 320 489 305 Q538 290 540 230 Z","start":40,"end":62,"width":10,"color":2},
+    {"id":"star-ray","d":"M462 305h-33 M618 305h33","start":49,"end":62,"width":7,"color":5},
+    {"id":"word-m","d":"M395 815V758L418 790L441 758V815","start":53,"end":65,"width":10,"color":1,"ease":"linear"},
+    {"id":"word-e","d":"M521 758H485V815H521 M485 786H515","start":58,"end":68,"width":10,"color":1,"ease":"linear"},
+    {"id":"word-l","d":"M564 758V815H598","start":62,"end":71,"width":10,"color":1},
+    {"id":"word-o","d":"M659 757A27 29 0 1 1 659 815 A27 29 0 1 1 659 757Z","start":65,"end":75,"width":10,"color":1}
+  ]
+}

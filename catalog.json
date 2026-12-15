@@ -2,12 +2,15 @@
   "name":"Melo Studio",
   "skills":[
     {"id":"melo-storyboard","name":"分镜策划","tag":"STORY","command":"plan examples/winter.json","prompt":"把我的主题拆成一组镜头，先定焦点、画幅、节拍和交接帧，再输出可校验的 scene.json。"},
-    {"id":"melo-vector","name":"矢量绘图","tag":"VECTOR","command":"still examples/winter.json --frame 48","prompt":"把主题做成带命名图层的原创矢量插画，保留可编辑 SVG，并导出等尺寸 PNG。"},
-    {"id":"melo-motion","name":"时间设计","tag":"MOTION","command":"frames examples/winter.json --count 12","prompt":"让插画形成可重复采样的循环动画，固定种子，检查首尾和相邻帧，生成可拖动时间轴的预览。"},
+    {"id":"melo-vector","name":"矢量绘图","tag":"VECTOR","command":"still examples/seal.json --frame 132","prompt":"把主题做成带命名图层的原创矢量插画，保留可编辑 SVG，并导出等尺寸 PNG。"},
+    {"id":"melo-motion","name":"时间设计","tag":"MOTION","command":"trace examples/mark.json --frame 48","prompt":"将我的标志拆为按距离生长的多笔路径，保留抬笔与停顿，用固定种子生成笔触，输出逐帧可定位的动画。"},
     {"id":"melo-video","name":"视频导出","tag":"VIDEO","command":"movie examples/winter.json","prompt":"按照项目帧率输出 H.264 MP4，优先保留构图和节拍，未指定配乐时保持无声。"},
     {"id":"melo-review","name":"成片验收","tag":"PROOF","command":"check","prompt":"核查成片实际解码帧数、时长、音轨和首尾变化，生成九宫格并区分实测与未确认项。"}
   ],
   "references":[
+    {"name":"svgpath","url":"https://github.com/fontello/svgpath","use":"local-dependency","scope":"MIT，离线预编译 SVG d 路径为绝对坐标和贝塞尔段，不引入浏览器依赖。"},
+    {"name":"SVG Strokes","url":"https://svgwg.org/specs/strokes/","use":"research-only","scope":"子路径的虚线独立起算；创作库采用分笔长度采样，不用 CSS 虚线模拟整条笔顺。"},
+    {"name":"Perfect Freehand","url":"https://github.com/steveruizok/perfect-freehand","use":"research-only","scope":"将来需要压感和变宽笔锋时再评估，不默认安装。"},
     {"name":"resvg-js","url":"https://github.com/thx/resvg-js","use":"local-dependency","scope":"静态 SVG 解码为 PNG，MPL-2.0"},
     {"name":"pngjs","url":"https://github.com/pngjs/pngjs","use":"local-dependency","scope":"PNG 解码、透明通道和逐像素核对，MIT"},
     {"name":"FFmpeg / FFprobe","url":"https://ffmpeg.org/legal.html","use":"local-dependency","scope":"按平台独立运行，创建与验证 MP4；实际许可随二进制编译选项而异，不随源码包分发二进制。"},

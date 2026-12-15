@@ -14,7 +14,8 @@ if not re.fullmatch(r'\d+\.\d+\.\d+',meta['version']):
     raise ValueError('Invalid version')
 files = ['.gitignore','catalog.json','package.json','package-lock.json','studio.mjs','tools/test.mjs','tools/bundle.py',
          'examples/winter.mjs','examples/winter.json','examples/orbit.mjs','examples/orbit.json',
-         'lib/registry.mjs','lib/scene.mjs','lib/preview.mjs','lib/media.mjs']
+         'examples/seal.json','examples/seal.mjs','examples/mark.json',
+         'lib/ink.mjs','lib/sketch.mjs','lib/registry.mjs','lib/scene.mjs','lib/preview.mjs','lib/media.mjs']
 for skill in catalog['skills']:
     if not re.fullmatch('melo-[a-z0-9-]+',skill['id']):
         raise ValueError('Invalid skill ID')
