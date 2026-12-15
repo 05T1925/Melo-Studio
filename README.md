@@ -6,7 +6,7 @@
 
 [快速开始](#快速开始) · [选择示例](#选择示例) · [创作流程](#创作流程) · [技能索引](#技能索引) · [开发路线](#开发路线) · [开发与版本交接规范](AGENTS.md)
 
-> 以下示例以 [v1.3.0](https://github.com/05T1925/Melo-Studio/tree/v1.3.0) 为基准。放映室默认展示《星潮鲸歌》的聚合姿态，按「播放」从球面开始。切到《冬日有光》可编辑文字，导演台只做交付规划。
+> 以下示例以 [v1.4.0](https://github.com/05T1925/Melo-Studio/tree/v1.4.0) 为基准。放映室打开《流萤蝶影》的中段海报。按「播放」从球面开始，选一个机位试试追光。原有六套示例仍可使用，导演台只做交付规划。
 
 ## 快速开始
 
@@ -26,10 +26,11 @@ node studio.mjs preview
 
 ## 选择示例
 
-六套示例均为 24 fps。单击作品名可查看原始场景配置。
+七套示例均为 24 fps。单击作品名可查看原始场景配置。
 
 | 示例 | 画幅与时长 | 适合从这里开始 |
 | --- | --- | --- |
+| [流萤蝶影](examples/halo.json) | 1280 × 720 · 9 秒 | 粒子聚成蝴蝶，追光从左翼越过蝶身移至右翼。可编辑机位、焦点与横竖画幅 |
 | [星潮鲸歌](examples/nova.json) | 1280 × 720 · 8 秒 | 从球面聚合为 18 段鲸形星图，编辑纵深、圈数和关键帧，再回到起点 |
 | [冬日有光](examples/letter.json) | 1280 × 720 · 7 秒 | 改中文文案、拖动缓动控制点，安排题记、标题、寄语和落款 |
 | [冬夜邮戳](examples/seal.json) | 1280 × 720 · 6 秒 | 将逐笔线稿叠加在程序化背景上，最后停在完整构图 |
@@ -68,16 +69,30 @@ node studio.mjs particleize examples/mark.json --stroke m-outer --points 320
 
 编译时用 [KDBush](https://github.com/mourner/kdbush) 查询候选邻居，再按三维距离限制每个点最多三条边。球面布点参考 [Spherical Fibonacci Mapping](https://doi.org/10.1145/2816795.2818131) 的正向点集思想；不依赖上一帧积分。Vibe Motion 的鱼群与克拉尼工程用于方法对照，未分发其素材和实现。
 
-### 按帧取景
+### 按帧取景与局部追光
 
-在 `@particles` 配方顶层添加下列 `lens` 字段（以 192 帧的 `nova` 副本为例），再运行 `node studio.mjs lens work/whale/scene.json --frame 96` 查看姿态、焦点像素坐标与粒子中心的取景余量。负余量表示有点出框，不代表画面一定有误；该检查不包括光晕、星芒和文本。
+```sh
+node studio.mjs new firefly --template halo
+node studio.mjs preview work/firefly/scene.json
+node studio.mjs lens work/firefly/scene.json --frame 108
+node studio.mjs lens work/firefly/scene.json --scan
+node studio.mjs movie work/firefly/scene.json
+```
+
+在「镜头与光影」选择 F 84、108 或 143，改变取景位置、倍率或旋角，按「应用机位」。用「在画面上选焦点」后单击画面，按当前机位和焦深反算位置，也可直接填 X/Y/Z。Esc 退出选点。点击光影对照按钮只关掉本次新增的追光、离焦，不关闭原粒子自发光。**导出按当时画面状态保存**，需要光效请先恢复，再将下载的新配方路径传给 `movie`。原作不会自动改写。
+
+`lens.format` 可选 `native`、`landscape`、`portrait`、`square`，保留原始设计坐标，以短边为单位重新取景。方形用原短边；横竖互换长短边，不能把正方形原稿变成长方形。外部文字图层需单独排版，只接受原画幅。`lens.light` 的 `glow` 和 `aperture` 均为 0–1，`spread` 为短边的 0.04–0.5。离焦按点与焦平面的距离绘制柔斑，是矢量近似，不是光学景深或全屏 HDR Bloom。
+
+`--scan` 按帧检查粒子中心和焦点，报告最小余量与最紧帧、焦点最大步长和循环接缝。负余量表示有点出框，不代表画面一定有误；该检查不包括光晕、星芒和文本。改画幅后重新运行，不要拿横屏检查代替竖屏。
+
+也可以给 192 帧的 `nova` 副本在顶层合并以下字段：
 
 ```json
-"lens": {"ease":"smooth", "keys":[
+{"lens": {"ease":"smooth", "keys":[
   {"frame":0,   "pan":[0,0],       "zoom":1,    "roll":0, "focus":[0,0,0.25], "bend":0.25},
   {"frame":96,  "pan":[0.04,0.04], "zoom":1.08, "roll":2, "focus":[0.2,0,0]},
   {"frame":192, "pan":[0,0],       "zoom":1,    "roll":0, "focus":[0,0,0.25]}
-]}
+]}}
 ```
 
 `pan` 和 `focus` 使用粒子空间的短边单位，`roll` 为逆时针角度，`bend` 是前往下一站时相对弦长的有符号弧高。平移按弧长重新采样，缩放按比例插值；`smooth` 在站点减速，`linear` 适用于分段等弧长检查。焦点与取景中心独立。循环首尾姿态相同，最后一键是未输出的 `frames`；非循环最后一键是 `frames-1`。镜头不改写 `cloud` 的三维坐标，也不移动屏幕上的文字。
@@ -156,7 +171,7 @@ Skill 说明如何做创作判断，CLI 负责可重复的计算。可以直接�
 | [melo-director](skills/melo-director/SKILL.md) | 已有素材要交付哪些产物、共用哪些步骤？ | `route`、`sources` |
 | [melo-storyboard](skills/melo-storyboard/SKILL.md) | 每个镜头的主动作是什么，何时交接？ | `new`、`plan` |
 | [melo-vector](skills/melo-vector/SKILL.md) | 如何保留可编辑图层，选哪一帧做海报？ | `still` |
-| [melo-motion](skills/melo-motion/SKILL.md) | 如何安排笔序、停顿、跟随和循环？ | `trace`、`anchors`、`board`、`preview` |
+| [melo-motion](skills/melo-motion/SKILL.md) | 如何安排笔序、停顿、跟随、运镜、光影与循环？ | `trace`、`anchors`、`cloud`、`lens`、`preview` |
 | [melo-video](skills/melo-video/SKILL.md) | 从场景还是已有帧编码，是否保留透明通道？ | `frames`、`movie`、`encode` |
 | [melo-review](skills/melo-review/SKILL.md) | 实际成片是否符合交付规格？ | `probe`、`sheet`、`diff`、`blink` |
 
@@ -174,6 +189,7 @@ Skill 说明如何做创作判断，CLI 负责可重复的计算。可以直接�
 | [skills/](skills/) · [examples/](examples/) | 专业技能说明与可复用场景 |
 | [lib/scene.mjs](lib/scene.mjs) · [lib/ink.mjs](lib/ink.mjs) | 场景校验、固定帧绘制、路径弧长采样 |
 | [lib/preview.mjs](lib/preview.mjs) · [lib/sketch.mjs](lib/sketch.mjs) | 离线放映室与手绘板 |
+| [lib/lens.mjs](lib/lens.mjs) · [lib/lens-panel.mjs](lib/lens-panel.mjs) | 按弧长取景、焦点投影、画幅检查和机位编辑 |
 | [lib/particles.mjs](lib/particles.mjs) · [lib/particle-panel.mjs](lib/particle-panel.mjs) | 空间点集、近邻编译、逐帧求值和离线控制面板 |
 | [lib/media.mjs](lib/media.mjs) · [lib/registry.mjs](lib/registry.mjs) | 编码与解码验证、环境检查、项目级部署 |
 | `work/` · `outputs/` | 本地作品源文件与每次导出的结果，均不纳入 Git；重要作品请另行备份 |
@@ -197,7 +213,8 @@ python3 -B tools/bundle.py # 可选：用 Python 3 生成可迁移源码包
 | 已发布 · [v1.1.0](https://github.com/05T1925/Melo-Studio/tree/v1.1.0) | 加入手绘回放、逐笔描线、路径追踪与粒子锚点导出。 |
 | 已发布 · [v1.2.0](https://github.com/05T1925/Melo-Studio/tree/v1.2.0) | 加入导演编排、多文件技能部署与核验、动态中文、参考库、渐入彩色与同帧和序列审片。 |
 | 已发布 · [v1.3.0](https://github.com/05T1925/Melo-Studio/tree/v1.3.0) | 空间粒子、静态近邻、可寻址聚散、笔画转场景、离线调参与原创示例《星潮鲸歌》。 |
-| 下一阶段 · v1.4 | 先复检 v1.3；计划研究镜头弧长、焦点交接、局部光影与时序稳定性。 |
-| 后续探索 | 自然环境与生成艺术、高级笔锋与形变、声音设计、多镜头剪辑与跨媒介审片。 |
+| 已发布 · [v1.4.0](https://github.com/05T1925/Melo-Studio/tree/v1.4.0) | 弧长运镜、焦点交接、局部追光、离焦柔化、多画幅与全片取景检查。 |
+| 下一阶段 · v1.5 | 先复检 v1.4，再推进自然环境与生成艺术，优先验证可循环噪声和风场。 |
+| 后续探索 | 高级笔锋与形变、声音设计、多镜头剪辑与跨媒介审片。 |
 
 长期的分工是：**创作方法写进技能，通用算法放进工具，风格保存为配方，项目特有的交互和素材留在原项目。**

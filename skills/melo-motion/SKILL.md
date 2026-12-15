@@ -6,6 +6,12 @@ agent_created: true
 
 # 时间设计 · 固定帧
 
+## 取景与追光（v1.4）
+
+在套件根用 `node studio.mjs new firefly --template halo` 建独立配方。先定构图，再调光。`@particles` 可加 `lens`；用 2–32 个递增的 `keys`。每键含 frame、pan 两维、zoom（0.2–4）、roll（±180 度）和 focus 三维；可加 bend（±1）改变到下一站的弧高。取景与焦点 XY 用短边单位，范围 ±2，焦深 Z 为 ±0.8。循环最后一键为 frames，姿态与第一键相同；非循环为 frames−1。`smooth` 到站减速，`linear` 段内近似等弧长。不要用第二个时钟追赶焦点。
+
+在预览中选择机位调整取景，点「应用机位」；点选画面以已应用的焦深定位，也可键盘填数。聚光强度与离焦柔化为 0–1，光域半径是短边的 0.04–0.5。光影对照会影响导出，结束对照再保存。横、竖、方只改取景，不拉伸点阵；含文字图层的作品保留原画幅。用 `node studio.mjs lens examples/halo.json --scan` 检查，复看最紧帧和接缝。新参数仅作用于镜头母版，不影响已有模板。
+
 ## 空间粒子（v1.3）
 
 - 在套件根用 `node studio.mjs new starlight --template nova` 创建独立母版。或用 `node studio.mjs particleize examples/mark.json --stroke m-outer --points 320` 取一笔，按返回路径重新预览；仅使用设计线，不读取外部绘图函数的位移、笔刷和背景。保留每个抬笔段及开闭状态，核对原画布与色板。
