@@ -68,6 +68,20 @@ node studio.mjs particleize examples/mark.json --stroke m-outer --points 320
 
 编译时用 [KDBush](https://github.com/mourner/kdbush) 查询候选邻居，再按三维距离限制每个点最多三条边。球面布点参考 [Spherical Fibonacci Mapping](https://doi.org/10.1145/2816795.2818131) 的正向点集思想；不依赖上一帧积分。Vibe Motion 的鱼群与克拉尼工程用于方法对照，未分发其素材和实现。
 
+### 按帧取景
+
+在 `@particles` 配方顶层添加下列 `lens` 字段（以 192 帧的 `nova` 副本为例），再运行 `node studio.mjs lens work/whale/scene.json --frame 96` 查看姿态、焦点像素坐标与粒子中心的取景余量。负余量表示有点出框，不代表画面一定有误；该检查不包括光晕、星芒和文本。
+
+```json
+"lens": {"ease":"smooth", "keys":[
+  {"frame":0,   "pan":[0,0],       "zoom":1,    "roll":0, "focus":[0,0,0.25], "bend":0.25},
+  {"frame":96,  "pan":[0.04,0.04], "zoom":1.08, "roll":2, "focus":[0.2,0,0]},
+  {"frame":192, "pan":[0,0],       "zoom":1,    "roll":0, "focus":[0,0,0.25]}
+]}
+```
+
+`pan` 和 `focus` 使用粒子空间的短边单位，`roll` 为逆时针角度，`bend` 是前往下一站时相对弦长的有符号弧高。平移按弧长重新采样，缩放按比例插值；`smooth` 在站点减速，`linear` 适用于分段等弧长检查。焦点与取景中心独立。循环首尾姿态相同，最后一键是未输出的 `frames`；非循环最后一键是 `frames-1`。镜头不改写 `cloud` 的三维坐标，也不移动屏幕上的文字。
+
 ### 查上游与审片
 
 ```sh
