@@ -1,0 +1,20 @@
+{
+  "name": "melo-creative-skills",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "个人创作技能库：分镜、SVG、时间轴、编码与交付验收。",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tools/test.mjs",
+    "check": "node studio.mjs check",
+    "preview": "node studio.mjs preview",
+    "deploy": "node studio.mjs deploy"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "@ffprobe-installer/ffprobe": "2.1.2",
+    "@resvg/resvg-js": "2.6.2",
+    "pngjs": "7.0.0"
+  }
+}

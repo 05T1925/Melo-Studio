@@ -1,0 +1,20 @@
+{
+  "name":"Melo Studio",
+  "skills":[
+    {"id":"melo-storyboard","name":"分镜策划","tag":"STORY","command":"plan examples/winter.json","prompt":"把我的主题拆成一组镜头，先定焦点、画幅、节拍和交接帧，再输出可校验的 scene.json。"},
+    {"id":"melo-vector","name":"矢量绘图","tag":"VECTOR","command":"still examples/winter.json --frame 48","prompt":"把主题做成带命名图层的原创矢量插画，保留可编辑 SVG，并导出等尺寸 PNG。"},
+    {"id":"melo-motion","name":"时间设计","tag":"MOTION","command":"frames examples/winter.json --count 12","prompt":"让插画形成可重复采样的循环动画，固定种子，检查首尾和相邻帧，生成可拖动时间轴的预览。"},
+    {"id":"melo-video","name":"视频导出","tag":"VIDEO","command":"movie examples/winter.json","prompt":"按照项目帧率输出 H.264 MP4，优先保留构图和节拍，未指定配乐时保持无声。"},
+    {"id":"melo-review","name":"成片验收","tag":"PROOF","command":"check","prompt":"核查成片实际解码帧数、时长、音轨和首尾变化，生成九宫格并区分实测与未确认项。"}
+  ],
+  "references":[
+    {"name":"resvg-js","url":"https://github.com/thx/resvg-js","use":"local-dependency","scope":"静态 SVG 解码为 PNG，MPL-2.0"},
+    {"name":"pngjs","url":"https://github.com/pngjs/pngjs","use":"local-dependency","scope":"PNG 解码、透明通道和逐像素核对，MIT"},
+    {"name":"FFmpeg / FFprobe","url":"https://ffmpeg.org/legal.html","use":"local-dependency","scope":"按平台独立运行，创建与验证 MP4；实际许可随二进制编译选项而异，不随源码包分发二进制。"},
+    {"name":"Pixel2Motion","url":"https://github.com/nolangz/pixel2motion","use":"research-only","scope":"标志矢量重构与动画验收，可选；没有复制代码或案例。"},
+    {"name":"Line Art Animation","url":"https://github.com/JDhruv14/line-art-animation","use":"research-only","scope":"线稿动画参考；不安装第三方插件。"},
+    {"name":"Motion Canvas","url":"https://github.com/motion-canvas/motion-canvas","use":"research-only","scope":"复杂教学分镜的备选方案。"},
+    {"name":"Mediabunny","url":"https://github.com/Vanilagy/mediabunny","use":"research-only","scope":"浏览器端编码备选，本版使用本地逐帧导出。"},
+    {"name":"SVGO","url":"https://github.com/svg/svgo","use":"research-only","scope":"如需压缩矢量图，先保护命名图层、渐变及动画引用。"}
+  ]
+}

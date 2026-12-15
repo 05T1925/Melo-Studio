@@ -1,0 +1,10 @@
+{
+  "title":"远山有信", "art":"winter.mjs", "width":1280, "height":720,
+  "fps":24, "frames":144, "loop":true, "seed":7321,
+  "palette":["#0B193A","#245786","#99DED9","#EBF6F2","#FFD395","#102A48"],
+  "shots":[
+    {"from":0,"to":48,"label":"月升 · 远山"},
+    {"from":48,"to":96,"label":"风过 · 帘幕"},
+    {"from":96,"to":144,"label":"归途 · 灯火"}
+  ]
+}

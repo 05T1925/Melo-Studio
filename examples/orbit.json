@@ -1,0 +1,10 @@
+{
+  "title":"潮汐唱片", "art":"orbit.mjs", "width":1080, "height":1080,
+  "fps":24, "frames":96, "loop":true, "seed":812,
+  "palette":["#241C39","#ED6144","#F7D9A6","#FFF6D9","#95BBA8","#58466C"],
+  "shots":[
+    {"from":0,"to":24,"label":"起拍 · 内环"},
+    {"from":24,"to":72,"label":"涨潮 · 外环"},
+    {"from":72,"to":96,"label":"回旋 · 归位"}
+  ]
+}
