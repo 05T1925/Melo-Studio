@@ -6,7 +6,7 @@
 
 [快速开始](#快速开始) · [选择示例](#选择示例) · [创作流程](#创作流程) · [技能索引](#技能索引) · [开发路线](#开发路线) · [开发与版本交接规范](AGENTS.md)
 
-> 以下示例以 [v1.2.0](https://github.com/05T1925/Melo-Studio/tree/v1.2.0) 为基准。先从放映室编辑文字、时间和色板；要做多种交付，用导演台编排，再选择实际要执行的导出。
+> 以下示例以 [v1.3.0](https://github.com/05T1925/Melo-Studio/tree/v1.3.0) 为基准。放映室默认展示《星潮鲸歌》的聚合姿态，按「播放」从球面开始。切到《冬日有光》可编辑文字，导演台只做交付规划。
 
 ## 快速开始
 
@@ -26,10 +26,11 @@ node studio.mjs preview
 
 ## 选择示例
 
-五套示例均为 24 fps。单击作品名可查看原始场景配置。
+六套示例均为 24 fps。单击作品名可查看原始场景配置。
 
 | 示例 | 画幅与时长 | 适合从这里开始 |
 | --- | --- | --- |
+| [星潮鲸歌](examples/nova.json) | 1280 × 720 · 8 秒 | 从球面聚合为 18 段鲸形星图，编辑纵深、圈数和关键帧，再回到起点 |
 | [冬日有光](examples/letter.json) | 1280 × 720 · 7 秒 | 改中文文案、拖动缓动控制点，安排题记、标题、寄语和落款 |
 | [冬夜邮戳](examples/seal.json) | 1280 × 720 · 6 秒 | 将逐笔线稿叠加在程序化背景上，最后停在完整构图 |
 | [折光 M](examples/mark.json) | 1080 × 1080 · 4 秒 | 只改 JSON 就能调整标志的笔序、颜色和缓动 |
@@ -51,7 +52,19 @@ node studio.mjs preview work/winter-card/scene.json
 
 ### 从笔画得到空间点阵
 
-在粒子开发分支可用 `node studio.mjs cloud examples/seal.json --stroke crown --points 256 --frame 72`。选择一笔，按弧长把采样点映射到三维球面；输出仅为可复现的单帧 `cloud.json`，不是视频。`positions[i]` 与 `anchors` 的同索引目标点对应。画面原点在中心，短边为 1，Y 向上，Z 向观察者。邻接在初始球面固定，禁止跨抬笔段。`edges` 是拓扑，不代表每条边每帧都可见。
+```sh
+node studio.mjs new whale --template nova
+node studio.mjs preview work/whale/scene.json
+node studio.mjs cloud work/whale/scene.json --frame 100
+node studio.mjs movie work/whale/scene.json
+node studio.mjs particleize examples/mark.json --stroke m-outer --points 320
+```
+
+`particleize` 只读作品的一笔，返回新 `scene.json` 的位置，不调用原绘图模块、不覆盖作品。新母版采用星空色板与循环节奏，不复刻旧画面的构图变换、笔刷或声音。可把返回的 `file` 传入 `preview`、`still`、`frames` 或 `movie`。使用透明 PNG 时设 `transparent: true`；H.264 需要不透明底。
+
+`@particles` 通过三维坐标计算每个点，再透视投影成分层 SVG。`particles.keys` 为开始、到达、离开和归球帧。打开「初始球面」调整半径和纵深；在中途帧调整旋转圈数；修改节拍后点击「应用节拍」并导出配方。改点数或种子后重新生成预览。不是 WebGL 实时物理模拟。具体范围见 [动效技能](skills/melo-motion/SKILL.md)。
+
+也可用 `node studio.mjs cloud examples/seal.json --stroke crown --points 256 --frame 72`。选择一笔，按弧长把采样点映射到三维球面；输出仅为可复现的单帧 `cloud.json`，不是视频。`positions[i]` 与 `anchors` 的同索引目标点对应。画面原点在中心，短边为 1，Y 向上，Z 向观察者。邻接在初始球面固定，禁止跨抬笔段。`edges` 是拓扑，不代表每条边每帧都可见。
 
 编译时用 [KDBush](https://github.com/mourner/kdbush) 查询候选邻居，再按三维距离限制每个点最多三条边。球面布点参考 [Spherical Fibonacci Mapping](https://doi.org/10.1145/2816795.2818131) 的正向点集思想；不依赖上一帧积分。Vibe Motion 的鱼群与克拉尼工程用于方法对照，未分发其素材和实现。
 
@@ -147,6 +160,7 @@ Skill 说明如何做创作判断，CLI 负责可重复的计算。可以直接�
 | [skills/](skills/) · [examples/](examples/) | 专业技能说明与可复用场景 |
 | [lib/scene.mjs](lib/scene.mjs) · [lib/ink.mjs](lib/ink.mjs) | 场景校验、固定帧绘制、路径弧长采样 |
 | [lib/preview.mjs](lib/preview.mjs) · [lib/sketch.mjs](lib/sketch.mjs) | 离线放映室与手绘板 |
+| [lib/particles.mjs](lib/particles.mjs) · [lib/particle-panel.mjs](lib/particle-panel.mjs) | 空间点集、近邻编译、逐帧求值和离线控制面板 |
 | [lib/media.mjs](lib/media.mjs) · [lib/registry.mjs](lib/registry.mjs) | 编码与解码验证、环境检查、项目级部署 |
 | `work/` · `outputs/` | 本地作品源文件与每次导出的结果，均不纳入 Git；重要作品请另行备份 |
 
@@ -168,6 +182,8 @@ python3 -B tools/bundle.py # 可选：用 Python 3 生成可迁移源码包
 | 已发布 · [v1.0.0](https://github.com/05T1925/Melo-Studio/tree/v1.0.0) | 建立分镜、矢量绘图、固定帧动画、视频导出和成片验收流程。 |
 | 已发布 · [v1.1.0](https://github.com/05T1925/Melo-Studio/tree/v1.1.0) | 加入手绘回放、逐笔描线、路径追踪与粒子锚点导出。 |
 | 已发布 · [v1.2.0](https://github.com/05T1925/Melo-Studio/tree/v1.2.0) | 加入导演编排、多文件技能部署与核验、动态中文、参考库、渐入彩色与同帧和序列审片。 |
-| 后续探索 | 从三维作品中提炼粒子、运镜与光影方法，逐步扩展字幕、声音设计和跨媒介审片。 |
+| 已发布 · [v1.3.0](https://github.com/05T1925/Melo-Studio/tree/v1.3.0) | 空间粒子、静态近邻、可寻址聚散、笔画转场景、离线调参与原创示例《星潮鲸歌》。 |
+| 下一阶段 · v1.4 | 先复检 v1.3；计划研究镜头弧长、焦点交接、局部光影与时序稳定性。 |
+| 后续探索 | 自然环境与生成艺术、高级笔锋与形变、声音设计、多镜头剪辑与跨媒介审片。 |
 
 长期的分工是：**创作方法写进技能，通用算法放进工具，风格保存为配方，项目特有的交互和素材留在原项目。**

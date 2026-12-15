@@ -5,7 +5,8 @@ import {root,catalog,check,deploy,descriptions,resultDir} from './lib/registry.m
 
 const [op='help',...argv]=process.argv.slice(2);
 const examples=['seal','mark','winter','orbit','letter'].map(n=>join(root,`examples/${n}.json`));
-const usage=`Melo Studio · 本地创作库 1.2
+const nova=join(root,'examples/nova.json');
+const usage=`Melo Studio · 本地创作库 1.3
 首次使用：从包根执行 npm ci --ignore-scripts --no-audit --no-fund --cache .cache/npm
 node studio.mjs 命令（作品路径相对于当前工作目录；默认示例为远山有信）
   list | skill 技能名 | sources | check     查技能、来源或环境
@@ -15,13 +16,14 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
   blink 帧目录 [--swing 30] [--motion 0.03] [--min-pixels N] [--radius 3]  定位低运动窗口中的短时亮度反转
   deploy [--update] [--dry-run|--verify]    预检或核验技能及资源，拒绝覆盖私改
   route list|demo|check|brief 文件.json      只规划；例如 route scene still preview movie
-  new 作品名 [--template orbit|mark|seal|winter|letter]  在 work/ 下创建场景，mark 和 letter 只需 JSON
+  new 作品名 [--template orbit|mark|seal|winter|letter|nova]  在 work/ 下创建场景，mark、letter 和 nova 只需 JSON
   timeline 场景.json [--frame 48]           查看图层关键帧和文字可读区间
   plan [场景.json]                          校验分镜与路径，不执行绘图模块
   trace 场景.json [--frame 0]               输出每笔长度、完成度及笔尖坐标
   anchors 场景.json --stroke 笔画名 [--points 24]  输出可供粒子系统使用的原始设计线坐标
-  cloud 场景.json --stroke 笔画名 [--points 256] [--frame 0]  输出单帧 XYZ、分段及固定星网
-  preview [场景.json] [--sources]            离线放映室与手绘板；--sources 打开参考库
+  cloud 场景.json [--stroke 笔画名] [--points 256] [--frame 0]  粒子母版默认原参数；其他配方需指定笔画
+  particleize 场景.json --stroke 笔画名 [--points 256]  只读取笔迹数据，另存可播放的空间粒子配方
+  preview [场景.json] [--sources]            离线放映室、粒子编辑和手绘板；--sources 打开参考库
   still [场景.json] [--frame 0]             可编辑 SVG 和无损 PNG
   board [场景.json]                        九格分镜预览
   frames [场景.json] [--from 0 --count 12]  连号 PNG
@@ -37,7 +39,7 @@ async function main(){
     const {cli}=await import('./skills/melo-director/scripts/plan.mjs');
     return cli(argv.length===1 && argv[0]==='check'?['check',root]:argv);
   }
-  const flags={preview:['sources'],deploy:['update','dry-run','verify'],new:['template'],anchors:['stroke','points'],cloud:['stroke','points','frame'],trace:['frame'],timeline:['frame'],movie:['from','count','audio'],frames:['from','count'],encode:['fps','audio'],still:['frame']}[op]??[];
+  const flags={preview:['sources'],deploy:['update','dry-run','verify'],new:['template'],anchors:['stroke','points'],cloud:['stroke','points','frame'],particleize:['stroke','points'],trace:['frame'],timeline:['frame'],movie:['from','count','audio'],frames:['from','count'],encode:['fps','audio'],still:['frame']}[op]??[];
   const {positionals:pos,values:v}=parseArgs({args:argv,allowPositionals:true,options:Object.fromEntries(flags.map(k=>[k,{type:['update','dry-run','verify','sources'].includes(k)?'boolean':'string'}]))});
   if(pos.length>1||(['check','deploy','list'].includes(op)&&pos.length))throw Error('多余位置参数，见 help');
   for(const k of ['fps','from','count','frame','points']) if(v[k]!==undefined){if(!/^\d+$/.test(v[k])||!Number.isSafeInteger(Number(v[k])))throw Error(`无效选项 ${k}`);v[k]=Number(v[k]);}
@@ -70,11 +72,24 @@ async function main(){
     return {title:s.title,frame,fps:s.fps,layers:s.layers.map(l=>({...types.sample(s,l,frame,false).view,keys:l.keys}))};
   }
   if(op==='trace')return trace(arg?src:examples[1],v.frame);
-  if(op==='cloud'){
-    if(!arg||!v.stroke)throw Error('需要场景路径与 --stroke 笔画名');
+  if(op==='cloud'||op==='particleize'){
+    if(!arg)throw Error('需要场景路径');
     const s=plan(src),frame=v.frame??0;frameRange(s,frame,1);
     const {compileCloud,sampleCloud,defaults}=await import('./lib/particles.mjs');
-    const config=defaults(v.stroke,v.points??256,s.frames),cloud=compileCloud(s,config);
+    const stroke=v.stroke??s.particles?.stroke;
+    if(!stroke)throw Error('需要 --stroke 笔画名');
+    const config=s.particles?{...s.particles,stroke,count:v.points??s.particles.count}:defaults(stroke,v.points??256,s.frames);
+    const cloud=s._cloud&&v.points===undefined&&stroke===s.particles.stroke?s._cloud:compileCloud(s,config);
+    if(op==='particleize'){
+      const [a,b,c]=config.keys;
+      const {width,height,fps,frames,seed}=s;
+      const {id,d,points,reverse,width:lineWidth}=s.strokes.find(x=>x.id===stroke);
+      const data={title:s.title+' · '+stroke,art:'@particles',width,height,fps,frames,seed,loop:true,poster:Math.floor((b+c)/2),palette:plan(nova).palette,
+        particles:config,strokes:[{id,d,points,reverse,width:lineWidth,color:3,start:a,end:b}],
+        shots:[{from:0,to:b,label:'聚拢'},{from:b,to:c+1,label:'定格'},{from:c+1,to:frames,label:'散开'}]};
+      const file=join(resultDir('particleize'),'scene.json');writeFileSync(file,JSON.stringify(data,null,2)+'\n',{flag:'wx'});
+      return {file,points:config.count,parts:cloud.subpaths.length,poster:data.poster};
+    }
     const {coords:positions,mix}=sampleCloud(cloud,config,frame,s.frames);
     const data={format:'melo-cloud/1',space:'centered; +Y up; +Z toward viewer; shorter side = 1',canvas:[s.width,s.height],seed:s.seed,fps:s.fps,frames:s.frames,config,frame,mix,positions,subpaths:cloud.subpaths,edges:cloud.edges};
     const file=join(resultDir('cloud'),'cloud.json');writeFileSync(file,JSON.stringify(data)+'\n',{flag:'wx'});
@@ -88,7 +103,7 @@ async function main(){
     writeFileSync(file,JSON.stringify(data,null,2)+'\n',{flag:'wx'});
     return {file,points:data.positions.length,parts:data.subpaths.length,space:data.space};
   }
-  if(op==='preview')return (await import('./lib/preview.mjs')).preview(await Promise.all((arg?[src]:[examples.at(-1),...examples.slice(0,-1)]).map(load)),v.sources);
+  if(op==='preview')return (await import('./lib/preview.mjs')).preview(await Promise.all((arg?[src]:[nova,examples.at(-1),...examples.slice(0,-1)]).map(load)),v.sources);
   if(!['still','board','frames','movie'].includes(op))throw Error(usage);
   const job=await load(src),{s,draw,sourceHash}=job;
   if(op==='board')return board(job,resultDir('board'));

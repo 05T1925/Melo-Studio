@@ -1,6 +1,6 @@
 {
   "name": "melo-creative-skills",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "type": "module",
   "description": "个人创作技能库：分镜、SVG、时间轴、编码与交付验收。",

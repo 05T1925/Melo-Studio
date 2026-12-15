@@ -6,6 +6,12 @@ agent_created: true
 
 # 时间设计 · 固定帧
 
+## 空间粒子（v1.3）
+
+- 在套件根用 `node studio.mjs new starlight --template nova` 创建独立母版。或用 `node studio.mjs particleize examples/mark.json --stroke m-outer --points 320` 取一笔，按返回路径重新预览；仅使用设计线，不读取外部绘图函数的位移、笔刷和背景。保留每个抬笔段及开闭状态，核对原画布与色板。
+- 使用 `@particles`、一笔同名 strokes 和 particles。count 为 2–4096（每段开放线至少 2 点、闭环至少 3 点）。四个 keys 为开始聚拢、到达、离开、归球，必须在片内递增。radius 为短边比 0.08–0.44，turns 为有符号旋转圈数 −2 至 2，depth 为 0–1，size 为 0.25–4，links 为布尔值。点数和种子改动后重新加载；滑杆不重建近邻。透明输出用 PNG 序列，不送 H.264。
+- 用 `node studio.mjs cloud examples/nova.json --frame 100` 读取含 XYZ、边和段表的快照；对照 anchors 同编号目标，确认点序、端点、停留及循环接缝。缩小画幅先等比变换路径，不是只改 width、height。乱序回访，检查动线与高亮。该模板是三维坐标投影到 SVG，不是 GPU 物理仿真。
+
 ## 从银灰渐入彩色
 
 在非循环配方中加入 `"reveal":{"start":12,"end":84}`，或在放映室点「渐入彩色」并设置帧号。`start` 及之前将色板转成等亮度灰阶，`end` 及之后完全恢复原色。中段在线性 sRGB 中按绝对帧缓动，图层、笔迹与正文共用色板。只处理来自 palette 的颜色，不改变透明度、自定义图形的硬编码颜色或原素材。不要直接套在循环末尾。

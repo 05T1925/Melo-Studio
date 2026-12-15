@@ -4,7 +4,7 @@
     {"id":"melo-director","name":"创作编排","tag":"DIRECTOR","command":"route scene still preview movie","prompt":"从我的输入和交付目标倒推最短路线，指出共用步骤、需确认项和各自的验收要求。只做计划时不渲染。","resources":["assets/brief.json","references/routes.json","references/upstreams.json","scripts/plan.mjs"]},
     {"id":"melo-storyboard","name":"分镜策划","tag":"STORY","command":"plan examples/winter.json","prompt":"把我的主题拆成一组镜头，先定焦点、画幅、节拍和交接帧，再输出可校验的 scene.json。"},
     {"id":"melo-vector","name":"矢量绘图","tag":"VECTOR","command":"still examples/seal.json --frame 132","prompt":"把主题做成带命名图层的原创矢量插画，保留可编辑 SVG，并导出等尺寸 PNG。"},
-    {"id":"melo-motion","name":"时间设计","tag":"MOTION","command":"timeline examples/letter.json --frame 104","prompt":"根据我的文案安排逐字节奏，错开四层关键帧并核对完整阅读时长；遇到标志或手稿时按弧长和抬笔顺序绘制。"},
+    {"id":"melo-motion","name":"时间设计","tag":"MOTION","command":"cloud examples/nova.json --frame 100","prompt":"将指定笔画变成可跳帧的粒子动画，保留抬笔段和目标坐标；文字使用独立关键帧，并核对完整阅读时间。"},
     {"id":"melo-video","name":"视频导出","tag":"VIDEO","command":"movie examples/winter.json","prompt":"按照项目帧率输出 H.264 MP4，优先保留构图和节拍，未指定配乐时保持无声。"},
     {"id":"melo-review","name":"成片验收","tag":"PROOF","command":"check","prompt":"核查成片实际解码帧数、时长、音轨和首尾变化，生成九宫格并区分实测与未确认项。"}
   ],
