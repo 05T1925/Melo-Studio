@@ -1,6 +1,72 @@
 {
   "schema": 1,
   "entries": {
+    "mourner/kdbush/index.js": {
+      "commit": "fd8deb4a173b1db1d90a47bed759d71cb9a399d9",
+      "blob": "ffd440c2e75108178fbe594062aeeb16558114f6",
+      "licenseHint": "ISC",
+      "archived": false
+    },
+    "vibe-motion/threejs-boids/src/fish-school-simulation.js": {
+      "commit": "b184c3762130321c9bd90222fcbd67719fcf4628",
+      "blob": "48a5c44fd694da0ea29907f04efc96c89f469b2b",
+      "licenseHint": "UNKNOWN",
+      "archived": false
+    },
+    "vibe-motion/threejs-boids/src/random.js": {
+      "commit": "b184c3762130321c9bd90222fcbd67719fcf4628",
+      "blob": "76d47d350158acf349ea552c91f65497503ebfcb",
+      "licenseHint": "UNKNOWN",
+      "archived": false
+    },
+    "pmndrs/math/examples/src/example-fibonacci-sphere.ts": {
+      "commit": "14f51529bf39e177c7664bd188caa6fba7ea542b",
+      "blob": "9d0d0df2cf72ac7f45d6c980587e5123430c9cfe",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "mrdoob/three.js/examples/webgl_buffergeometry_drawrange.html": {
+      "commit": "7e89746a687bb88271253698fa108b1dd59825d0",
+      "blob": "6a6a846a709ce14d02cd89ccf58488aaa4fda8bc",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "mrdoob/three.js/examples/webgl_points_dynamic.html": {
+      "commit": "7e89746a687bb88271253698fa108b1dd59825d0",
+      "blob": "84b40b53c6274c18c7bf3ecd82c422ae467f323c",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "kchapelier/fast-2d-poisson-disk-sampling/src/fast-poisson-disk-sampling.js": {
+      "commit": "68e9d98fbff5c376a1b3eb187d48db597c7a8c1f",
+      "blob": "6f68fe56408ac5a6d738882f01307af5f3bd5409",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "scipy/scipy/scipy/stats/_qmc.py": {
+      "commit": "b7d902ca92f7678610e6a301eb635616a19a26a5",
+      "blob": "4ad3b29bbbc09168641c13dc02ddc2692ce729d6",
+      "licenseHint": "BSD-3-Clause",
+      "archived": false
+    },
+    "d3/d3-force/src/simulation.js": {
+      "commit": "bedeb2f0962c4ddd3557fc6021a8be99791e63c3",
+      "blob": "7a1ff823365e8a96f50e74c286c1c60d845fc376",
+      "licenseHint": "ISC",
+      "archived": false
+    },
+    "mourner/flatbush/index.js": {
+      "commit": "0701b9d186499d73fee1ddfcb1f1e0e873de052d",
+      "blob": "4f872331f42176c72af84917e9a628144da603aa",
+      "licenseHint": "ISC",
+      "archived": false
+    },
+    "chrismaldona2/tsl-morphing-particles/src/components/morph-particles/hooks/use-morph-meshes.ts": {
+      "commit": "86d16650e14d27beb3e96140d51054fb6f824e6f",
+      "blob": "2e32a3b8127915b30ee063d32aa27975c42d5403",
+      "licenseHint": "UNKNOWN",
+      "archived": false
+    },
     "vibe-motion/colorize/SKILL.md": {
       "commit": "b44ac72dc9fceb8d83ae5f36b87e66167ff032fe",
       "blob": "04bbe746d6892e4d3f9e0d6aa56e5156b5129ef5",

@@ -20,6 +20,7 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
   plan [场景.json]                          校验分镜与路径，不执行绘图模块
   trace 场景.json [--frame 0]               输出每笔长度、完成度及笔尖坐标
   anchors 场景.json --stroke 笔画名 [--points 24]  输出可供粒子系统使用的原始设计线坐标
+  cloud 场景.json --stroke 笔画名 [--points 256] [--frame 0]  输出单帧 XYZ、分段及固定星网
   preview [场景.json] [--sources]            离线放映室与手绘板；--sources 打开参考库
   still [场景.json] [--frame 0]             可编辑 SVG 和无损 PNG
   board [场景.json]                        九格分镜预览
@@ -36,7 +37,7 @@ async function main(){
     const {cli}=await import('./skills/melo-director/scripts/plan.mjs');
     return cli(argv.length===1 && argv[0]==='check'?['check',root]:argv);
   }
-  const flags={preview:['sources'],deploy:['update','dry-run','verify'],new:['template'],anchors:['stroke','points'],trace:['frame'],timeline:['frame'],movie:['from','count','audio'],frames:['from','count'],encode:['fps','audio'],still:['frame']}[op]??[];
+  const flags={preview:['sources'],deploy:['update','dry-run','verify'],new:['template'],anchors:['stroke','points'],cloud:['stroke','points','frame'],trace:['frame'],timeline:['frame'],movie:['from','count','audio'],frames:['from','count'],encode:['fps','audio'],still:['frame']}[op]??[];
   const {positionals:pos,values:v}=parseArgs({args:argv,allowPositionals:true,options:Object.fromEntries(flags.map(k=>[k,{type:['update','dry-run','verify','sources'].includes(k)?'boolean':'string'}]))});
   if(pos.length>1||(['check','deploy','list'].includes(op)&&pos.length))throw Error('多余位置参数，见 help');
   for(const k of ['fps','from','count','frame','points']) if(v[k]!==undefined){if(!/^\d+$/.test(v[k])||!Number.isSafeInteger(Number(v[k])))throw Error(`无效选项 ${k}`);v[k]=Number(v[k]);}
@@ -69,6 +70,16 @@ async function main(){
     return {title:s.title,frame,fps:s.fps,layers:s.layers.map(l=>({...types.sample(s,l,frame,false).view,keys:l.keys}))};
   }
   if(op==='trace')return trace(arg?src:examples[1],v.frame);
+  if(op==='cloud'){
+    if(!arg||!v.stroke)throw Error('需要场景路径与 --stroke 笔画名');
+    const s=plan(src),frame=v.frame??0;frameRange(s,frame,1);
+    const {compileCloud,sampleCloud,defaults}=await import('./lib/particles.mjs');
+    const config=defaults(v.stroke,v.points??256,s.frames),cloud=compileCloud(s,config);
+    const {coords:positions,mix}=sampleCloud(cloud,config,frame,s.frames);
+    const data={format:'melo-cloud/1',space:'centered; +Y up; +Z toward viewer; shorter side = 1',canvas:[s.width,s.height],seed:s.seed,fps:s.fps,frames:s.frames,config,frame,mix,positions,subpaths:cloud.subpaths,edges:cloud.edges};
+    const file=join(resultDir('cloud'),'cloud.json');writeFileSync(file,JSON.stringify(data)+'\n',{flag:'wx'});
+    return {file,frame,mix,points:positions.length,parts:data.subpaths.length,edges:data.edges.length};
+  }
   if(op==='anchors'){
     if(!arg||!v.stroke)throw Error('需要配方路径和 --stroke 笔画名');
     const {anchors}=await import('./lib/ink.mjs');

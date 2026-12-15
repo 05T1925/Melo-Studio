@@ -49,6 +49,12 @@ node studio.mjs preview work/winter-card/scene.json
 
 `route` 只读简报并返回计划；`plan` 只校验场景。`@letter` 和 `@ink` 使用内置画面，不需要另写脚本。文字层的四个关键帧是入场起点、全部就位、退场起点和消失帧。非循环作品可在放映室选择「渐入彩色」。保存 JSON 配方可复现；SVG 和 PNG 仅保存一帧。文字按字库转轮廓，缺字时明确报错，字库与许可只随需要文字的离线播放器载入。
 
+### 从笔画得到空间点阵
+
+在粒子开发分支可用 `node studio.mjs cloud examples/seal.json --stroke crown --points 256 --frame 72`。选择一笔，按弧长把采样点映射到三维球面；输出仅为可复现的单帧 `cloud.json`，不是视频。`positions[i]` 与 `anchors` 的同索引目标点对应。画面原点在中心，短边为 1，Y 向上，Z 向观察者。邻接在初始球面固定，禁止跨抬笔段。`edges` 是拓扑，不代表每条边每帧都可见。
+
+编译时用 [KDBush](https://github.com/mourner/kdbush) 查询候选邻居，再按三维距离限制每个点最多三条边。球面布点参考 [Spherical Fibonacci Mapping](https://doi.org/10.1145/2816795.2818131) 的正向点集思想；不依赖上一帧积分。Vibe Motion 的鱼群与克拉尼工程用于方法对照，未分发其素材和实现。
+
 ### 查上游与审片
 
 ```sh

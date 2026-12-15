@@ -8,7 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test tools/test.mjs tools/director.test.mjs tools/edition.test.mjs tools/sources.test.mjs",
+    "test": "node --test tools/test.mjs tools/director.test.mjs tools/edition.test.mjs tools/sources.test.mjs tools/particles.test.mjs",
     "check": "node studio.mjs check",
     "preview": "node studio.mjs preview",
     "deploy": "node studio.mjs deploy"
@@ -18,6 +18,7 @@
     "@ffprobe-installer/ffprobe": "2.1.2",
     "@fontsource/ma-shan-zheng": "5.3.2",
     "@resvg/resvg-js": "2.6.2",
+    "kdbush": "4.1.0",
     "opentype.js": "2.0.2",
     "pixelmatch": "8.0.0",
     "pngjs": "7.0.0",

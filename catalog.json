@@ -9,6 +9,17 @@
     {"id":"melo-review","name":"成片验收","tag":"PROOF","command":"check","prompt":"核查成片实际解码帧数、时长、音轨和首尾变化，生成九宫格并区分实测与未确认项。"}
   ],
   "picks":[
+    {"name":"KDBush 静态星网","repo":"mourner/kdbush","ref":"fd8deb4a173b1db1d90a47bed759d71cb9a399d9","file":"index.js","area":"粒子与空间","skill":"motion","mode":"installed","scope":"固定 4.1.0。编译时按球面点的 XY 查询半径内候选，再按三维距离和分段限定邻接，逐帧不重建索引。","limit":"二维检索不是三维距离；保留 ISC 声明。离线播放器只带点和边。"},
+    {"name":"鱼群局部协同","repo":"vibe-motion/threejs-boids","file":"src/fish-school-simulation.js","area":"粒子与空间","skill":"motion","mode":"method","scope":"研究近邻影响范围。将局部关系冻结为可复查的星网，避免按屏幕位置逐帧连错点。","limit":"只借鉴局部性；不移植递推鱼群实现或案例素材。"},
+    {"name":"群体随机源","repo":"vibe-motion/threejs-boids","file":"src/random.js","area":"粒子与空间","skill":"motion","mode":"method","scope":"隔离视觉随机源；本套件按 seed、点号和参数通道取样，跳帧不改变粒子身份。","limit":"未确认统一分发条款，仅参考方法，不带上游源码。"},
+    {"name":"黄金角球面布点","repo":"pmndrs/math","file":"examples/src/example-fibonacci-sphere.ts","area":"粒子与空间","skill":"motion","mode":"method","scope":"分层高度配合黄金角，均衡两极点密度。对照论文 Spherical Fibonacci Mapping，DOI 10.1145/2816795.2818131。","limit":"本套件独立实现正向采样，没有实现论文中常数时间逆映射。"},
+    {"name":"Three.js 点线预算","repo":"mrdoob/three.js","ref":"r187","file":"examples/webgl_buffergeometry_drawrange.html","area":"粒子与空间","skill":"motion","mode":"method","scope":"显式限制连线距离和每点的边数，稳定导出复杂度。","limit":"案例中的实时运动需要另行改成可跳帧函数，不能依赖实时钟。"},
+    {"name":"Three.js 动态顶点","repo":"mrdoob/three.js","ref":"r187","file":"examples/webgl_points_dynamic.html","area":"粒子与空间","skill":"motion","mode":"method","scope":"对照点云拆解和回归轮廓，保留目标坐标，检查中途反向定位。","limit":"示例按增量和随机量改变状态，只作行为参照，不携带模型。"},
+    {"name":"泊松平面密度","repo":"kchapelier/fast-2d-poisson-disk-sampling","file":"src/fast-poisson-disk-sampling.js","area":"粒子与空间","skill":"motion","mode":"trial","scope":"用注入式随机数和网格邻域生成平面雪尘底图。","limit":"适合平面而非球面；不与三维点阵混称，当前未安装。"},
+    {"name":"SciPy 准随机对照","repo":"scipy/scipy","file":"scipy/stats/_qmc.py","area":"粒子与空间","skill":"review","mode":"spec","scope":"比较边界、最小间距和密度，区分体积、表面和参数域采样。","limit":"不把 Python 科学计算栈纳入播放器。"},
+    {"name":"力导向递推对照","repo":"d3/d3-force","file":"src/simulation.js","area":"粒子与空间","skill":"motion","mode":"method","scope":"分析迭代降温和运动积分，区分可回放的初值与依赖历史的模拟。","limit":"任意帧导出不直接使用 tick 递推。"},
+    {"name":"空间范围查询","repo":"mourner/flatbush","file":"index.js","area":"粒子与空间","skill":"motion","mode":"trial","scope":"矩形包围盒与近邻查找，适用于批量可点击物体。","limit":"本版只对点查邻域，不引入第二个索引。"},
+    {"name":"变形点云输入","repo":"chrismaldona2/tsl-morphing-particles","file":"src/components/morph-particles/hooks/use-morph-meshes.ts","area":"粒子与空间","skill":"motion","mode":"method","scope":"将输入几何和逐帧变形解耦，优先保存可复用锚点。","limit":"仅研究组织方式，不带入 TSL 运行时、模型或脚本。"},
     {"name":"从银灰到彩色","repo":"vibe-motion/colorize","file":"SKILL.md","area":"色彩与光影","skill":"motion","mode":"method","scope":"从黑白向彩色推进。放映室可直接试播「渐入彩色」，以帧号控制整套色板。","limit":"独立实现色板插值，不含上游照片、旋焦滤镜或脚本。"},
     {"name":"Pixelmatch 8","repo":"mapbox/pixelmatch","ref":"bddb61314b2db3ad7e6f1ec57b38bf2dbae81184","file":"index.js","area":"画质验收","skill":"review","mode":"installed","scope":"运行 diff 比较同尺寸 PNG，以 OKLab HyAB 分开统计可感知变化与原始 RGBA 差异。","limit":"仅本地审片端使用，锁定 8.0.0；阈值不是审美分数。"},
     {"name":"闪烁定位","repo":"vibe-motion/skills","file":"perspective-illusion/scripts/blink_map.py","area":"画质验收","skill":"review","mode":"method","scope":"只在画面相对稳定时寻找短暂反转。用 blink 扫描连续 PNG，返回需人工回看的帧号。","limit":"独立实现三帧回返检查；真实闪光、雪粒经过也可能命中，勿自动删帧。"},
