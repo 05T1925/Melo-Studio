@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "entries": {
+    "vibe-motion/colorize/SKILL.md": {
+      "commit": "b44ac72dc9fceb8d83ae5f36b87e66167ff032fe",
+      "blob": "04bbe746d6892e4d3f9e0d6aa56e5156b5129ef5",
+      "licenseHint": "UNKNOWN",
+      "archived": false
+    },
+    "mapbox/pixelmatch/index.js": {
+      "commit": "bddb61314b2db3ad7e6f1ec57b38bf2dbae81184",
+      "blob": "306a868b45dd3187d294f136b135332da63a00bf",
+      "licenseHint": "ISC",
+      "archived": false
+    },
+    "vibe-motion/skills/perspective-illusion/scripts/blink_map.py": {
+      "commit": "f558ec411484b7b20893dff0a1d4408dd386044c",
+      "blob": "b18eaa46bb14b877aad940d04606d45ced2e3dfb",
+      "licenseHint": "UNKNOWN",
+      "archived": false
+    },
+    "vibe-motion/skills/brand-launch-video-star/scripts/validate-timeline.mjs": {
+      "commit": "f558ec411484b7b20893dff0a1d4408dd386044c",
+      "blob": "5596866a87c4552a9486376a7c0c54dafd9f78f7",
+      "licenseHint": "UNKNOWN",
+      "archived": false
+    },
+    "vibe-motion/skills/brand-launch-video-star/scripts/validate-assets.mjs": {
+      "commit": "f558ec411484b7b20893dff0a1d4408dd386044c",
+      "blob": "f57e9fff508a41a920c403043bd95111e82b3783",
+      "licenseHint": "UNKNOWN",
+      "archived": false
+    },
+    "vibe-motion/3D-Chladni/app/index.html": {
+      "commit": "74d31fa1abfcb6d0725b557a17b21ea6ce7b0790",
+      "blob": "be3ca35aafaeb1c6df7df54ccd509f7a29b42542",
+      "licenseHint": "Apache-2.0",
+      "archived": false
+    },
+    "vibe-motion/3D-Chladni/ASSET_LICENSE.md": {
+      "commit": "74d31fa1abfcb6d0725b557a17b21ea6ce7b0790",
+      "blob": "4d0f0bed6bad5d8314fe7263b2ac68a7a531a494",
+      "licenseHint": "Apache-2.0",
+      "archived": false
+    },
+    "vibe-motion/skills/light-spotlight-render/SKILL.md": {
+      "commit": "f558ec411484b7b20893dff0a1d4408dd386044c",
+      "blob": "f0905692e9b9fab46d65a554e63306b3a8f29738",
+      "licenseHint": "UNKNOWN",
+      "archived": false
+    },
+    "vibe-motion/skills/disney-animation-rule-skill/SKILL.md": {
+      "commit": "f558ec411484b7b20893dff0a1d4408dd386044c",
+      "blob": "124d080c4dbd86936c2851ea6c4c37f809b1d876",
+      "licenseHint": "UNKNOWN",
+      "archived": false
+    },
+    "vibe-motion/dance/references/direction.md": {
+      "commit": "680529e4da3c1b002161c77ef32b3a3f64d74b6c",
+      "blob": "e2e6296d5b043c150eed6e789a6e055bb281962b",
+      "licenseHint": "UNKNOWN",
+      "archived": false
+    },
+    "vibe-motion/sound/README.md": {
+      "commit": "5cedc7e0fd0f2021221198184c778c50d5228fdd",
+      "blob": "ee61b9a3d94acc5eb9ef398c0a091d6e9e58412a",
+      "licenseHint": "UNKNOWN",
+      "archived": false
+    },
+    "vibe-motion/auto-motion/PROMPT.md": {
+      "commit": "17ead629d010f7e5495f645d46fafd6876482c32",
+      "blob": "e6c6aea947eea3b90c6af8b919e60cf948fe23a1",
+      "licenseHint": "UNKNOWN",
+      "archived": false
+    },
+    "vibe-motion/live/references/layer-planning.md": {
+      "commit": "dcc5ee8384497c351b725ec1eff23ba17c16377d",
+      "blob": "5121b14a38d0599f9d2a600af904e13d1209f2af",
+      "licenseHint": "UNKNOWN",
+      "archived": false
+    },
+    "mrdoob/three.js/examples/jsm/math/MeshSurfaceSampler.js": {
+      "commit": "7e89746a687bb88271253698fa108b1dd59825d0",
+      "blob": "a218f734f24fd72d7b5cbb53cdacfc811ed0b42e",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "mrdoob/three.js/src/extras/core/Curve.js": {
+      "commit": "7e89746a687bb88271253698fa108b1dd59825d0",
+      "blob": "ea729246bab784ca70504b0c24725f8f19ddc683",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "mrdoob/three.js/test/e2e/image.js": {
+      "commit": "7e89746a687bb88271253698fa108b1dd59825d0",
+      "blob": "b3c81f5d20e6ccf273813bcfc0ab2e6a0a4131be",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "yomotsu/camera-controls/src/CameraControls.ts": {
+      "commit": "c51601107e266097edf6a9caa57bfa9eaa77427c",
+      "blob": "ee77ff113b3117de84d2dc4959f01b8577fc24f7",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "michaelheina/threejs-cinematic-skill-for-agents/skills/threejs-cinematic-scenes/references/testing.md": {
+      "commit": "97cabb3a2703d4793ac7ae94aba950fd8318267a",
+      "blob": "af0b88ece540257bc6ef65da8565797659df5415",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "kiyeonjeon21/stereoframe/packages/cli/src/validate.ts": {
+      "commit": "b996bd3737e90eb7a8763ec9c181bda71d0abacf",
+      "blob": "d62d32b04f5dee32136f0020ce661376c235fa22",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "pmndrs/postprocessing/src/effects/SelectiveBloomEffect.js": {
+      "commit": "a1f103559d15cf56cbcbb15d4373711b09418f3f",
+      "blob": "4597418b3953314fef3b87f5442d5bde5c3b7253",
+      "licenseHint": "Zlib",
+      "archived": false
+    },
+    "stegu/webgl-noise/src/psrdnoise2D.glsl": {
+      "commit": "22434e04d7753f7e949e8d724ab3da2864c17a0f",
+      "blob": "9d22b2c57682a03490a4f3fc5e66b3490679f17e",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "Alchemist0823/three.quarks/packages/three.quarks/src/BatchedRenderer.ts": {
+      "commit": "9d0445c5949c7da570f412ad7007efecd0357886",
+      "blob": "083814060fbe636b4176d409063f65a9ef0cb86a",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "kchapelier/poisson-disk-sampling/README.md": {
+      "commit": "9536e50c682c8e1d5a5add44a729b7414a276c61",
+      "blob": "ab31d65b6f2fc6e8e2f05df88c31b0a457bea13e",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "gokayfem/shader-skills/skills/shader-art-coding/SKILL.md": {
+      "commit": "6b5b79a60355a65126fede68501b22306bfc43be",
+      "blob": "f863cfa12b4aa21e2ecba34e958a5cd43dcdabad",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "S1mpleSonny/neon-vibe-motion/cli/src/schema.ts": {
+      "commit": "db1b832580734932326244534ae9bf430c3718bd",
+      "blob": "da4ed3d088995e7251269366ca47e7cb4cb66c37",
+      "licenseHint": "BSD-3-Clause",
+      "archived": false
+    },
+    "AndreXes03/motion-lab/LICENSE": {
+      "commit": "e5beff59a817919206e0ac93d06515a2692b4216",
+      "blob": "b4ef971bc1d5ff5770e503bfdbd7030639556fb7",
+      "licenseHint": "NOASSERTION",
+      "archived": false
+    },
+    "AcademySoftwareFoundation/OpenTimelineIO/src/opentime/timeRange.h": {
+      "commit": "11fdd911576acefed6389cd72db0a6a8ca99f9a9",
+      "blob": "68fa2f895e2f68d0a2b378eba984053975cff23b",
+      "licenseHint": "Apache-2.0",
+      "archived": false
+    },
+    "AcademySoftwareFoundation/OpenColorIO/README.md": {
+      "commit": "056325d88424627381572baa039c297ec9411de3",
+      "blob": "03276fa64831f3461cab6120ded1721841e0c4e3",
+      "licenseHint": "BSD-3-Clause",
+      "archived": false
+    },
+    "KhronosGroup/glTF-Validator/README.md": {
+      "commit": "40a561dad1bfaee4f1adbcb3d0fb0718fdf6b200",
+      "blob": "3e0e5c77c0deef41587440b7a246e60b000b86ca",
+      "licenseHint": "Apache-2.0",
+      "archived": false
+    },
+    "zeux/meshoptimizer/README.md": {
+      "commit": "67a14bf4845963b35b67f857234ab3baf62260d9",
+      "blob": "c82078c9b93d4429f782b382d1be721ca546ceaa",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "d3/d3-delaunay/src/delaunay.js": {
+      "commit": "ab2aeceb50cd446034d310151319217ea18ce2ef",
+      "blob": "794de6e2404abfe5b3a23a3ce3b7fbbf7280e977",
+      "licenseHint": "ISC",
+      "archived": false
+    },
+    "d3/d3-quadtree/src/find.js": {
+      "commit": "3dcc6fa10198186ad60e7460c56190c37b45863d",
+      "blob": "e9db6c414e887c58d051d2ec55f0f3cf6f94dae0",
+      "licenseHint": "ISC",
+      "archived": false
+    },
+    "d3/d3-contour/src/contours.js": {
+      "commit": "6e2fa9cd2eaa064ac44a671961d4a375373e5469",
+      "blob": "90faf82048bf0f1d3f17e5eadd2a9027cd45f556",
+      "licenseHint": "ISC",
+      "archived": false
+    },
+    "d3/d3-interpolate/src/zoom.js": {
+      "commit": "2f4cba6cdfe1e5fb4831fe3dc8939adf898d8556",
+      "blob": "baebf7e5e0a35752383ba52e46972abbfe1e279b",
+      "licenseHint": "ISC",
+      "archived": false
+    },
+    "Pomax/bezierjs/src/bezier.js": {
+      "commit": "4e767299184ab4079dc8d7c970020103db14f431",
+      "blob": "20b61b335ff47674ee6b99ba364185b71c0eda27",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "danburzo/culori/src/oklab/convertLrgbToOklab.js": {
+      "commit": "f0bef5725b1c7d95939029285aa3a2830f7684eb",
+      "blob": "21e9feb6dfb9ce66d6ea35a7d2108393e0b0728b",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "fonttools/fonttools/Lib/fontTools/subset/__init__.py": {
+      "commit": "b3c6c2dbbca5a4bc9ea9b2956c33df187769777a",
+      "blob": "82a76669454ee77ea83e6dbf034fd57fbe56f3f0",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "w3c/webvtt/index.bs": {
+      "commit": "064802512ff9d8cd22dea4aea2cd1508aa2cc679",
+      "blob": "1336e579d9c8d4ee245b78e7cb4e5d66c2d2513a",
+      "licenseHint": "NOASSERTION",
+      "archived": false
+    },
+    "libass/libass/README.md": {
+      "commit": "e8d515ae1b7021fa2c888daec730b7a90bd6f276",
+      "blob": "ff4ad926f012b83091160f09b2ccf2ada1b968f4",
+      "licenseHint": "ISC",
+      "archived": false
+    },
+    "meyda/meyda/src/extractors/rms.ts": {
+      "commit": "ecf256616d43292c82cbf96e60a91b19ca10eb64",
+      "blob": "67224f11a3a5fb8bb7008d799043325408979b2c",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "microsoft/playwright/packages/utils/comparators.ts": {
+      "commit": "126d29c8ea93cd0771269d326f54238ba9858e87",
+      "blob": "af07f54ace0d97e5db77198c3230c4b4d50769bc",
+      "licenseHint": "Apache-2.0",
+      "archived": false
+    },
+    "cocopon/tweakpane/packages/core/src/blade/binding/api/binding.ts": {
+      "commit": "50a18c3dba67cb78431d7248dbe4d5a76336885a",
+      "blob": "146a4a7e74e3bed7d168c2fa2a13993a2c702e02",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "tosin2013/animspec/README.md": {
+      "commit": "3ef9d7f7eb292202289752c090f8347a04bba077",
+      "blob": "694be5c6cab359732cd53457f0b7222455ebd14d",
+      "licenseHint": "Apache-2.0",
+      "archived": false
+    },
+    "sloemo01/diorama/README.md": {
+      "commit": "a4cb0784a13ee51d00df04f3bc6d4fe461ac6b07",
+      "blob": "0bd8de83d968b0d5e081449fc0050391c9869896",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "freedom-snow/vibe-animation-library/assets/depth2d.js": {
+      "commit": "f6f0e5ccc311a08074bfcc1c48e8b98f5c618050",
+      "blob": "ca720f3646c401a8595f1c71931c8433cbec1435",
+      "licenseHint": "MIT",
+      "archived": false
+    }
+  }
+}

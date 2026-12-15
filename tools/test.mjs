@@ -126,7 +126,13 @@ test('连号 PNG 经过管道、WAV 短音轨补齐、成片九宫格和错序�
 test('跨项目部署：重跑幂等，仅管理自身文件并保留本地私改',()=>{
   const f=join(temp,'project');mkdirSync(f);const wb=join(f,'.workbuddy');mkdirSync(wb);const kit=join(wb,'creative-skills');mkdirSync(kit);mkdirSync(join(kit,'lib'));mkdirSync(join(kit,'skills'));
   for(const name of ['package.json','studio.mjs','catalog.json','lib/registry.mjs'])copyFileSync(join(root,name),join(kit,name));
-  for(const {id} of descriptions()) {mkdirSync(join(kit,'skills',id));copyFileSync(join(root,'skills',id,'SKILL.md'),join(kit,'skills',id,'SKILL.md'));}
+  for(const {id,resources=[]} of descriptions()) {
+    mkdirSync(join(kit,'skills',id));
+    for(const rel of ['SKILL.md',...resources]){
+      if(rel.includes('/'))mkdirSync(join(kit,'skills',id,rel.split('/')[0]),{recursive:true});
+      copyFileSync(join(root,'skills',id,rel),join(kit,'skills',id,rel));
+    }
+  }
   const cli=(...args)=>spawnSync(process.execPath,[join(kit,'studio.mjs'),'deploy',...args],{encoding:'utf8'});
   const init=cli();assert.equal(init.status,0,init.stderr);assert(JSON.parse(init.stdout).entries.every(e=>e.action==='add'));
   assert(JSON.parse(cli().stdout).entries.every(e=>e.action==='same'));

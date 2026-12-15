@@ -15,11 +15,18 @@ if not re.fullmatch(r'\d+\.\d+\.\d+',meta['version']):
 files = ['.gitignore','catalog.json','package.json','package-lock.json','studio.mjs','tools/test.mjs','tools/bundle.py',
          'examples/winter.mjs','examples/winter.json','examples/orbit.mjs','examples/orbit.json',
          'examples/seal.json','examples/seal.mjs','examples/mark.json',
-         'lib/ink.mjs','lib/sketch.mjs','lib/registry.mjs','lib/scene.mjs','lib/preview.mjs','lib/media.mjs']
+         'lib/ink.mjs','lib/sketch.mjs','lib/registry.mjs','lib/scene.mjs','lib/preview.mjs','lib/media.mjs',
+         'lib/timeline.mjs','lib/type-panel.mjs','lib/letter.mjs','examples/letter.json',
+         'tools/director.test.mjs','tools/edition.test.mjs','tools/pin-sources.py','tools/sources.test.mjs',
+         'lib/sources.mjs','lib/review.mjs']
 for skill in catalog['skills']:
     if not re.fullmatch('melo-[a-z0-9-]+',skill['id']):
         raise ValueError('Invalid skill ID')
     files.append('skills/'+skill['id']+'/SKILL.md')
+    for rel in skill.get('resources',[]):
+        if not re.fullmatch(r'(?:assets|references|scripts)/[a-z0-9_-]+\.(?:json|mjs|svg|txt)',rel):
+            raise ValueError('Illegal skill resource: '+rel)
+        files.append('skills/'+skill['id']+'/'+rel)
 if len(set(files)) != len(files):
     raise ValueError('Duplicate entry')
 source = {}

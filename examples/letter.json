@@ -1,0 +1,13 @@
+{
+  "title":"冬日有光", "art":"@letter", "width":1280, "height":720,
+  "fps":24, "frames":168, "loop":false, "seed":1708,
+  "palette":["#08192B","#244B61","#8BB6BC","#FFF4D7","#F7BF77","#CEE3E5"],
+  "poster":104,
+  "shots":[{"from":0,"to":34,"label":"星起"},{"from":34,"to":80,"label":"落字"},{"from":80,"to":137,"label":"读信"},{"from":137,"to":168,"label":"余光"}],
+  "layers":[
+    {"id":"edition","label":"题记","text":"A   W I N T E R   L E T T E R","size":21,"at":[640,188],"spacing":2,"color":4,"preset":"wipe","keys":[4,29,135,157],"stagger":0,"curve":[0.25,0.1,0.25,1]},
+    {"id":"title","label":"主标题","text":"愿你冬日有光","size":122,"at":[640,289],"spacing":11,"color":3,"preset":"rise","keys":[14,54,143,165],"stagger":3,"curve":[0.2,0.74,0.25,1]},
+    {"id":"verse","label":"寄语","text":"雪落无声，灯火可亲。","size":40,"at":[640,403],"spacing":5,"color":5,"preset":"drift","keys":[48,84,132,154],"stagger":2,"curve":[0.22,0.5,0.36,1]},
+    {"id":"sign","label":"落款","text":"M E L O   /   12.25","size":23,"at":[640,654],"spacing":2,"color":4,"preset":"gather","keys":[72,101,147,167],"stagger":1,"curve":[0.2,0.75,0.3,1]}
+  ]
+}

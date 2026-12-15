@@ -6,7 +6,7 @@
 
 [快速开始](#快速开始) · [选择示例](#选择示例) · [创作流程](#创作流程) · [技能索引](#技能索引) · [开发路线](#开发路线) · [开发与版本交接规范](AGENTS.md)
 
-> 以下命令以 [v1.1.0](https://github.com/05T1925/Melo-Studio/tree/v1.1.0) 为基准。开发中的能力列在文末，不是运行示例的前置条件。
+> 以下示例以 [v1.2.0](https://github.com/05T1925/Melo-Studio/tree/v1.2.0) 为基准。先从放映室编辑文字、时间和色板；要做多种交付，用导演台编排，再选择实际要执行的导出。
 
 ## 快速开始
 
@@ -26,16 +26,38 @@ node studio.mjs preview
 
 ## 选择示例
 
-四套示例均为 24 fps。单击作品名可查看原始场景配置。
+五套示例均为 24 fps。单击作品名可查看原始场景配置。
 
 | 示例 | 画幅与时长 | 适合从这里开始 |
 | --- | --- | --- |
+| [冬日有光](examples/letter.json) | 1280 × 720 · 7 秒 | 改中文文案、拖动缓动控制点，安排题记、标题、寄语和落款 |
 | [冬夜邮戳](examples/seal.json) | 1280 × 720 · 6 秒 | 将逐笔线稿叠加在程序化背景上，最后停在完整构图 |
 | [折光 M](examples/mark.json) | 1080 × 1080 · 4 秒 | 只改 JSON 就能调整标志的笔序、颜色和缓动 |
 | [远山有信](examples/winter.json) | 1280 × 720 · 6 秒 | 让远山、帘幕和灯火在多个节拍间循环 |
 | [潮汐唱片](examples/orbit.json) | 1080 × 1080 · 4 秒 | 用同一周期控制几何图形的转动和回位 |
 
 ## 创作流程
+
+### 动态中文与导演编排
+
+```sh
+node studio.mjs route scene still preview movie
+node studio.mjs new winter-card --template letter
+node studio.mjs timeline work/winter-card/scene.json --frame 104
+node studio.mjs preview work/winter-card/scene.json
+```
+
+`route` 只读简报并返回计划；`plan` 只校验场景。`@letter` 和 `@ink` 使用内置画面，不需要另写脚本。文字层的四个关键帧是入场起点、全部就位、退场起点和消失帧。非循环作品可在放映室选择「渐入彩色」。保存 JSON 配方可复现；SVG 和 PNG 仅保存一帧。文字按字库转轮廓，缺字时明确报错，字库与许可只随需要文字的离线播放器载入。
+
+### 查上游与审片
+
+```sh
+node studio.mjs sources org:vibe-motion
+node studio.mjs preview --sources
+node studio.mjs frames examples/letter.json --from 68 --count 13
+```
+
+将最后一条命令返回的 `out` 目录传给 `node studio.mjs blink` 检查短时亮度反转。`node studio.mjs diff before.png after.png --exact` 要求两张同尺寸 PNG 解码后完全相同；不传预算时只报告，不判合格。运动、压缩和抗锯齿都可能造成差异。参考库的许可索引只指向上游代码，不等于授权使用演示媒体。`tools/pin-sources.py` 仅供维护者主动联网复查，不参与日常渲染。
 
 ### 用《冬夜邮戳》同时做海报和短片
 
@@ -98,17 +120,18 @@ Skill 说明如何做创作判断，CLI 负责可重复的计算。可以直接�
 
 | Skill | 解决的问题 | 相关命令 |
 | --- | --- | --- |
+| [melo-director](skills/melo-director/SKILL.md) | 已有素材要交付哪些产物、共用哪些步骤？ | `route`、`sources` |
 | [melo-storyboard](skills/melo-storyboard/SKILL.md) | 每个镜头的主动作是什么，何时交接？ | `new`、`plan` |
 | [melo-vector](skills/melo-vector/SKILL.md) | 如何保留可编辑图层，选哪一帧做海报？ | `still` |
 | [melo-motion](skills/melo-motion/SKILL.md) | 如何安排笔序、停顿、跟随和循环？ | `trace`、`anchors`、`board`、`preview` |
 | [melo-video](skills/melo-video/SKILL.md) | 从场景还是已有帧编码，是否保留透明通道？ | `frames`、`movie`、`encode` |
-| [melo-review](skills/melo-review/SKILL.md) | 实际成片是否符合交付规格？ | `probe`、`sheet` |
+| [melo-review](skills/melo-review/SKILL.md) | 实际成片是否符合交付规格？ | `probe`、`sheet`、`diff`、`blink` |
 
 ### 可选：在 WorkBuddy 项目中使用
 
 仅使用 CLI 不需要部署。若希望在当前项目中使用这些技能，运行 `node studio.mjs deploy`。它将技能说明写入项目的 `.workbuddy/skills/`，并用 `.workbuddy/melo-skills.lock.json` 记录文件摘要，不做全局安装。
 
-复用到其他项目时，把**完整套件**放在目标项目的 `.workbuddy/creative-skills/` 下，在套件目录安装依赖并运行 `deploy`。升级前先比较本地改动，再按需运行 `node studio.mjs deploy --update`；与上次记录不符的私改不会直接被覆盖。只复制技能说明不能替代渲染工具。
+复用到其他项目时，把**完整套件**放在目标项目的 `.workbuddy/creative-skills/` 下，在套件目录安装依赖并运行 `deploy`。升级前先比较本地改动，用 `node studio.mjs deploy --update --dry-run` 预检，再按需运行 `node studio.mjs deploy --update`，最后执行 `node studio.mjs deploy --verify` 核验入口与资源指纹；与上次记录不符的私改不会直接被覆盖。只复制技能说明不能替代渲染工具。
 
 ## 仓库结构与验证
 
@@ -138,7 +161,7 @@ python3 -B tools/bundle.py # 可选：用 Python 3 生成可迁移源码包
 | --- | --- |
 | 已发布 · [v1.0.0](https://github.com/05T1925/Melo-Studio/tree/v1.0.0) | 建立分镜、矢量绘图、固定帧动画、视频导出和成片验收流程。 |
 | 已发布 · [v1.1.0](https://github.com/05T1925/Melo-Studio/tree/v1.1.0) | 加入手绘回放、逐笔描线、路径追踪与粒子锚点导出。 |
-| 开发中 · v1.2 | 加入导演编排、多文件技能部署与核验、中文动态排版和关键帧编辑。导演根据已有素材和交付目标生成计划，不自动执行渲染。 |
+| 已发布 · [v1.2.0](https://github.com/05T1925/Melo-Studio/tree/v1.2.0) | 加入导演编排、多文件技能部署与核验、动态中文、参考库、渐入彩色与同帧和序列审片。 |
 | 后续探索 | 从三维作品中提炼粒子、运镜与光影方法，逐步扩展字幕、声音设计和跨媒介审片。 |
 
 长期的分工是：**创作方法写进技能，通用算法放进工具，风格保存为配方，项目特有的交互和素材留在原项目。**

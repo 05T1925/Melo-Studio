@@ -1,0 +1,9 @@
+{
+  "title": "冬夜邮戳：同一母版交付海报、动效预览和无声短片",
+  "source": "scene",
+  "targets": ["still", "preview", "movie"],
+  "fps": 24,
+  "loop": false,
+  "transparent": false,
+  "audio": false
+}

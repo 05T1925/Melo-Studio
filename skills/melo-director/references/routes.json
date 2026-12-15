@@ -1,0 +1,105 @@
+{
+  "sources": {
+    "idea": {"label":"创意简报", "targets":["storyboard","still","preview","frames","movie"], "bind":{"$scene":"design","$film":"render"}},
+    "scene": {"label":"已有场景或笔迹配方", "targets":["still","preview","frames","anchors","movie"], "bind":{"$scene":"$input","$film":"render"}},
+    "sequence": {"label":"连号 PNG", "targets":["movie"], "bind":{"$film":"encode"}},
+    "host": {"label":"宿主受控时间轴", "targets":["movie"], "bind":{"$film":"capture"}},
+    "movie": {"label":"已有成片", "targets":["review"], "bind":{"$film":"$input"}}
+  },
+  "targets": {
+    "storyboard":{"label":"分镜与节拍表", "end":"story"},
+    "still":{"label":"可编辑插画与海报", "end":"proof-still"},
+    "preview":{"label":"离线动画预览", "end":"proof-preview"},
+    "frames":{"label":"逐帧动画母版", "end":"proof-frames"},
+    "anchors":{"label":"描边路径转粒子锚点", "end":"proof-anchors"},
+    "movie":{"label":"本地 MP4 视频", "end":"proof-film"},
+    "review":{"label":"仅审已有视频成片", "end":"proof-film"}
+  },
+  "stages": {
+    "story": {
+      "skill":"melo-storyboard", "needs":["$input"], "ops":[],
+      "output":"情绪、画幅、主焦点与关键姿态；动态作品附帧段和声音设计",
+      "gate":"单图只定构图，不强造时间线；多镜头注明每次交接条件。只要分镜就在这里停。"
+    },
+    "design": {
+      "skill":"melo-vector", "needs":["story"], "ops":["new"],
+      "output":"独立作品目录与分层母版：scene.json 使用 @ink、@letter 或搭配本地绘图模块",
+      "gate":"核实素材授权、图层命名、字体与裁切；不得覆盖输入或示例。"
+    },
+    "spec": {
+      "skill":"melo-storyboard", "needs":["$scene"], "ops":["plan"],
+      "output":"核过尺寸、帧率、种子、镜头范围和路径的场景规格",
+      "gate":"帧段连续且覆盖 [0,frames)；plan 不执行绘图，不等于脚本已被信任。"
+    },
+    "still": {
+      "skill":"melo-vector", "needs":["spec"], "ops":["still"],
+      "output":"选定帧的 SVG、PNG 与 frames.json",
+      "gate":"指定代表帧；描边项目避免把尚未落笔的起始帧当海报。"
+    },
+    "proof-still": {
+      "skill":"melo-review", "needs":["still"], "ops":[],
+      "output":"原尺寸静帧验收记录与可编辑母版位置",
+      "gate":"检查透明通道、轮廓、安全区、图内引用与目标端实际观感。"
+    },
+    "timing": {
+      "skill":"melo-motion", "needs":["spec"], "ops":["board"],
+      "output":"固定帧节拍与源分镜联系表；有文字层时另用 timeline 对照可读帧区间",
+      "gate":"同帧乱序回访，另查镜头边界两侧；修订配方后从 spec 重算所有受影响的输出。"
+    },
+    "preview": {
+      "skill":"melo-motion", "needs":["timing"], "ops":["preview"],
+      "output":"使用同一绘图函数的离线播放器",
+      "gate":"仅使用已审阅的本地绘图模块，检查暂停、跳帧与重播。"
+    },
+    "proof-preview": {
+      "skill":"melo-review", "needs":["preview"], "ops":[],
+      "output":"预览与源帧对照记录",
+      "gate":"核对关键姿态、衔接和减弱动态；播放器不能代替视频解码验收。"
+    },
+    "frames": {
+      "skill":"melo-motion", "needs":["timing"], "ops":["frames"],
+      "output":"按源帧号命名的无损 PNG 序列与 frames.json",
+      "gate":"固定种子，保留所需透明通道，不额外重复循环尾帧。"
+    },
+    "proof-frames": {
+      "skill":"melo-review", "needs":["frames"], "ops":[],
+      "output":"帧号、哈希、画幅和连续性核验记录",
+      "gate":"核对清单和实际文件；相同帧可能是停顿，逐段确认。"
+    },
+    "anchors": {
+      "skill":"melo-motion", "needs":["spec"], "ops":["trace","anchors"],
+      "output":"指定笔画的分段、闭环标志与归一化位置 JSON",
+      "gate":"要求有效笔画 ID 和采样预算；明确不包含噪声、镜头或额外绘图变换。"
+    },
+    "proof-anchors": {
+      "skill":"melo-review", "needs":["anchors"], "ops":[],
+      "output":"点数、坐标系、分笔边界和独立映射验证记录",
+      "gate":"不跨抬笔段连线，不自动替换宿主锚点。"
+    },
+    "render": {
+      "skill":"melo-video", "needs":["timing"], "ops":["movie"],
+      "output":"场景逐帧编码的 MP4 与 render.json",
+      "gate":"先试片后全片；宽高为偶数，全帧不透明；试片不作为全片交付。"
+    },
+    "encode": {
+      "skill":"melo-video", "needs":["$input"], "ops":["encode"],
+      "output":"已有序列编码的 MP4 与 render.json",
+      "gate":"核实原帧率、系列、连号、偶数同尺寸及不透明；禁止猜帧率、拉伸或静默补帧。"
+    },
+    "clock": {
+      "skill":"melo-motion", "needs":["$input"], "ops":[], "external":true,
+      "output":"宿主的录制模式、时间定位与回访证据",
+      "gate":"隔离录制；检查资源就绪、并行动画循环已停、按时间回访一致。没有适配器则停止。"
+    },
+    "capture": {
+      "skill":"melo-video", "needs":["clock"], "ops":[], "external":true,
+      "output":"宿主适配器生成的 MP4、录制参数与时间采样记录",
+      "gate":"仅在宿主执行已审阅的录制入口，不向主库移入项目代码或私有资源。"
+    },
+    "proof-film": {
+      "skill":"melo-review", "needs":["$film"], "ops":["probe","sheet"],
+      "output":"实际解码信息、成片联系表、人工审片结论与未验项",
+      "gate":"对照交付规格检查时长、帧数、音轨和画幅；另看过渡、暗部及首尾，不能以源分镜替代成片。"
+    }
+  }
+}

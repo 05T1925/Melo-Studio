@@ -1,10 +1,24 @@
 ---
 name: melo-motion
-description: 用于 SVG 路径生长、手绘笔序、Logo 揭示、生成艺术、动画分层、缓动节拍、粒子循环、固定帧采样及无缝衔接。适合多画幅动效和从项目中提炼可复用片段；已有 Three.js 站点单纯卡顿应优先用专项排查技能。
+description: 用于动态中文、逐字排版、多层关键帧、贝塞尔缓动、遮罩揭幕、SVG 路径生长、手绘笔序、Logo 揭示、粒子循环、固定帧采样及无缝衔接。适合多画幅动效和从项目中提炼可复用片段；已有 Three.js 站点单纯卡顿应优先用专项排查技能。
 agent_created: true
 ---
 
 # 时间设计 · 固定帧
+
+## 从银灰渐入彩色
+
+在非循环配方中加入 `"reveal":{"start":12,"end":84}`，或在放映室点「渐入彩色」并设置帧号。`start` 及之前将色板转成等亮度灰阶，`end` 及之后完全恢复原色。中段在线性 sRGB 中按绝对帧缓动，图层、笔迹与正文共用色板。只处理来自 palette 的颜色，不改变透明度、自定义图形的硬编码颜色或原素材。不要直接套在循环末尾。
+
+用 `node studio.mjs sources 渐入彩色` 查方法来源。比较处理前后同一帧：片头有色差，结束后原始 RGBA 应完全一致；用 `diff` 而不是只查文件体积。仅在作品副本上试验。
+
+## 文字分层与时间轴（v1.2）
+
+- 在套件根执行 `node studio.mjs new winter-card --template letter`，直接编辑 `work/winter-card/scene.json` 的 layers。用 `node studio.mjs timeline work/winter-card/scene.json --frame 104` 看实际字号与可读时间；`preview` 的时间轴编辑器可改文案、位置、四个关键帧、字号与节奏。导出配方后用 `movie` 生成 MP4。
+- `keys` 严格递增，分别是入场前、末字就位、开始退场及完全消失帧；`stagger` 是字间延迟帧数，长句将受入场长度限制。`rise` 逐字上浮、`drift` 轻移、`gather` 聚拢、`wipe` 整行遮罩。`curve` 是归一化贝塞尔控制点 [x1,y1,x2,y2]，按时间反解。0 帧不一定适合当海报，检查 poster。
+- 文字用马善政简体字库转路径。仅支持字库覆盖的独立字形，不绕过缺字提示；不保证复杂文字连写。每层一行；适配宽度可能缩字，应检查最终尺寸。可在旧模板顶层加 layers，不用覆盖原绘图函数。字体和引擎只在含文字的离线预览内嵌。保存作品时连同来源许可保留。
+
+## 描线与采样
 
 对于画线、手签与标志显现，优先 `node studio.mjs trace examples/mark.json --frame 48` 检查笔长、完成度与笔尖位置，再运行 `preview`。
 

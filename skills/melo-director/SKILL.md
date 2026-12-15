@@ -1,0 +1,43 @@
+---
+name: melo-director
+description: 用于 Melo Studio 跨绘图、动画、视频、审片的创作编排，或规划同一母版的多种交付。根据现有素材和目标选择最短工作流，标明技能交接、宿主边界和验收条件。单项修图、单纯性能诊断及直接发布不走此入口。
+agent_created: true
+---
+
+# Melo Director · 从交付物倒推工作
+
+**先定做到哪里为止。** 只安排需要的技能，不替专业技能做创作判断。把一项委托翻译成一份简报和一张待办图，而非固定的五步流水线。本入口只读、只输出计划，不执行图中的动作。套件根运行 `node studio.mjs route scene still preview movie`；查看 `route list`、`route demo` 或 `route check`。`plan` 仍只校验场景。
+
+## 先查可复用能力
+
+在套件根执行 `node studio.mjs sources 粒子`、`node studio.mjs sources org:vibe-motion`、`node studio.mjs sources --skill review` 或 `node studio.mjs sources --mode method`，也可在离线放映室打开「参考库」。`catalog.json` 记录复用决策；[上游指纹](references/upstreams.json) 只存选中路径的提交与文件对象，不含上游实现。优先用已接入能力；候选先独立试验，只借鉴方法的条目不能当作已获源码和媒体分发授权。按输入、产出、必要依赖、许可和验收安排交接，不运行上游安装脚本。
+
+维护者需要复查时才在可信主库显式运行 `python3 -B tools/pin-sources.py`，使用已授权的 gh 联网核对公开文件元数据；`--propose` 只另存候选锁。先读变化、许可、署名和兼容性，再决定是否更新。常规运行、预览与验收不联网。
+
+## 识别委托
+
+1. 提取已有输入、最终交付、授权范围和不可改变的要求。区别“画一张插画”“让它动起来”“要透明帧”“要视频”和“只审片”。只问会改变路线或使交付不可逆的问题。不为已有成片推断重制需求。
+2. 选一个 `source`：构想 `idea`、已有场景或笔迹配方 `scene`、连号 PNG `sequence`、宿主时间轴 `host`、现有视频 `movie`。多份无关素材分开规划，不把位图假设为分层 SVG。输入不在支持范围时说明差距，不代用近似路线。
+3. 选非空 `targets`，按需补 `title`、`fps`、`loop`、`transparent`、`audio`。布尔值不是文件路径或授权。`fps` 是预期值，不改变场景；画幅、帧段、路径和种子仍以实际 `scene.json` 为准。成片默认无声。透明母版与实底 MP4 分开出计划，实底颜色由创作者确认。
+
+## 生成和使用计划
+
+在本技能目录运行以下命令。若从套件根调用，给脚本加上 `skills/melo-director/` 前缀，或使用 `node studio.mjs route` 代替 `node scripts/plan.mjs`。脚本只使用 Node 内置模块，不自动读取其他工作区。
+
+```sh
+node scripts/plan.mjs list
+node scripts/plan.mjs list 粒子
+node scripts/plan.mjs idea storyboard
+node scripts/plan.mjs scene still preview movie
+node scripts/plan.mjs scene frames --transparent --loop
+node scripts/plan.mjs host movie
+node scripts/plan.mjs movie review
+node scripts/plan.mjs brief assets/brief.json
+```
+
+- 用 `demo` 重放[简报示例](assets/brief.json)。用 `check` 加套件根目录核对路线与技能源；省略目录时检查当前工作目录。另在可信套件根运行 `node studio.mjs check` 验证实际渲染环境。二者都不等于作品通过验收。
+- 先处理 `beforeStart`，再按 `steps` 读取对应技能。`skills` 是去重索引，不是执行顺序。`needs` 指上游步骤或原始输入 `$input`；`ops` 是套件动作提示，不是 shell 指令，空数组表示人工或宿主交接。只认可真实 `output` 和通过 `gate` 的证据。`external` 为真时回到使用方项目，没有适配器就停。
+- 只做规划时交付目标、依赖、检查点和未确认项后停止。明确要求制作时，按项目授权另行执行专业操作；保留输入和旧输出。被阻塞的分支不得标记为完成。修订上游后重新检查所有依赖者。
+- 不调用任意自定义命令，不自动安装、联网、上传、提交、更新基线或发布。完整交付时区分源母版、预览、成片、实测证据与未验项。
+
+维护路线时改[交接图](references/routes.json)，不要另写一套关键词分发。套件根用 `node studio.mjs deploy --update --dry-run` 对照逐文件摘要，明确需要后再更新；`node studio.mjs deploy --verify` 校验部署副本与锁。复用带文字的冬日片头时，先按 `route scene still preview movie` 编排，随后由创作者决定是否实际制作。
