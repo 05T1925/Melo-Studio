@@ -8,6 +8,10 @@ agent_created: true
 
 在含有 `studio.mjs` 的套件目录运行；宿主项目内通常为 `.workbuddy/creative-skills/`。
 
+## 输出与审片交接（v1.9）
+
+向审片方交接同一次 `movie` 的成片、`render.json`、帧段和对应原稿。有合成声时同时保留同目录 `mix.wav`，静音则注明 `--mute`。独立海报记录源帧号。用 `deliver` 建立关联后再用 `screen --pack` 交付。脚本素材、外部替换音轨和透明母版不在自动重建范围，不应强行标为通过。`--credit` 记录不代表授权已核验。
+
 ## 多镜输出（v1.8）
 
 `node studio.mjs cut examples/voyage.json --pack --mix` 可输出内嵌清单与总片混音。单镜头声音用 source、mute、auto、ink 或 winter，增益 0–1。转场按采样位置交叉淡化，硬切两端使用防爆音短窗。试听不改变导出。剪辑中循环素材也只截取一次源区间。用 `movie examples/voyage.json --from 150 --count 12` 试片，再输出整片。`--mute` 保留画面但移除音轨。`sound` 可按总片帧号导出一段原混音，不允许对整片套用单场景预设。

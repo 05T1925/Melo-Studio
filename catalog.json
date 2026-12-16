@@ -6,7 +6,7 @@
     {"id":"melo-vector","name":"矢量绘图","tag":"VECTOR","command":"outline examples/flight.json --layer title --join","prompt":"保留分层笔迹与抬笔关系；手绘压感不足时用速度估宽。分别交付合成静帧、可编辑配方和可重用轮廓。"},
     {"id":"melo-motion","name":"时间设计","tag":"MOTION","command":"morph examples/flight.json --frame 126 --join","prompt":"先核对同名笔画的抬笔段和开闭关系，再让原笔迹按弧长映射到目标轮廓。检查交接帧并抽取中间态转为粒子。"},
     {"id":"melo-video","name":"视频导出","tag":"VIDEO","command":"sound examples/chimes.json","prompt":"按画面动作安排声部、声像与尾音，输出独立 WAV 和 H.264 影片，解码核对事件位置。无声需求保留动作且不写音轨，外部素材先确认授权。"},
-    {"id":"melo-review","name":"成片验收","tag":"PROOF","command":"check","prompt":"核查成片实际解码帧数、时长、音轨和首尾变化，生成九宫格并区分实测与未确认项。"}
+    {"id":"melo-review","name":"成片验收","tag":"PROOF","command":"deliver examples/voyage.json --film 影片.mp4 --receipt 渲染记录.json","prompt":"把指定配方、实际成片、海报、混音和渲染记录关联到同一帧段。逐帧核对声画，区分提示与错误，深验后再生成离线审片页和可迁移交付包。"}
   ],
   "picks":[
     {"name":"交付清单与逐文件校验","repo":"LibraryOfCongress/bagit-python","file":"src/bagit/__init__.py","area":"画质验收","skill":"review","mode":"method","scope":"按固定文件角色建立相对路径与摘要清单，单独核对缺件、额外项和内容变化。","limit":"借鉴核对原则，不复制实现或声明兼容 BagIt；许可信息须独立确认。"},

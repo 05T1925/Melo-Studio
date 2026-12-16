@@ -8,6 +8,10 @@ agent_created: true
 
 **先定做到哪里为止。** 只安排需要的技能，不替专业技能做创作判断。把一项委托翻译成一份简报和一张待办图，而非固定的五步流水线。本入口只读、只输出计划，不执行图中的动作。套件根运行 `node studio.mjs route scene still preview movie`；查看 `route list`、`route demo` 或 `route check`。`plan` 仍只校验场景。
 
+## 跨媒介验收交接（v1.9）
+
+已有配方和成片需要移交时，另交给 `melo-review` 关联现有文件；只有明确制作时才安排 `movie`。常规 `route` 仍然是只读计划，不替客户选用路径，也不意味着文件、声画或授权已经通过验收。保留实际目录的清单摘要；多个版本可用 `screen` 对照，`--pack` 仅对本地深验通过的交件生成压缩包。不上传成片。
+
 ## 先查可复用能力
 
 在套件根执行 `node studio.mjs sources 粒子`、`node studio.mjs sources org:vibe-motion`、`node studio.mjs sources --skill review` 或 `node studio.mjs sources --mode method`，也可在离线放映室打开「参考库」。`catalog.json` 记录复用决策；[上游指纹](references/upstreams.json) 只存选中路径的提交与文件对象，不含上游实现。优先用已接入能力；候选先独立试验，只借鉴方法的条目不能当作已获源码和媒体分发授权。按输入、产出、必要依赖、许可和验收安排交接，不运行上游安装脚本。

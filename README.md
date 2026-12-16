@@ -6,7 +6,7 @@
 
 [快速开始](#快速开始) · [选择示例](#选择示例) · [创作流程](#创作流程) · [技能索引](#技能索引) · [开发路线](#开发路线) · [开发与版本交接规范](AGENTS.md)
 
-> 以下示例以 [v1.8.0](https://github.com/05T1925/Melo-Studio/tree/v1.8.0) 为基准。放映室默认展示《一纸入夜》剪辑台。点击「有声试听」看云字化鹤，听铃声过渡到水面，最后归入星蝶。普通播放初始静音。
+> 以下示例以 [v1.9.0](https://github.com/05T1925/Melo-Studio/tree/v1.9.0) 为基准。放映室默认展示《一纸入夜》剪辑台。普通播放初始静音，点「有声试听」开启。已有影片请看[跨媒介交付与复核](#跨媒介交付与复核)：从配方、海报和混音追溯到实际成片，按素材源帧对照不同版本。
 
 ## 快速开始
 
@@ -60,6 +60,20 @@ node studio.mjs verify 验收目录 --digest 清单摘要 --deep
 报告包含每帧实际时间戳、全尺寸 RGB 平均绝对误差、12 × 8 分区的最大平均颜色偏差、源片帧号和声轨残差。RGB 均差大于 8、分区偏差大于 32、时间偏差大于 0.05 帧、声音 RMS 差达到 0.04 或残差大于 0.045 会定位到帧。另核对整段声音相关性。暗场、亮场、停留、短时亮度回返只提示复看。`proof.png` 每行依次为母版、实际解码、六倍色差示意。错误配对返回 2，保留对照结果；无法读入或规格不兼容返回 1。输入文件不会被覆盖。
 
 `verify` 核对固定文件清单、摘要及依赖关系；`--deep` 重算所有源帧、海报、声音和实际成片对照，要求报告与证据逐字节相符。请用相同版本与运行依赖，跨平台差异要复查。把 `digest` 通过可信渠道单独保存，再用 `--digest` 比对；没有外部摘要时只验证内部一致性，不是数字签名、作者证明、授权审核或人工审片。
+
+### 离线审片与打包
+
+```sh
+node studio.mjs screen 长版验收目录 短版验收目录 静音版验收目录
+node studio.mjs screen 长版验收目录 短版验收目录 静音版验收目录 --pack
+node studio.mjs verify-set 解包后的Melo-Delivery目录 --digest 总清单摘要 --deep
+```
+
+`screen` 输入 1–4 个 `deliver` 返回的独立目录。单文件 `screen.html` 内嵌成片与抽帧图，初始静音；点选帧号、波形或提示复看，方向键逐帧。浏览器定位仅供观察；逐帧数据来自解码器。三个抽帧格是母版、成片和 6 倍差异。多版本可按相同素材内容摘要与本地帧号定位，重复或缺失时不猜测。转场中若只对上一侧，会提示部分匹配。画面一致不代表声音一致。受内嵌体积限制，影片、取样图与帧表合计最多 96 MiB；超出时拆段核验。
+
+默认仅核对清单并呈现原报告，允许查看内容不合格的诊断结果（退出码 2）。加 `--pack` 后逐个深验，任一失败都不会生成正式 ZIP。打包需要 Python 3 标准库，不增加运行包依赖。返回 `archive.sha256` 是压缩包的字节摘要，`digest` 是总清单摘要；不能混用。压缩包内 `index.json` 绑定审片页与各目录 `v1/`、`v2/` 等；目录编号为本次输入顺序，不是软件版本号。`verify-set` 读取解包目录而非 ZIP。`--deep` 还会从各版本内容重建页面核对，建议用同版本工具。
+
+审片页和创作交付包都包含用户媒体，交付包还包含完整配方及其登记素材（包括时间轴未用到的素材）。审阅隐私和授权后再自行分享。通用源码包与具体作品交付包分开生成，不会把作品加入源码。技术通过不代表人工听审、版权许可或设备适配通过。
 
 ### 多镜头剪辑清单
 
@@ -297,7 +311,7 @@ Skill 说明如何做创作判断，CLI 负责可重复的计算。可以直接�
 | [melo-vector](skills/melo-vector/SKILL.md) | 如何控制笔锋、提取字形与保留可编辑图层？ | `still`、`outline`、`morph` |
 | [melo-motion](skills/melo-motion/SKILL.md) | 如何安排笔序、运镜、风场与循环？ | `trace`、`anchors`、`cloud`、`lens`、`field`、`preview` |
 | [melo-video](skills/melo-video/SKILL.md) | 如何配音、混音或静音，并交付视频与独立声轨？ | `sound`、`frames`、`movie`、`encode`、`probe` |
-| [melo-review](skills/melo-review/SKILL.md) | 实际成片是否符合交付规格？ | `probe`、`sheet`、`diff`、`blink` |
+| [melo-review](skills/melo-review/SKILL.md) | 实际成片能否追溯到配方、原画和混音？ | `probe`、`sheet`、`diff`、`blink`、`deliver`、`verify`、`screen`、`verify-set` |
 
 ### 可选：在 WorkBuddy 项目中使用
 
@@ -318,6 +332,8 @@ Skill 说明如何做创作判断，CLI 负责可重复的计算。可以直接�
 | [lib/lens.mjs](lib/lens.mjs) · [lib/lens-panel.mjs](lib/lens-panel.mjs) | 按弧长取景、焦点投影、画幅检查和机位编辑 |
 | [lib/particles.mjs](lib/particles.mjs) · [lib/particle-panel.mjs](lib/particle-panel.mjs) | 空间点集、近邻编译、逐帧求值和离线控制面板 |
 | [lib/cut.mjs](lib/cut.mjs) · [lib/reel.mjs](lib/reel.mjs) · [lib/composite.mjs](lib/composite.mjs) | 剪辑清单、素材解析、转场与混音 |
+| [lib/inspector.mjs](lib/inspector.mjs) · [lib/delivery.mjs](lib/delivery.mjs) | 流式逐帧检查、文件关系、交付目录与重建核验 |
+| [lib/screening.mjs](lib/screening.mjs) · [lib/suite.mjs](lib/suite.mjs) · [tools/pack_delivery.py](tools/pack_delivery.py) | 离线审片、版本对照与白名单作品交付包 |
 | [lib/cut-panel.mjs](lib/cut-panel.mjs) · [lib/cut-check.mjs](lib/cut-check.mjs) | 离线编排与解码交接帧检查 |
 | [lib/sound.mjs](lib/sound.mjs) · [lib/sound-panel.mjs](lib/sound-panel.mjs) · [lib/audio-check.mjs](lib/audio-check.mjs) | 立体声合成、离线试听、帧级混音与实际解码检查 |
 | [lib/media.mjs](lib/media.mjs) · [lib/registry.mjs](lib/registry.mjs) | 编码与解码验证、环境检查、项目级部署 |
@@ -347,6 +363,7 @@ python3 -B tools/bundle.py # 可选：用 Python 3 生成可迁移源码包
 | 已发布 · [v1.6.0](https://github.com/05T1925/Melo-Studio/tree/v1.6.0) | 手绘压感与速度笔锋、同拓扑形变、文字与姿态转轮廓、原创示例《云起成鹤》。 |
 | 已发布 · [v1.7.0](https://github.com/05T1925/Melo-Studio/tree/v1.7.0) | 程序合成、分轨试听、起落包络、片段混音、静音导出、解码核对及原创示例《月下听铃》。 |
 | 已发布 · [v1.8.0](https://github.com/05T1925/Melo-Studio/tree/v1.8.0) | 多镜头剪辑、裁切重排、五种交接、跨镜混音和成片交接帧比对，原创剪辑《一纸入夜》。 |
-| 下一阶段 · v1.9 | 先复检 v1.8，再推进跨媒介审片与交付，优先验证配方、静帧、声音与成片证据能否互相追溯。 |
+| 已发布 · [v1.9.0](https://github.com/05T1925/Melo-Studio/tree/v1.9.0) | 跨媒介逐帧核对、原始交件关联、离线审片与同源帧对照，交付集移机深验。 |
+| 下一阶段 · v1.10 | 先复检 v1.9，再推进审片批注与修订复核：以素材摘要和帧号关联意见，区分已复核、待复看和素材已替换。 |
 
 长期的分工是：**创作方法写进技能，通用算法放进工具，风格保存为配方，项目特有的交互和素材留在原项目。**
