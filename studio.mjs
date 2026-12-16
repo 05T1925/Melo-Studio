@@ -22,6 +22,9 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
   deploy [--update] [--dry-run|--verify]    预检或核验技能及资源，拒绝覆盖私改
   route list|demo|check|brief 文件.json      只规划；例如 route scene still preview movie
   new 作品名 [--template orbit|mark|seal|winter|letter|nova|halo|fjord|flight|chimes|voyage]  在 work/ 下创建独立场景
+  deliver 配方.json --film 成片.mp4 [--receipt render.json] [--from N --count N --frame N]
+          [--png 海报.png] [--wav 混音.wav | --mute]  建立本地逐帧验收目录
+  verify 验收目录 [--digest 清单SHA256] [--deep]  验文件；深验重算源帧和音画
   cut 剪辑.json [--frame N] [--pack] [--mix]  时间轴、对应源帧、内嵌母版和混音
   sound 场景.json [--preset auto|ink|winter] [--from N --count N]  导出立体声 WAV 与逐帧能量报告
   timeline 场景.json [--frame 48]           查看图层关键帧和文字可读区间
@@ -45,6 +48,7 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
 源包复用：python3 -B tools/bundle.py，仅打包技能、通用示例、源码、依赖锁与放映室。\n所有作品输出到本库 outputs/ 独立子目录；只对可信的本地脚本执行渲染。`;
 async function main(){
   if(['help','--help','-h'].includes(op))return usage;
+  if(op==='deliver'||op==='verify')return (await import('./lib/delivery.mjs')).deliveryCLI(op,argv);
   if(op==='diff'||op==='blink')return (await import('./lib/review.mjs')).review(op,argv);
   if(op==='sources')return (await import('./lib/sources.mjs')).querySources(argv);
   if(op==='route'){

@@ -9,6 +9,8 @@
     {"id":"melo-review","name":"成片验收","tag":"PROOF","command":"check","prompt":"核查成片实际解码帧数、时长、音轨和首尾变化，生成九宫格并区分实测与未确认项。"}
   ],
   "picks":[
+    {"name":"交付清单与逐文件校验","repo":"LibraryOfCongress/bagit-python","file":"src/bagit/__init__.py","area":"画质验收","skill":"review","mode":"method","scope":"按固定文件角色建立相对路径与摘要清单，单独核对缺件、额外项和内容变化。","limit":"借鉴核对原则，不复制实现或声明兼容 BagIt；许可信息须独立确认。"},
+    {"name":"用摘要绑定验收对象","repo":"in-toto/attestation","file":"spec/v1/statement.md","area":"画质验收","skill":"review","mode":"spec","scope":"分开记录被核对的内容与对它的判断，使用独立摘要绑定本次版本。","limit":"只对照概念，不分发第三方文本；本地摘要不构成数字签名或作者证明。"},
     {"name":"镜头交叠与素材区间","repo":"AcademySoftwareFoundation/OpenTimelineIO","file":"src/opentimelineio/transition.h","area":"时间与分镜","skill":"storyboard","mode":"method","scope":"区分素材的入出点和剪辑轴交接区。使用自己的单轨、排他结束帧模型，不改原素材分镜。","limit":"只作方法对照，不导入或输出 OTIO 文件。"},
     {"name":"双路等功率淡化","repo":"Tonejs/Tone.js","file":"Tone/component/channel/CrossFade.ts","area":"声音与字幕","skill":"video","mode":"method","scope":"借鉴等功率双路交接原则，以全局样本位置决定交叠处的增益。","limit":"等功率不等于消除相位抵消；保留过载统计，未引入第三方音频实现。"},
     {"name":"声音包络的起落","repo":"Tonejs/Tone.js","file":"Tone/component/envelope/Envelope.ts","area":"声音与字幕","skill":"video","mode":"method","scope":"区分起音、延续与释放；使用整帧边界换算采样位置，并用短窗保护两端。","limit":"仅参考时序设计，不带入音频样本或运行依赖。"},

@@ -1,6 +1,18 @@
 {
   "schema": 1,
   "entries": {
+    "LibraryOfCongress/bagit-python/src/bagit/__init__.py": {
+      "commit": "4bd2713cedbe1f8e634567c20ef0dded9622011d",
+      "blob": "2b4adcebf0164d3254d01f2532578103b8df9dee",
+      "licenseHint": "UNKNOWN",
+      "archived": false
+    },
+    "in-toto/attestation/spec/v1/statement.md": {
+      "commit": "e3812a5945cb419e3829a416ea7fbed3e725bae2",
+      "blob": "630f773cb530fe5989fe2dbc30e7f73239cd943a",
+      "licenseHint": "NOASSERTION",
+      "archived": false
+    },
     "AcademySoftwareFoundation/OpenTimelineIO/src/opentimelineio/transition.h": {
       "commit": "fc952d1749909d79824249453f9e65fa505562af",
       "blob": "187eb785085057646e48da9f5f660a0a12149176",
