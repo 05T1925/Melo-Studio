@@ -8,6 +8,10 @@ agent_created: true
 
 **先定做到哪里为止。** 只安排需要的技能，不替专业技能做创作判断。把一项委托翻译成一份简报和一张待办图，而非固定的五步流水线。本入口只读、只输出计划，不执行图中的动作。套件根运行 `node studio.mjs route scene still preview movie`；查看 `route list`、`route demo` 或 `route check`。`plan` 仍只校验场景。
 
+## 多画幅编排（v1.13）
+
+优先 `sources --area 多画幅编排 --pinned` 了解分层适配、标题测量和输出契约。项目可直接复用的是本地绘图、剪辑、混音、验收与 `aspect` 命令；外部 Skill、SDK 与预设只作参考。对已有分层剪辑，先安排 `melo-motion` 按镜头和目标比例处理取景，再由 `melo-video` 逐版输出、`melo-review` 回看最紧帧。只有成片、缺少图层时，不能声称已完成同等重排。
+
 ## 创作候选（v1.12）
 
 从已验收的内嵌剪辑和原会审出发，先 `takes list` 核对素材和待办，再安排创作方在 `takes edit` 试调，明确变化与保留项。未定位意见只能由创作方指定试调参照，不自动迁移或代为签收。导出历史后由视频环节 `takes render` 输出实际候选，审片环节 `takes send` 送回原意见上下文。选用只是记录选择，不覆盖母版。

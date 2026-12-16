@@ -6,6 +6,10 @@ agent_created: true
 
 # 成片验收 · 从证据做判断
 
+## 三画幅复核（v1.13）
+
+用 `aspect plan 原稿.json --layout layout.json --strict`。按各版 `*-bounds.json` 的 worst 和 local 回访最紧总片帧、原素材帧及相邻帧。题款按可见字形、云鹤按主笔线宽估算、风铃按铃体和纸签包络、粒子按点心测量。留白由作者决定，不能当作目标平台的官方安全区。复查印章、亮晕、飞雪、镜头重叠及边缘遮挡。重排后用 `aspect render 原稿.json --layout layout.json --pack`，复核三份影片的尺寸、时钟和混音及逐帧记录。归档 `verify-set --deep` 只证明技术复现，不代表人工认可。
+
 ## 修订候选（v1.12）
 
 1. 从技术通过的 `@reel` 验收目录配合 `--ledger` 运行 `takes list`。核实待办对应的总片帧与每个素材帧，未定位不得按进度猜测；手动指定的候选参照不是审阅者重新绑定。

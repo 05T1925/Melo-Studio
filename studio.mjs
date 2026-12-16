@@ -11,7 +11,7 @@ const fjord=join(root,'examples/fjord.json');
 const flight=join(root,'examples/flight.json');
 const chimes=join(root,'examples/chimes.json');
 const voyage=join(root,'examples/voyage.json');
-const usage=`Melo Studio · 本地创作库 1.12
+const usage=`Melo Studio · 本地创作库 1.13
 首次使用：从包根执行 npm ci --ignore-scripts --no-audit --no-fund --cache .cache/npm
 node studio.mjs 命令（作品路径相对于当前工作目录；默认示例为远山有信）
   list | skill 技能名 | sources | check     查技能、来源或环境
@@ -25,6 +25,8 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
   deliver 配方.json --film 成片.mp4 [--receipt render.json] [--from N --count N --frame N]
           [--png 海报.png] [--wav 混音.wav | --mute]  建立本地逐帧验收目录
   aspect plan 剪辑.json [--short 720 | --layout 画幅计划.json] [--strict]  三画幅配方和逐镜安全区
+  aspect edit 剪辑.json [--short 720 | --layout 画幅计划.json]  离线三联调节、按帧对照
+  aspect render 剪辑.json [--short 720 | --layout 画幅计划.json] [--pack]  安全区通过后编码三版并复核
   takes edit 验收目录 [--ledger 会审.json] [--history 候选.json]  离线同帧试调
   takes render 原版目录 --history 候选.json [--ledger 会审.json] [--id 代号 ...]  编码并逐帧验收
   takes send 原版目录 --history 候选.json --delivery 新版目录 [--id 代号] [--ledger 会审.json] [--prior 早期目录] [--pack]

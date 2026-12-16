@@ -6,7 +6,7 @@
 
 [快速开始](#快速开始) · [选择示例](#选择示例) · [创作流程](#创作流程) · [技能索引](#技能索引) · [开发路线](#开发路线) · [开发与版本交接规范](AGENTS.md)
 
-> 以下示例以 [v1.12.0](https://github.com/05T1925/Melo-Studio/tree/v1.12.0) 为基准。放映室默认展示《一纸入夜》剪辑台，普通播放初始静音。先做[成片交付](#跨媒介交付与复核)，再[按帧批注](#帧级批注和修订记录)、[多人会审](#多轮会审与合并)或[试调候选](#创作修订与候选)。
+> 以下示例以 [v1.13.0](https://github.com/05T1925/Melo-Studio/tree/v1.13.0) 为基准。默认展示《一纸入夜》剪辑台。可从[三画幅编排](#镜头级多画幅)开始，也可进入[成片交付](#跨媒介交付与复核)、[按帧批注](#帧级批注和修订记录)、[多人会审](#多轮会审与合并)或[试调候选](#创作修订与候选)。
 
 ## 快速开始
 
@@ -64,9 +64,14 @@ node studio.mjs verify 验收目录 --digest 清单摘要 --deep
 ### 镜头级多画幅
 
 ```sh
-node studio.mjs aspect plan examples/voyage.json --short 720 --strict
-node studio.mjs aspect plan examples/voyage.json --layout 画幅计划.json
+node studio.mjs aspect edit examples/voyage.json --short 720
+node studio.mjs aspect plan examples/voyage.json --layout layout.json --strict
+node studio.mjs aspect render examples/voyage.json --layout layout.json --pack
 ```
+
+第一条命令生成离线三联页。选画幅和镜头，逐帧调整位置、缩放和留白。页面下方可检索参考和导出来源。更改只在本页内存中；点击「导出画幅计划」，将后两条命令中的 `layout.json` 换成得到的文件。单独导出的本版配方可用 `still`、`movie` 再制，不能替代整套计划。也可不传计划直接使用默认值。
+
+`render` 在三版几何检查通过后才编码，任何未测或越界均返回 2 并保留诊断。分别生成三版影片、解码联系表和技术交件；`renders.json` 保存时钟、混音、原稿、各版配方与影片摘要。加 `--pack` 生成可供 `verify-set --deep` 重建的成片集，画幅计划和制作记录另存，勿混入已封装的技术交件。横方竖视图按总片帧对齐，不用不同画幅的像素差度量创作质量。
 
 支持从原始 `@reel` 中的 `@ink`、`@chimes`、`@particles` 镜头生成独立配方。短边取 180–2160 间 18 的倍数，默认分别生成 1280×720、720×720、720×1280。输出 `layout.json` 绑定内嵌原稿摘要，提供 `wide`、`square`、`tall` 三套设置，`safe` 是左、上、右、下四边留白占比，文字边距各再加 3%。`clips` 按镜头 ID 设置 `x/y` 偏移（画幅比例）、`zoom` 主体倍率、`textX/textY` 和 `type` 字号倍率。重新编排从同一原稿开始，不在改版之上反复缩放。
 
@@ -445,6 +450,8 @@ Skill 说明如何做创作判断，CLI 负责可重复的计算。可以直接�
 | [lib/cut.mjs](lib/cut.mjs) · [lib/reel.mjs](lib/reel.mjs) · [lib/composite.mjs](lib/composite.mjs) | 剪辑清单、素材解析、转场与混音 |
 | [lib/inspector.mjs](lib/inspector.mjs) · [lib/delivery.mjs](lib/delivery.mjs) | 流式逐帧检查、文件关系、交付目录与重建核验 |
 | [lib/annotations.mjs](lib/annotations.mjs) · [lib/notes.mjs](lib/notes.mjs) · [lib/evidence-view.mjs](lib/evidence-view.mjs) | 批注与源帧对应、独立命令及版本历史 |
+| [lib/aspects.mjs](lib/aspects.mjs) · [lib/adapt.mjs](lib/adapt.mjs) | 画幅布局、逐镜头检查及三版时钟约束 |
+| [lib/aspect-panel.mjs](lib/aspect-panel.mjs) · [lib/aspect-render.mjs](lib/aspect-render.mjs) | 离线联看、独立调节、三版编码与归档 |
 | [lib/takes.mjs](lib/takes.mjs) · [lib/take-cli.mjs](lib/take-cli.mjs) | 局部调参、共享素材拆分、候选与回退 |
 | [lib/take-panel.mjs](lib/take-panel.mjs) · [lib/resubmit.mjs](lib/resubmit.mjs) | 同帧试听对照、复用源帧和再送审 |
 | [lib/rounds.mjs](lib/rounds.mjs) · [lib/round-cli.mjs](lib/round-cli.mjs) | 投稿摘要、轮次、分歧与处置历史 |
@@ -484,6 +491,7 @@ python3 -B tools/bundle.py # 可选：用 Python 3 生成可迁移源码包
 | 已发布 · [v1.10.0](https://github.com/05T1925/Melo-Studio/tree/v1.10.0) | 帧级批注、区域标记、跨剪辑迁移、人工重新定位、逐版复核和修订差异重建。 |
 | 已发布 · [v1.11.0](https://github.com/05T1925/Melo-Studio/tree/v1.11.0) | 多人独立投稿、多轮合并、冲突保留与处置、分组进度及交付复核。 |
 | 已发布 · [v1.12.0](https://github.com/05T1925/Melo-Studio/tree/v1.12.0) | 从会审源帧试调独立候选，离线同帧对比、选用回退、批量渲染和重新送审。 |
-| 下一阶段 · v1.13 | 先复检 v1.12，再推进镜头级多画幅编排：为横、方、竖版分别调取景与主体安全区，沿用同一叙事与声音时钟。 |
+| 已发布 · [v1.13.0](https://github.com/05T1925/Melo-Studio/tree/v1.13.0) | 三画幅分镜重排、文字与动作边界、同帧编辑、批量成片与技术复核；新增可查的多画幅方法索引。 |
+| 下一阶段 · v1.14 | 先复检 v1.13，再推进跨画幅字幕与阅读节奏：共享词句时钟、按画幅换行与避让，检查字形碰撞和可读时长。 |
 
 长期的分工是：**创作方法写进技能，通用算法放进工具，风格保存为配方，项目特有的交互和素材留在原项目。**

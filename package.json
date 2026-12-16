@@ -1,6 +1,6 @@
 {
   "name": "melo-creative-skills",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "private": true,
   "type": "module",
   "description": "个人创作技能库：分镜、SVG、时间轴、编码与交付验收。",
@@ -8,7 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test tools/test.mjs tools/director.test.mjs tools/edition.test.mjs tools/sources.test.mjs tools/particles.test.mjs tools/lens.test.mjs tools/weather.test.mjs tools/brush.test.mjs tools/morph.test.mjs tools/sound.test.mjs tools/sync.test.mjs tools/cut.test.mjs tools/reel.test.mjs tools/delivery.test.mjs tools/screening.test.mjs tools/annotations.test.mjs tools/revision.test.mjs tools/rounds.test.mjs tools/panel-review.test.mjs tools/takes.test.mjs tools/resubmit.test.mjs tools/aspects.test.mjs",
+    "test": "node --test tools/test.mjs tools/director.test.mjs tools/edition.test.mjs tools/sources.test.mjs tools/particles.test.mjs tools/lens.test.mjs tools/weather.test.mjs tools/brush.test.mjs tools/morph.test.mjs tools/sound.test.mjs tools/sync.test.mjs tools/cut.test.mjs tools/reel.test.mjs tools/delivery.test.mjs tools/screening.test.mjs tools/annotations.test.mjs tools/revision.test.mjs tools/rounds.test.mjs tools/panel-review.test.mjs tools/takes.test.mjs tools/resubmit.test.mjs tools/aspects.test.mjs tools/aspect-render.test.mjs",
     "check": "node studio.mjs check",
     "preview": "node studio.mjs preview",
     "deploy": "node studio.mjs deploy"
