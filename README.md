@@ -61,6 +61,22 @@ node studio.mjs verify 验收目录 --digest 清单摘要 --deep
 
 `verify` 核对固定文件清单、摘要及依赖关系；`--deep` 重算所有源帧、海报、声音和实际成片对照，要求报告与证据逐字节相符。请用相同版本与运行依赖，跨平台差异要复查。把 `digest` 通过可信渠道单独保存，再用 `--digest` 比对；没有外部摘要时只验证内部一致性，不是数字签名、作者证明、授权审核或人工审片。
 
+### 多轮会审与合并
+
+每位审阅者从自己的 `notes.json` 提交；这份文件里的每条意见都会归到指定编号名下。不要把别人的整份历史当作自己的投稿。编号为小写字母开头的 1–32 位小写字母、数字或连字符，名称可用中文，同一编号保持同名。轮次为 1–9999，编号是自报的本地标识，不是登录身份、签名或访问控制。
+
+```sh
+node studio.mjs rounds submit 画面批注.json --reviewer picture --name 画面席 --round 1
+node studio.mjs rounds submit 声音批注.json --reviewer sound --name 声音席 --round 1
+node studio.mjs rounds merge 画面投稿.json 声音投稿.json
+node studio.mjs rounds check 目标验收目录 --ledger 会审.json
+node studio.mjs rounds decide 目标验收目录 --ledger 会审.json --group g1 --action keep --by lead --round 2 --reason "两条建议分开跟进"
+```
+
+每次写入都返回新的 `file`。同一投稿的摘要相同，重复导入只保留一份。归并的单位是审阅者编号和原批注编号；新一轮完整延续旧历史时，旧记录移入历史，缺项不等于撤销，倒退或分支全部保留。不同人的相同编号互不覆盖。只把同一目标帧、类别和区域的意见放在一起，全帧和局部不混同；文字只规范空白和 Unicode，不推测同义或立场。
+
+分组以本次 `check` 的目标版本和文件为准，合入新稿后请重新查看编号与成员顺序。`keep` 表示分别保留，`choose --pick 1` 选中该组从 1 开始的成员，`reopen` 重新讨论。旧决定只属于该版本和当时的成员，成员变动不沿用；并行处置需要再次确认。选择不删除其他投稿，不把待复核状态改成已复核。`rounds check 目录 --ledger 会审.json --strict` 只在有意见且各组无未决分歧、保留意见全部已复核时通过，否则返回 2。每份会审最多 48 份投稿、900 条原始记录、300 次处置；如需送入批注交付流程还要满足批注集容量限制。
+
 ### 帧级批注和修订记录
 
 ```sh

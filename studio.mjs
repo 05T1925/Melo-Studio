@@ -24,6 +24,11 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
   new 作品名 [--template orbit|mark|seal|winter|letter|nova|halo|fjord|flight|chimes|voyage]  在 work/ 下创建独立场景
   deliver 配方.json --film 成片.mp4 [--receipt render.json] [--from N --count N --frame N]
           [--png 海报.png] [--wav 混音.wav | --mute]  建立本地逐帧验收目录
+  rounds submit 批注.json --reviewer 编号 --round N [--name 显示名]  独立署名投稿
+  rounds merge 投稿或会审.json ...                 合并、去重并保留分支
+  rounds check 验收目录 ... --ledger 会审.json [--strict]  按版本汇总
+  rounds decide 验收目录 --ledger 会审.json --group g1 --action keep|choose|reopen
+          [--pick 1] --by 处置人编号 --round N --reason 依据
   notes add 验收目录 --frame N --text 意见 [--id 名称 --category picture --rect x,y,w,h --notes 旧批注.json]
   notes mark 验收目录 --notes 批注.json --id 名称 --state fixed|verified|reopened --reason 说明
   notes bind 验收目录 --notes 批注.json --id 名称 --frame N --reason 重定位依据
@@ -56,6 +61,7 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
 async function main(){
   if(['help','--help','-h'].includes(op))return usage;
   if(op==='notes')return (await import('./lib/notes.mjs')).notesCLI(argv);
+  if(op==='rounds')return (await import('./lib/round-cli.mjs')).roundCLI(argv);
   if(op==='deliver'||op==='verify')return (await import('./lib/delivery.mjs')).deliveryCLI(op,argv);
   if(op==='screen'||op==='verify-set')return (await import('./lib/suite.mjs')).screenCLI(op,argv);
   if(op==='diff'||op==='blink')return (await import('./lib/review.mjs')).review(op,argv);

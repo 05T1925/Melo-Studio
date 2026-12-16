@@ -9,6 +9,8 @@
     {"id":"melo-review","name":"成片验收","tag":"PROOF","command":"screen 原版验收目录 修订验收目录 --notes 批注.json","prompt":"核对母版和成片，按素材摘要与源帧定位批注，区分自动检查与人工复核。对照前后版本并记录修订依据，不明确的匹配交给人工定位。"}
   ],
   "picks":[
+    {"name":"并行意见保留","repo":"automerge/automerge","file":"javascript/src/conflicts.ts","area":"画质验收","skill":"review","mode":"method","scope":"区分同一键的不同提交，保留冲突各方的来源，不按最后导入顺序直接覆盖。","limit":"仅借鉴冲突表达的思路，不引入同步依赖，不宣称实现实时协同或完整 CRDT。"},
+    {"name":"分叉合并反例","repo":"automerge/automerge","file":"javascript/test/conflicts.ts","area":"画质验收","skill":"review","mode":"method","scope":"使用独立分支、重复导入和相反处置验证合并行为，确认所有原意见仍可追溯。","limit":"测试夹具和归并规则自行实现，不复制上游测试或示例数据。"},
     {"name":"镜头时间标记","repo":"AcademySoftwareFoundation/OpenTimelineIO","file":"src/opentimelineio/marker.h","area":"时间与分镜","skill":"review","mode":"method","scope":"分别记录批注指向的素材帧和剪辑帧，版本变化时重新核对对应关系。","limit":"仅参考时间标记模型，不导入第三方工程或复用其实现。"},
     {"name":"画面区域批注","repo":"w3c/web-annotation","file":"model/wd2/index.html","area":"画质验收","skill":"review","mode":"spec","scope":"参考目标、片段和区域选择的分离思路，区域用相对画幅的左上角与宽高表达。","limit":"仅对照公开草案，不复制标准文本，不声明实现完整的 Web Annotation 交换协议。"},
     {"name":"交付清单与逐文件校验","repo":"LibraryOfCongress/bagit-python","file":"src/bagit/__init__.py","area":"画质验收","skill":"review","mode":"method","scope":"按固定文件角色建立相对路径与摘要清单，单独核对缺件、额外项和内容变化。","limit":"借鉴核对原则，不复制实现或声明兼容 BagIt；许可信息须独立确认。"},

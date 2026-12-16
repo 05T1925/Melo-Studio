@@ -1,6 +1,18 @@
 {
   "schema": 1,
   "entries": {
+    "automerge/automerge/javascript/src/conflicts.ts": {
+      "commit": "d38fa0e14b66488c164d0372d50f6369f31f9a33",
+      "blob": "8f80c9ca512ebb48be30fcfe4292d72800e0c0fa",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "automerge/automerge/javascript/test/conflicts.ts": {
+      "commit": "d38fa0e14b66488c164d0372d50f6369f31f9a33",
+      "blob": "8fa5c89a70a71b0c9a2802ab15e504da627bd329",
+      "licenseHint": "MIT",
+      "archived": false
+    },
     "AcademySoftwareFoundation/OpenTimelineIO/src/opentimelineio/marker.h": {
       "commit": "fc952d1749909d79824249453f9e65fa505562af",
       "blob": "c465bb559ab20fe1d835924c5099229a0a1a1fd6",
