@@ -45,6 +45,19 @@ node studio.mjs preview
 
 ## 创作流程
 
+### 多镜头剪辑清单
+
+```sh
+node studio.mjs cut examples/voyage.json --frame 156
+node studio.mjs cut examples/voyage.json --pack --mix
+```
+
+`@reel` 的 `sources` 保存素材字典，可用内置数据母版短名（flight、chimes、fjord、halo、nova、letter、mark）、完整的内嵌数据配方或 `{"file":"自己的画稿.json"}`。文件限同目录普通 JSON，不读取脚本和嵌套剪辑。`--pack` 会将所有已登记素材写入独立 `reel.json`，分享前检查素材与授权；不改写原稿。`--mix` 另存立体声 WAV 和逐帧能量表。
+
+每段独立设置 `id`、`label`、`source`、`in` 和 `out`（含入点，不含出点）。入场 `transition` 包含 `type` 和 `frames`：硬切 `cut` 为 0，其他类型 `dissolve`、`iris`、`wipe`、`dip` 至少 2 帧；首镜只能硬切。前后交叠总和必须小于该段长度，至少留一帧独立画面。全片帧数等于各段长度之和减去所有入场重叠。`fade` 数组指定整片的入、出淡化帧数。支持 1–24 个镜头、最多 12 个素材、120 秒，同输出画幅、同帧率、实底；不静默拉伸或补帧。
+
+`audio` 取 `source`（没有声轨时保持静音）、`mute`、`auto`、`ink` 或 `winter`，`gain` 为 0–1。声音按源片时间截取，保留已触发的尾音，在交叠中按采样位置做等功率交叉淡化，硬切有约 4 ms 防爆音短窗。完全静音的剪辑可以显式导出静默 WAV，但视频默认不写空轨。`cut --frame` 同时报告总片和两侧的本地帧号。
+
 ### 试听、输出与音画核对
 
 ```sh

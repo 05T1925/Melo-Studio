@@ -21,6 +21,7 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
   deploy [--update] [--dry-run|--verify]    预检或核验技能及资源，拒绝覆盖私改
   route list|demo|check|brief 文件.json      只规划；例如 route scene still preview movie
   new 作品名 [--template orbit|mark|seal|winter|letter|nova|halo|fjord|flight|chimes]  在 work/ 下创建独立场景
+  cut 剪辑.json [--frame N] [--pack] [--mix]  时间轴、对应源帧、内嵌母版和混音
   sound 场景.json [--preset auto|ink|winter] [--from N --count N]  导出立体声 WAV 与逐帧能量报告
   timeline 场景.json [--frame 48]           查看图层关键帧和文字可读区间
   plan [场景.json]                          校验分镜与路径，不执行绘图模块
@@ -49,8 +50,8 @@ async function main(){
     const {cli}=await import('./skills/melo-director/scripts/plan.mjs');
     return cli(argv.length===1 && argv[0]==='check'?['check',root]:argv);
   }
-  const flags={sound:['from','count','preset'],preview:['sources'],deploy:['update','dry-run','verify'],new:['template'],anchors:['stroke','points'],field:['frame','scan'],lens:['frame','scan'],cloud:['stroke','points','frame'],particleize:['stroke','points'],morph:['frame','join'],outline:['layer','join'],trace:['frame'],timeline:['frame'],movie:['from','count','audio','mute','credit'],frames:['from','count'],probe:['against','from'],encode:['fps','audio','credit'],still:['frame']}[op]??[];
-  const {positionals:pos,values:v}=parseArgs({args:argv,allowPositionals:true,options:Object.fromEntries(flags.map(k=>[k,{type:['update','dry-run','verify','sources','scan','join','mute'].includes(k)?'boolean':'string'}]))});
+  const flags={cut:['frame','pack','mix'],sound:['from','count','preset'],preview:['sources'],deploy:['update','dry-run','verify'],new:['template'],anchors:['stroke','points'],field:['frame','scan'],lens:['frame','scan'],cloud:['stroke','points','frame'],particleize:['stroke','points'],morph:['frame','join'],outline:['layer','join'],trace:['frame'],timeline:['frame'],movie:['from','count','audio','mute','credit'],frames:['from','count'],probe:['against','from'],encode:['fps','audio','credit'],still:['frame']}[op]??[];
+  const {positionals:pos,values:v}=parseArgs({args:argv,allowPositionals:true,options:Object.fromEntries(flags.map(k=>[k,{type:['update','dry-run','verify','sources','scan','join','mute','pack','mix'].includes(k)?'boolean':'string'}]))});
   if(pos.length>1||(['check','deploy','list'].includes(op)&&pos.length))throw Error('多余位置参数，见 help');
   for(const k of ['fps','from','count','frame','points']) if(v[k]!==undefined){if(!/^\d+$/.test(v[k])||!Number.isSafeInteger(Number(v[k])))throw Error(`无效选项 ${k}`);v[k]=Number(v[k]);}
   const [arg]=pos;
@@ -82,6 +83,23 @@ async function main(){
   const {load,plan,trace,scaffold,picture,raster,frameRange,writeFrame,board}=await import('./lib/scene.mjs');
   if(op==='new')return scaffold(arg,v.template);
   const src=arg?resolve(arg):examples[2];
+  if(op==='cut'){
+    if(!arg)throw Error('需要剪辑配方');
+    const {openReel}=await import('./lib/reel.mjs'),{cut}=await import('./lib/cut.mjs');
+    const {doc,bank,timeline}=openReel(src);
+    const result={title:doc.title,...timeline};
+    if(v.frame!==undefined)result.position=cut.at(timeline,v.frame);
+    if(v.pack||v.mix){
+      const out=resultDir('cut');
+      if(v.pack){result.file=join(out,'reel.json');writeFileSync(result.file,JSON.stringify(doc,null,2)+'\n',{flag:'wx'});}
+      if(v.mix){
+        const {sound}=await import('./lib/sound.mjs'),{pcm,report}=cut.mix(timeline,bank);
+        result.audio=join(out,'mix.wav');result.analysis=join(out,'mix.json');
+        writeFileSync(result.audio,sound.wav(pcm),{flag:'wx'});writeFileSync(result.analysis,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
+      }
+    }
+    return result;
+  }
   if(op==='plan')return plan(src);
   if(op==='sound'){
     if(!arg)throw Error('需要场景路径');

@@ -9,6 +9,8 @@
     {"id":"melo-review","name":"成片验收","tag":"PROOF","command":"check","prompt":"核查成片实际解码帧数、时长、音轨和首尾变化，生成九宫格并区分实测与未确认项。"}
   ],
   "picks":[
+    {"name":"镜头交叠与素材区间","repo":"AcademySoftwareFoundation/OpenTimelineIO","file":"src/opentimelineio/transition.h","area":"时间与分镜","skill":"storyboard","mode":"method","scope":"区分素材的入出点和剪辑轴交接区。使用自己的单轨、排他结束帧模型，不改原素材分镜。","limit":"只作方法对照，不导入或输出 OTIO 文件。"},
+    {"name":"双路等功率淡化","repo":"Tonejs/Tone.js","file":"Tone/component/channel/CrossFade.ts","area":"声音与字幕","skill":"video","mode":"method","scope":"借鉴等功率双路交接原则，以全局样本位置决定交叠处的增益。","limit":"等功率不等于消除相位抵消；保留过载统计，未引入第三方音频实现。"},
     {"name":"声音包络的起落","repo":"Tonejs/Tone.js","file":"Tone/component/envelope/Envelope.ts","area":"声音与字幕","skill":"video","mode":"method","scope":"区分起音、延续与释放；使用整帧边界换算采样位置，并用短窗保护两端。","limit":"仅参考时序设计，不带入音频样本或运行依赖。"},
     {"name":"双声道声像","repo":"Tonejs/Tone.js","file":"Tone/component/channel/Panner.ts","area":"声音与字幕","skill":"video","mode":"method","scope":"参考左右定位语义。按正弦与余弦权重分配单声源，不在每段导出后单独归一化。","limit":"声像不等于三维声学模拟，不复用示例素材。"},
     {"name":"闭环起点匹配","repo":"veltman/flubber","file":"src/rotate.js","area":"绘图与路径","skill":"motion","mode":"method","scope":"比较闭环起点偏移的对应代价；先对齐绕向，再匹配弧长位置。","limit":"独立计算，不假设不同子路径可以自由互换。"},

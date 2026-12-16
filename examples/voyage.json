@@ -1,0 +1,11 @@
+{
+  "art":"@reel", "title":"一纸入夜", "width":1280, "height":720, "fps":24,
+  "poster":142, "fade":[12,18],
+  "sources":{"paper":"flight","glass":"chimes","harbour":"fjord","sky":"halo"},
+  "clips":[
+    {"id":"ink","label":"云起","source":"paper","in":0,"out":168,"audio":"ink","gain":0.94,"transition":{"type":"cut","frames":0}},
+    {"id":"moon","label":"铃响","source":"glass","in":24,"out":138,"audio":"source","gain":0.69,"transition":{"type":"iris","frames":24}},
+    {"id":"shore","label":"夜渡","source":"harbour","in":16,"out":156,"audio":"winter","gain":0.96,"transition":{"type":"dissolve","frames":22}},
+    {"id":"wing","label":"蝶梦","source":"sky","in":38,"out":184,"audio":"winter","gain":0.85,"transition":{"type":"wipe","frames":18}}
+  ]
+}
