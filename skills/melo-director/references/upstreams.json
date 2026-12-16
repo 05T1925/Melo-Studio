@@ -1,6 +1,18 @@
 {
   "schema": 1,
   "entries": {
+    "AcademySoftwareFoundation/OpenTimelineIO/src/opentimelineio/marker.h": {
+      "commit": "fc952d1749909d79824249453f9e65fa505562af",
+      "blob": "c465bb559ab20fe1d835924c5099229a0a1a1fd6",
+      "licenseHint": "Apache-2.0",
+      "archived": false
+    },
+    "w3c/web-annotation/model/wd2/index.html": {
+      "commit": "74992e5d3ca3ac10b3289f6c855c876cc9b024a1",
+      "blob": "fd234a8dc451bbad089437ec1a892fbc894d14e4",
+      "licenseHint": "NOASSERTION",
+      "archived": false
+    },
     "LibraryOfCongress/bagit-python/src/bagit/__init__.py": {
       "commit": "4bd2713cedbe1f8e634567c20ef0dded9622011d",
       "blob": "2b4adcebf0164d3254d01f2532578103b8df9dee",

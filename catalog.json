@@ -9,6 +9,8 @@
     {"id":"melo-review","name":"成片验收","tag":"PROOF","command":"deliver examples/voyage.json --film 影片.mp4 --receipt 渲染记录.json","prompt":"把指定配方、实际成片、海报、混音和渲染记录关联到同一帧段。逐帧核对声画，区分提示与错误，深验后再生成离线审片页和可迁移交付包。"}
   ],
   "picks":[
+    {"name":"镜头时间标记","repo":"AcademySoftwareFoundation/OpenTimelineIO","file":"src/opentimelineio/marker.h","area":"时间与分镜","skill":"review","mode":"method","scope":"分别记录批注指向的素材帧和剪辑帧，版本变化时重新核对对应关系。","limit":"仅参考时间标记模型，不导入第三方工程或复用其实现。"},
+    {"name":"画面区域批注","repo":"w3c/web-annotation","file":"model/wd2/index.html","area":"画质验收","skill":"review","mode":"spec","scope":"参考目标、片段和区域选择的分离思路，区域用相对画幅的左上角与宽高表达。","limit":"仅对照公开草案，不复制标准文本，不声明实现完整的 Web Annotation 交换协议。"},
     {"name":"交付清单与逐文件校验","repo":"LibraryOfCongress/bagit-python","file":"src/bagit/__init__.py","area":"画质验收","skill":"review","mode":"method","scope":"按固定文件角色建立相对路径与摘要清单，单独核对缺件、额外项和内容变化。","limit":"借鉴核对原则，不复制实现或声明兼容 BagIt；许可信息须独立确认。"},
     {"name":"用摘要绑定验收对象","repo":"in-toto/attestation","file":"spec/v1/statement.md","area":"画质验收","skill":"review","mode":"spec","scope":"分开记录被核对的内容与对它的判断，使用独立摘要绑定本次版本。","limit":"只对照概念，不分发第三方文本；本地摘要不构成数字签名或作者证明。"},
     {"name":"镜头交叠与素材区间","repo":"AcademySoftwareFoundation/OpenTimelineIO","file":"src/opentimelineio/transition.h","area":"时间与分镜","skill":"storyboard","mode":"method","scope":"区分素材的入出点和剪辑轴交接区。使用自己的单轨、排他结束帧模型，不改原素材分镜。","limit":"只作方法对照，不导入或输出 OTIO 文件。"},

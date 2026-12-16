@@ -61,6 +61,22 @@ node studio.mjs verify 验收目录 --digest 清单摘要 --deep
 
 `verify` 核对固定文件清单、摘要及依赖关系；`--deep` 重算所有源帧、海报、声音和实际成片对照，要求报告与证据逐字节相符。请用相同版本与运行依赖，跨平台差异要复查。把 `digest` 通过可信渠道单独保存，再用 `--digest` 比对；没有外部摘要时只验证内部一致性，不是数字签名、作者证明、授权审核或人工审片。
 
+### 帧级批注和修订记录
+
+批注附在已生成的 `deliver` 验收目录之外，不改动成片、母版或原始验收记录。下列命令中的目录、帧号和文件名应替换为实际值；每次变更返回新的 `file`，下一步传入该文件，不覆盖旧记录。
+
+```sh
+node studio.mjs notes add 长版目录 --frame 120 --id wing --category picture --text "检查翼尖留白" --rect 0.25,0.18,0.24,0.3
+node studio.mjs notes check 长版目录 短版目录 --notes 批注.json
+node studio.mjs notes mark 短版目录 --notes 批注.json --id wing --state fixed --reason "说明具体修订"
+node studio.mjs notes mark 短版目录 --notes 修订后.json --id wing --state verified --reason "填写实际复核依据"
+node studio.mjs notes check 短版目录 --notes 复核后.json --strict
+```
+
+`--frame` 使用源时间轴绝对帧号，不是导出片段的局部序号。`--rect` 为相对实际画面左上角的 x、y、宽、高，各为 0–1，不计播放器黑边；省略表示整帧。分类为 `picture`、`sound`、`timing`、`transition`、`text` 或 `other`。添加多条时携带已有 `--notes`。每份清单独立记录状态：待处理或待复看 → `fixed` 已修订、待复核 → `verified` 已复核；修订后或复核后均可 `reopened` 退回。每一步都必须写原因。`--strict` 只在所选每个版本均有记录且所有批注已复核时返回 0，否则返回 2，不代替媒体技术验收。
+
+跨版按素材内容摘要和素材本地帧号匹配，双镜转场须两侧同时对应。剪除、部分匹配、重复和替换不会继承通过状态；同素材剪短后仍能找到的记录也必须复看。可用 `notes bind 目标目录 --notes 批注.json --id wing --frame 60 --reason "说明人工定位依据"` 在另一个版本明确选帧，重新定位后回到待复看，不改原锚点。区域坐标只随画幅缩放，不跟踪画面物体。批注历史是人工填写的过程记录，不是自动判定或签名。
+
 ### 离线审片与打包
 
 ```sh

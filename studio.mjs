@@ -24,6 +24,10 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
   new 作品名 [--template orbit|mark|seal|winter|letter|nova|halo|fjord|flight|chimes|voyage]  在 work/ 下创建独立场景
   deliver 配方.json --film 成片.mp4 [--receipt render.json] [--from N --count N --frame N]
           [--png 海报.png] [--wav 混音.wav | --mute]  建立本地逐帧验收目录
+  notes add 验收目录 --frame N --text 意见 [--id 名称 --category picture --rect x,y,w,h --notes 旧批注.json]
+  notes mark 验收目录 --notes 批注.json --id 名称 --state fixed|verified|reopened --reason 说明
+  notes bind 验收目录 --notes 批注.json --id 名称 --frame N --reason 重定位依据
+  notes check 验收目录 ... --notes 批注.json [--strict]  按源帧迁移并汇总各版本复核状态
   verify 验收目录 [--digest 清单SHA256] [--deep]  验文件；深验重算源帧和音画
   screen 验收目录 [另一验收目录 ...] [--pack]  生成离线对照页；打包前逐版深验
   verify-set 解包后的目录 [--digest 总清单SHA256] [--deep]  核对整套交付
@@ -50,6 +54,7 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
 源包复用：python3 -B tools/bundle.py，仅打包技能、通用示例、源码、依赖锁与放映室。\n所有作品输出到本库 outputs/ 独立子目录；只对可信的本地脚本执行渲染。`;
 async function main(){
   if(['help','--help','-h'].includes(op))return usage;
+  if(op==='notes')return (await import('./lib/notes.mjs')).notesCLI(argv);
   if(op==='deliver'||op==='verify')return (await import('./lib/delivery.mjs')).deliveryCLI(op,argv);
   if(op==='screen'||op==='verify-set')return (await import('./lib/suite.mjs')).screenCLI(op,argv);
   if(op==='diff'||op==='blink')return (await import('./lib/review.mjs')).review(op,argv);
