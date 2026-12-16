@@ -8,7 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test tools/test.mjs tools/director.test.mjs tools/edition.test.mjs tools/sources.test.mjs tools/particles.test.mjs tools/lens.test.mjs tools/weather.test.mjs",
+    "test": "node --test tools/test.mjs tools/director.test.mjs tools/edition.test.mjs tools/sources.test.mjs tools/particles.test.mjs tools/lens.test.mjs tools/weather.test.mjs tools/brush.test.mjs",
     "check": "node studio.mjs check",
     "preview": "node studio.mjs preview",
     "deploy": "node studio.mjs deploy"

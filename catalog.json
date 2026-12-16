@@ -9,6 +9,8 @@
     {"id":"melo-review","name":"成片验收","tag":"PROOF","command":"check","prompt":"核查成片实际解码帧数、时长、音轨和首尾变化，生成九宫格并区分实测与未确认项。"}
   ],
   "picks":[
+    {"name":"变宽轮廓与收锋","repo":"steveruizok/perfect-freehand","file":"packages/perfect-freehand/src/getStrokeOutlinePoints.ts","area":"绘图与路径","skill":"vector","mode":"method","scope":"对照运笔方向与笔宽解耦的方法。分段计算左右轮廓，让抬笔后的新线段重新起锋。","limit":"独立实现采样与轮廓，不带入上游代码或媒体。"},
+    {"name":"速度与笔宽响应","repo":"szimek/signature_pad","file":"src/signature_pad.ts","area":"绘图与路径","skill":"vector","mode":"method","scope":"参考按移动距离和时间计算速度，并在没有压力输入时用速度控制笔宽。","limit":"速度是回退值，不能当作设备测出的压力。"},
     {"name":"平铺噪声与解析梯度","repo":"stegu/psrdnoise","file":"src/psrdnoise2.glsl","area":"粒子与空间","skill":"motion","mode":"method","scope":"分别验证空间平铺与时间闭合。基础场以整数频率波叠加独立实现，偏导生成旋转场。","limit":"仅对照周期与导数原理，不复制 GLSL，不将频谱场称作单纯形噪声。"},
     {"name":"多频噪声参数","repo":"Auburn/FastNoiseLite","file":"JavaScript/src/FastNoiseLite.ts","area":"粒子与空间","skill":"motion","mode":"method","scope":"区分基础频率、各层幅度和短波衰减，独立测试密度与风速。","limit":"仅参考参数分层；运行时未安装该库。"},
     {"name":"流动水面相位","repo":"mrdoob/three.js","ref":"r187","file":"examples/jsm/objects/Water2.js","area":"色彩与光影","skill":"motion","mode":"method","scope":"水面流向、振幅与循环相位分离，参照连续边界而非递推计时。","limit":"不携带流图、法线贴图或渲染器。"},
@@ -76,7 +78,7 @@
     {"name":"CSS Easing Functions","url":"https://www.w3.org/TR/css-easing-1/","use":"research-only","scope":"三次贝塞尔曲线按横轴时间反求参数，不直接套用曲线纵坐标。"},
     {"name":"svgpath","url":"https://github.com/fontello/svgpath","use":"local-dependency","scope":"MIT，离线预编译 SVG d 路径为绝对坐标和贝塞尔段，不引入浏览器依赖。"},
     {"name":"SVG Strokes","url":"https://svgwg.org/specs/strokes/","use":"research-only","scope":"子路径的虚线独立起算；创作库采用分笔长度采样，不用 CSS 虚线模拟整条笔顺。"},
-    {"name":"Perfect Freehand","url":"https://github.com/steveruizok/perfect-freehand","use":"research-only","scope":"将来需要压感和变宽笔锋时再评估，不默认安装。"},
+    {"name":"Perfect Freehand","url":"https://github.com/steveruizok/perfect-freehand","use":"research-only","scope":"参考变宽外轮廓与起收笔设计，保留独立实现，不安装依赖。"},
     {"name":"resvg-js","url":"https://github.com/thx/resvg-js","use":"local-dependency","scope":"静态 SVG 解码为 PNG，MPL-2.0"},
     {"name":"pngjs","url":"https://github.com/pngjs/pngjs","use":"local-dependency","scope":"PNG 解码、透明通道和逐像素核对，MIT"},
     {"name":"FFmpeg / FFprobe","url":"https://ffmpeg.org/legal.html","use":"local-dependency","scope":"按平台独立运行，创建与验证 MP4；实际许可随二进制编译选项而异，不随源码包分发二进制。"},

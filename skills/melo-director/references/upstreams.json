@@ -1,6 +1,18 @@
 {
   "schema": 1,
   "entries": {
+    "steveruizok/perfect-freehand/packages/perfect-freehand/src/getStrokeOutlinePoints.ts": {
+      "commit": "176e00f2399f4969e1b0965c5921d96a3e50ce9f",
+      "blob": "ec5f75caf09a8cf499441bf5eb889b9a18d0a172",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "szimek/signature_pad/src/signature_pad.ts": {
+      "commit": "1d01111e0887cc33b443fbdf8f6c6cf16d3c3ac5",
+      "blob": "5108ae26394415e4e0b8f9b19d0dd41acea67996",
+      "licenseHint": "MIT",
+      "archived": false
+    },
     "stegu/psrdnoise/src/psrdnoise2.glsl": {
       "commit": "419175a270862ce7ae692038fafafb42ec0427e9",
       "blob": "7a5b50c21642a4bc972216f52dac4501341a3604",
