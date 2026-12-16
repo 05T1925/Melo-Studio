@@ -6,6 +6,12 @@ agent_created: true
 
 # 分镜先行
 
+## 多镜头剪辑（v1.8）
+
+先用 `node studio.mjs new night --template voyage` 创建独立剪辑，再运行 `node studio.mjs cut work/night/scene.json --frame 156`。保留每镜的素材区间 `[in,out)` 和总片区间 `[start,end)`。素材中原有 shots 仍各自连续；剪辑台上下两行仅为显示交叠，不能将重叠的剪辑段写成单场景 shots。首镜硬切，后镜入场是 cut、dissolve、wipe、iris、dip 之一。硬切 0 帧，其他至少 2 帧；相邻转场不可挤掉本镜最后的独立帧。总帧数等于源时长之和减去所有重叠。重排时转场保留在剪辑点。
+
+只使用同画幅、同帧率的实底数据母版。素材可内嵌，或引用随附数据模板、同目录普通 JSON；不导入任意绘图程序、嵌套剪辑和原始视频。画幅以实际输出为准。交接时用 `cut --pack --mix` 或剪辑台「导出剪辑」保留完整素材表，分享前检查所有登记素材的授权和隐私。
+
 跨媒介委托先看 `melo-director` 的 `route`，只为实际需要的作品做分镜。`node studio.mjs route idea storyboard` 仅做策划；`node studio.mjs route scene still preview movie` 从已有母版倒推三种交付。`plan` 是数据校验，不是这个入口。动态文字以每一行最后一字入场完毕到首字退场之间的帧数为阅读时间，用 `timeline` 检查。
 
 1. 用一句话定义观看后想留下的印象。区分表达对象、情绪和发布位置；只在缺失会改变结果的关键约束时提问。记录画幅、总秒数、帧率、是否循环、是否透明、是否带声音和素材来源。没有授权，不外发素材或上传作品。

@@ -6,7 +6,7 @@
 
 [快速开始](#快速开始) · [选择示例](#选择示例) · [创作流程](#创作流程) · [技能索引](#技能索引) · [开发路线](#开发路线) · [开发与版本交接规范](AGENTS.md)
 
-> 以下示例以 [v1.7.0](https://github.com/05T1925/Melo-Studio/tree/v1.7.0) 为基准。放映室打开《月下听铃》海报。点击「有声试听」听三只铃与拨弦，普通播放默认静音。切换《云起成鹤》选「笔墨」即可为原有线稿配音。
+> 以下示例以 [v1.8.0](https://github.com/05T1925/Melo-Studio/tree/v1.8.0) 为基准。放映室默认展示《一纸入夜》剪辑台。点击「有声试听」看云字化鹤，听铃声过渡到水面，最后归入星蝶。普通播放初始静音。
 
 ## 快速开始
 
@@ -28,10 +28,11 @@ node studio.mjs preview
 
 ## 选择示例
 
-十套示例均为 24 fps。单击作品名可查看原始场景配置。
+十一套示例均为 24 fps。单击作品名可查看原始场景配置。
 
 | 示例 | 画幅与时长 | 适合从这里开始 |
 | --- | --- | --- |
+| [一纸入夜](examples/voyage.json) | 1280 × 720 · 21 秒 | 四个镜头依次圆形揭幕、交叉溶解和擦除；可改裁切、次序、转场与声音 |
 | [月下听铃](examples/chimes.json) | 1280 × 720 · 8 秒 | 三只琉璃铃按左右声像响应，拨弦、和声与夜风共四轨，尾音跨循环衔接 |
 | [云起成鹤](examples/flight.json) | 1280 × 720 · 8 秒 | 四笔写云，再舒翼成鹤。调整起收锋、变形起止帧和飞墨，导出中间姿态 |
 | [极光归帆](examples/fjord.json) | 1280 × 720 · 8 秒 | 切换风、雪、极光和湖雾，观察星帆倒影与镜头衔接 |
@@ -48,9 +49,21 @@ node studio.mjs preview
 ### 多镜头剪辑清单
 
 ```sh
+node studio.mjs new my-cut --template voyage
+node studio.mjs preview work/my-cut/scene.json
 node studio.mjs cut examples/voyage.json --frame 156
 node studio.mjs cut examples/voyage.json --pack --mix
+node studio.mjs movie examples/voyage.json --from 150 --count 12
+node studio.mjs movie examples/voyage.json
 ```
+
+先定位到「铃响」，点「交接前 / 交接中 / 交接后」查看两侧源帧。上下两行只是错开显示，不是无限叠加的视频轨。填写素材、入出点、入场方式和音量后点「应用剪辑」；非法参数不生效。前后移动时保留转场所在的剪辑点；复制镜头后可另选素材，移出时间轴不会删除源文件。支持撤销最近 30 次已应用的编辑，点击「恢复初剪」回到打开时的状态。缩短后封面越界时自动取中间帧，也可以重新指定。
+
+「导出剪辑」下载内嵌数据的 `reel.json`，将它的实际路径传给 `preview` 或 `movie` 即可重建。预览不会覆盖磁盘文件。`sound` 可导出整片或指定帧段；改变各段声音应使用剪辑台，外部 `--audio` 会替换整片混音。`movie --mute` 保留画面、移除整个音轨。
+
+使用 `node studio.mjs probe 影片.mp4 --against examples/voyage.json` 对照实际成片。片段再指定原始 `--from`，主动静音版本加 `--mute`。`joins` 记录首尾、代表帧及镜头交接位置，并另存解码联系图和每个取样点的源帧映射；`sync` 仅核对声轨。画面检查以缩小 RGB 网格的平均绝对误差 8/255 为限，超出预算返回退出码 2。它不证明所有帧逐像素一致，也不能代替观看转场。
+
+完整示例的源区间依次为 `[0,168)`、`[24,138)`、`[16,156)`、`[38,184)`。568 帧素材减去 24、22、18 帧重叠，共 504 帧。五种方式分别为硬切、交叉溶解、横向擦除、圆形揭幕和经黑场。工程是固定帧率的非循环剪辑；循环素材在源区间结束后不自动续播。
 
 `@reel` 的 `sources` 保存素材字典，可用内置数据母版短名（flight、chimes、fjord、halo、nova、letter、mark）、完整的内嵌数据配方或 `{"file":"自己的画稿.json"}`。文件限同目录普通 JSON，不读取脚本和嵌套剪辑。`--pack` 会将所有已登记素材写入独立 `reel.json`，分享前检查素材与授权；不改写原稿。`--mix` 另存立体声 WAV 和逐帧能量表。
 
@@ -265,7 +278,7 @@ Skill 说明如何做创作判断，CLI 负责可重复的计算。可以直接�
 | Skill | 解决的问题 | 相关命令 |
 | --- | --- | --- |
 | [melo-director](skills/melo-director/SKILL.md) | 已有素材要交付哪些产物、共用哪些步骤？ | `route`、`sources` |
-| [melo-storyboard](skills/melo-storyboard/SKILL.md) | 每个镜头的主动作是什么，何时交接？ | `new`、`plan` |
+| [melo-storyboard](skills/melo-storyboard/SKILL.md) | 每个镜头取哪段素材，如何裁切和交接？ | `new`、`plan`、`cut`、`preview` |
 | [melo-vector](skills/melo-vector/SKILL.md) | 如何控制笔锋、提取字形与保留可编辑图层？ | `still`、`outline`、`morph` |
 | [melo-motion](skills/melo-motion/SKILL.md) | 如何安排笔序、运镜、风场与循环？ | `trace`、`anchors`、`cloud`、`lens`、`field`、`preview` |
 | [melo-video](skills/melo-video/SKILL.md) | 如何配音、混音或静音，并交付视频与独立声轨？ | `sound`、`frames`、`movie`、`encode`、`probe` |
@@ -289,6 +302,8 @@ Skill 说明如何做创作判断，CLI 负责可重复的计算。可以直接�
 | [lib/field.mjs](lib/field.mjs) · [lib/weather.mjs](lib/weather.mjs) · [lib/weather-panel.mjs](lib/weather-panel.mjs) | 周期场、分层环境、室内外光点和天气预设 |
 | [lib/lens.mjs](lib/lens.mjs) · [lib/lens-panel.mjs](lib/lens-panel.mjs) | 按弧长取景、焦点投影、画幅检查和机位编辑 |
 | [lib/particles.mjs](lib/particles.mjs) · [lib/particle-panel.mjs](lib/particle-panel.mjs) | 空间点集、近邻编译、逐帧求值和离线控制面板 |
+| [lib/cut.mjs](lib/cut.mjs) · [lib/reel.mjs](lib/reel.mjs) · [lib/composite.mjs](lib/composite.mjs) | 剪辑清单、素材解析、转场与混音 |
+| [lib/cut-panel.mjs](lib/cut-panel.mjs) · [lib/cut-check.mjs](lib/cut-check.mjs) | 离线编排与解码交接帧检查 |
 | [lib/sound.mjs](lib/sound.mjs) · [lib/sound-panel.mjs](lib/sound-panel.mjs) · [lib/audio-check.mjs](lib/audio-check.mjs) | 立体声合成、离线试听、帧级混音与实际解码检查 |
 | [lib/media.mjs](lib/media.mjs) · [lib/registry.mjs](lib/registry.mjs) | 编码与解码验证、环境检查、项目级部署 |
 | `work/` · `outputs/` | 本地作品源文件与每次导出的结果，均不纳入 Git；重要作品请另行备份 |
@@ -316,7 +331,7 @@ python3 -B tools/bundle.py # 可选：用 Python 3 生成可迁移源码包
 | 已发布 · [v1.5.0](https://github.com/05T1925/Melo-Studio/tree/v1.5.0) | 周期噪声、旋转风场、极光与雪幕、湖面倒影、环境预设及原创作品《极光归帆》。 |
 | 已发布 · [v1.6.0](https://github.com/05T1925/Melo-Studio/tree/v1.6.0) | 手绘压感与速度笔锋、同拓扑形变、文字与姿态转轮廓、原创示例《云起成鹤》。 |
 | 已发布 · [v1.7.0](https://github.com/05T1925/Melo-Studio/tree/v1.7.0) | 程序合成、分轨试听、起落包络、片段混音、静音导出、解码核对及原创示例《月下听铃》。 |
-| 下一阶段 · v1.8 | 先复检 v1.7，再推进多镜头剪辑，优先验证镜头拼接、转场和音频边界。 |
-| 后续探索 | 跨媒介审片与交付。 |
+| 已发布 · [v1.8.0](https://github.com/05T1925/Melo-Studio/tree/v1.8.0) | 多镜头剪辑、裁切重排、五种交接、跨镜混音和成片交接帧比对，原创剪辑《一纸入夜》。 |
+| 下一阶段 · v1.9 | 先复检 v1.8，再推进跨媒介审片与交付，优先验证配方、静帧、声音与成片证据能否互相追溯。 |
 
 长期的分工是：**创作方法写进技能，通用算法放进工具，风格保存为配方，项目特有的交互和素材留在原项目。**

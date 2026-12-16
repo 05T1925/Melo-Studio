@@ -10,7 +10,8 @@ const halo=join(root,'examples/halo.json');
 const fjord=join(root,'examples/fjord.json');
 const flight=join(root,'examples/flight.json');
 const chimes=join(root,'examples/chimes.json');
-const usage=`Melo Studio · 本地创作库 1.7
+const voyage=join(root,'examples/voyage.json');
+const usage=`Melo Studio · 本地创作库 1.8
 首次使用：从包根执行 npm ci --ignore-scripts --no-audit --no-fund --cache .cache/npm
 node studio.mjs 命令（作品路径相对于当前工作目录；默认示例为远山有信）
   list | skill 技能名 | sources | check     查技能、来源或环境
@@ -20,7 +21,7 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
   blink 帧目录 [--swing 30] [--motion 0.03] [--min-pixels N] [--radius 3]  定位低运动窗口中的短时亮度反转
   deploy [--update] [--dry-run|--verify]    预检或核验技能及资源，拒绝覆盖私改
   route list|demo|check|brief 文件.json      只规划；例如 route scene still preview movie
-  new 作品名 [--template orbit|mark|seal|winter|letter|nova|halo|fjord|flight|chimes]  在 work/ 下创建独立场景
+  new 作品名 [--template orbit|mark|seal|winter|letter|nova|halo|fjord|flight|chimes|voyage]  在 work/ 下创建独立场景
   cut 剪辑.json [--frame N] [--pack] [--mix]  时间轴、对应源帧、内嵌母版和混音
   sound 场景.json [--preset auto|ink|winter] [--from N --count N]  导出立体声 WAV 与逐帧能量报告
   timeline 场景.json [--frame 48]           查看图层关键帧和文字可读区间
@@ -39,7 +40,7 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
   frames [场景.json] [--from 0 --count 12]  连号 PNG
   movie [场景.json] [--from N --count N] [--mute | --audio 文件.wav --credit 许可说明]
   encode 帧目录 --fps 24 [--audio 文件.wav --credit 许可说明]
-  probe 文件.mp4 [--against 场景.json --from N]  读回音视频，按配方比较实际解码声轨
+  probe 文件.mp4 [--against 场景.json --from N --mute]  核对实际声轨；剪辑另查画面交接
   sheet 文件.mp4                            从成片解码九宫格
 源包复用：python3 -B tools/bundle.py，仅打包技能、通用示例、源码、依赖锁与放映室。\n所有作品输出到本库 outputs/ 独立子目录；只对可信的本地脚本执行渲染。`;
 async function main(){
@@ -50,7 +51,7 @@ async function main(){
     const {cli}=await import('./skills/melo-director/scripts/plan.mjs');
     return cli(argv.length===1 && argv[0]==='check'?['check',root]:argv);
   }
-  const flags={cut:['frame','pack','mix'],sound:['from','count','preset'],preview:['sources'],deploy:['update','dry-run','verify'],new:['template'],anchors:['stroke','points'],field:['frame','scan'],lens:['frame','scan'],cloud:['stroke','points','frame'],particleize:['stroke','points'],morph:['frame','join'],outline:['layer','join'],trace:['frame'],timeline:['frame'],movie:['from','count','audio','mute','credit'],frames:['from','count'],probe:['against','from'],encode:['fps','audio','credit'],still:['frame']}[op]??[];
+  const flags={cut:['frame','pack','mix'],sound:['from','count','preset'],preview:['sources'],deploy:['update','dry-run','verify'],new:['template'],anchors:['stroke','points'],field:['frame','scan'],lens:['frame','scan'],cloud:['stroke','points','frame'],particleize:['stroke','points'],morph:['frame','join'],outline:['layer','join'],trace:['frame'],timeline:['frame'],movie:['from','count','audio','mute','credit'],frames:['from','count'],probe:['against','from','mute'],encode:['fps','audio','credit'],still:['frame']}[op]??[];
   const {positionals:pos,values:v}=parseArgs({args:argv,allowPositionals:true,options:Object.fromEntries(flags.map(k=>[k,{type:['update','dry-run','verify','sources','scan','join','mute','pack','mix'].includes(k)?'boolean':'string'}]))});
   if(pos.length>1||(['check','deploy','list'].includes(op)&&pos.length))throw Error('多余位置参数，见 help');
   for(const k of ['fps','from','count','frame','points']) if(v[k]!==undefined){if(!/^\d+$/.test(v[k])||!Number.isSafeInteger(Number(v[k])))throw Error(`无效选项 ${k}`);v[k]=Number(v[k]);}
@@ -67,11 +68,20 @@ async function main(){
   if(op==='list')return catalog.skills;
   if(op==='skill'){const item=descriptions().find(x=>x.id===arg);if(!item)throw Error('技能不在目录中');return item.text;}
   if(op==='sheet'||op==='probe'){
-    if(v.from!==undefined&&!v.against)throw Error('--from 需搭配 --against');
+    if((v.from!==undefined||v.mute)&&!v.against)throw Error('--from 或 --mute 需搭配 --against');
     const meta=(await import('./lib/media.mjs'))[op](arg);
     if(v.against!==undefined){
-      const {plan}=await import('./lib/scene.mjs'),{compareAudio}=await import('./lib/audio-check.mjs');
-      meta.sync=compareAudio(arg,meta,plan(v.against),v.from??0);
+      const {plan,load}=await import('./lib/scene.mjs'),{compareAudio}=await import('./lib/audio-check.mjs');
+      const s=plan(v.against),from=v.from??0;
+      if(s._edit){
+        const {checkCuts}=await import('./lib/cut-check.mjs');
+        meta.joins=checkCuts(arg,meta,await load(v.against),from);
+        if(!meta.joins.match)process.exitCode=2;
+      }
+      if(v.mute||s._edit&&!s._edit.timeline.voiced){
+        if(meta.fps!==s.fps||from+meta.frames>s.frames)throw Error('静音版本帧率或区间不符');
+        meta.sync={match:meta.audio.length===0,expected:'no-audio'};
+      }else meta.sync=compareAudio(arg,meta,s,from);
       if(!meta.sync.match)process.exitCode=2;
     }
     return meta;
@@ -100,15 +110,23 @@ async function main(){
     }
     return result;
   }
-  if(op==='plan')return plan(src);
+  if(op==='plan'){
+    const s=plan(src);return s._edit?{title:s.title,art:s.art,...s._edit.timeline}:s;
+  }
   if(op==='sound'){
     if(!arg)throw Error('需要场景路径');
     const {sound}=await import('./lib/sound.mjs');
-    const s=plan(src);if(v.preset!==undefined)s.sound=sound.preset(s,v.preset);
-    const {pcm,report}=sound.render(s,v.from,v.count);
+    const s=plan(src);
+    if(s._edit&&v.preset!==undefined)throw Error('请在剪辑镜头中选择各自的声音预设');
+    if(v.preset!==undefined)s.sound=sound.preset(s,v.preset);
+    const {pcm,report}=s._edit?(await import('./lib/cut.mjs')).cut.mix(s._edit.timeline,s._edit.bank,v.from,v.count):sound.render(s,v.from,v.count);
     const out=resultDir('sound'),file=join(out,'mix.wav'),analysis=join(out,'mix.json');
     writeFileSync(file,sound.wav(pcm),{flag:'wx'});writeFileSync(analysis,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
     const {bins,cues,...meta}=report;
+    if(s._edit){
+      const scene=join(out,'reel.json');writeFileSync(scene,JSON.stringify(s._edit.doc,null,2)+'\n',{flag:'wx'});
+      return {file,analysis,scene,...meta,cues:cues.length};
+    }
     const score=join(out,'sound.json');writeFileSync(score,JSON.stringify(s.sound,null,2)+'\n',{flag:'wx'});
     let scene;
     if(s.art.startsWith('@')){
@@ -197,7 +215,7 @@ async function main(){
     writeFileSync(file,JSON.stringify(data,null,2)+'\n',{flag:'wx'});
     return {file,points:data.positions.length,parts:data.subpaths.length,space:data.space};
   }
-  if(op==='preview')return (await import('./lib/preview.mjs')).preview(await Promise.all((arg?[src]:[chimes,flight,fjord,halo,nova,examples.at(-1),...examples.slice(0,-1)]).map(load)),v.sources);
+  if(op==='preview')return (await import('./lib/preview.mjs')).preview(await Promise.all((arg?[src]:[voyage,chimes,flight,fjord,halo,nova,examples.at(-1),...examples.slice(0,-1)]).map(load)),v.sources);
   if(!['still','board','frames','movie'].includes(op))throw Error(usage);
   const job=await load(src),{s,draw,sourceHash}=job;
   if(op==='board')return board(job,resultDir('board'));
@@ -205,7 +223,11 @@ async function main(){
   if(op==='movie'){
     const {encode}=await import('./lib/media.mjs');
     if(v.mute&&v.audio!==undefined)throw Error('--mute 和 --audio 不能同时选择');
-    const mix=s.sound&&!v.mute&&v.audio===undefined?(await import('./lib/sound.mjs')).sound.render(s,ids[0],ids.length):undefined;
+    let mix;
+    if(!v.mute&&v.audio===undefined){
+      if(s._edit?.timeline.voiced)mix=(await import('./lib/cut.mjs')).cut.mix(s._edit.timeline,s._edit.bank,ids[0],ids.length);
+      else if(s.sound)mix=(await import('./lib/sound.mjs')).sound.render(s,ids[0],ids.length);
+    }
     return encode({count:ids.length,fps:s.fps,audio:v.audio,credit:v.credit,mix,details:{title:s.title,sourceHash,from:ids[0]},source:(function*(){for(const i of ids)yield raster(picture(s,draw,i));})()});
   }
   const out=resultDir(op),frames=ids.map(i=>writeFrame(job,i,out,op==='still'));

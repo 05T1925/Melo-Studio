@@ -8,6 +8,12 @@ agent_created: true
 
 在含有 `studio.mjs` 的套件目录运行；宿主项目内通常为 `.workbuddy/creative-skills/`。
 
+## 多镜输出（v1.8）
+
+`node studio.mjs cut examples/voyage.json --pack --mix` 可输出内嵌清单与总片混音。单镜头声音用 source、mute、auto、ink 或 winter，增益 0–1。转场按采样位置交叉淡化，硬切两端使用防爆音短窗。试听不改变导出。剪辑中循环素材也只截取一次源区间。用 `movie examples/voyage.json --from 150 --count 12` 试片，再输出整片。`--mute` 保留画面但移除音轨。`sound` 可按总片帧号导出一段原混音，不允许对整片套用单场景预设。
+
+核对时运行 `probe 影片.mp4 --against 剪辑.json`；试片带相同 `--from`，主动静音加 `--mute`。确认 joins 的交接采样与 sync 的音轨检查分别通过；外部替换配乐不应直接与原混音比较。
+
 ## 声音设计与交付（v1.7）
 
 1. 原稿不带 `sound` 时不自动加配乐。需要配音可用 `node studio.mjs sound examples/flight.json --preset ink`，粒子和雪景可用 `winter`，`auto` 根据当前母版选择。输出 48 kHz 立体声 WAV、事件和逐帧能量报告、声音配置；内置母版还返回可直接渲染的 `scene`。选择原稿中的关键帧生成快照，改动作后再核对。可以用 `node studio.mjs new evening --template chimes` 创建原创循环铃声模板。

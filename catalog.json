@@ -2,7 +2,7 @@
   "name":"Melo Studio",
   "skills":[
     {"id":"melo-director","name":"创作编排","tag":"DIRECTOR","command":"route scene still preview movie","prompt":"从我的输入和交付目标倒推最短路线，指出共用步骤、需确认项和各自的验收要求。只做计划时不渲染。","resources":["assets/brief.json","references/routes.json","references/upstreams.json","scripts/plan.mjs"]},
-    {"id":"melo-storyboard","name":"分镜策划","tag":"STORY","command":"plan examples/winter.json","prompt":"把我的主题拆成一组镜头，先定焦点、画幅、节拍和交接帧，再输出可校验的 scene.json。"},
+    {"id":"melo-storyboard","name":"分镜策划","tag":"STORY","command":"cut examples/voyage.json --frame 156","prompt":"为每镜标清主体和素材入出点，计算转场占用与总帧数，保留阅读时间，检查剪辑边界两侧的画面和声音。"},
     {"id":"melo-vector","name":"矢量绘图","tag":"VECTOR","command":"outline examples/flight.json --layer title --join","prompt":"保留分层笔迹与抬笔关系；手绘压感不足时用速度估宽。分别交付合成静帧、可编辑配方和可重用轮廓。"},
     {"id":"melo-motion","name":"时间设计","tag":"MOTION","command":"morph examples/flight.json --frame 126 --join","prompt":"先核对同名笔画的抬笔段和开闭关系，再让原笔迹按弧长映射到目标轮廓。检查交接帧并抽取中间态转为粒子。"},
     {"id":"melo-video","name":"视频导出","tag":"VIDEO","command":"sound examples/chimes.json","prompt":"按画面动作安排声部、声像与尾音，输出独立 WAV 和 H.264 影片，解码核对事件位置。无声需求保留动作且不写音轨，外部素材先确认授权。"},
@@ -35,7 +35,7 @@
     {"name":"从银灰到彩色","repo":"vibe-motion/colorize","file":"SKILL.md","area":"色彩与光影","skill":"motion","mode":"method","scope":"从黑白向彩色推进。放映室可直接试播「渐入彩色」，以帧号控制整套色板。","limit":"独立实现色板插值，不含上游照片、旋焦滤镜或脚本。"},
     {"name":"Pixelmatch 8","repo":"mapbox/pixelmatch","ref":"bddb61314b2db3ad7e6f1ec57b38bf2dbae81184","file":"index.js","area":"画质验收","skill":"review","mode":"installed","scope":"运行 diff 比较同尺寸 PNG，以 OKLab HyAB 分开统计可感知变化与原始 RGBA 差异。","limit":"仅本地审片端使用，锁定 8.0.0；阈值不是审美分数。"},
     {"name":"闪烁定位","repo":"vibe-motion/skills","file":"perspective-illusion/scripts/blink_map.py","area":"画质验收","skill":"review","mode":"method","scope":"只在画面相对稳定时寻找短暂反转。用 blink 扫描连续 PNG，返回需人工回看的帧号。","limit":"独立实现三帧回返检查；真实闪光、雪粒经过也可能命中，勿自动删帧。"},
-    {"name":"镜头交接校验","repo":"vibe-motion/skills","file":"brand-launch-video-star/scripts/validate-timeline.mjs","area":"时间与分镜","skill":"storyboard","mode":"method","scope":"按帧检查镜头重叠预算和持续时间，区分转场层和主分镜。","limit":"当前主分镜仍严格连续，不能直接照搬重叠规则。"},
+    {"name":"镜头交接校验","repo":"vibe-motion/skills","file":"brand-launch-video-star/scripts/validate-timeline.mjs","area":"时间与分镜","skill":"storyboard","mode":"method","scope":"按帧检查镜头重叠预算和持续时间，区分转场层和主分镜。","limit":"主分镜仍严格连续；仅在剪辑清单里将入场帧与上一镜交叠，不能直接照搬上游规则。"},
     {"name":"素材清单核对","repo":"vibe-motion/skills","file":"brand-launch-video-star/scripts/validate-assets.mjs","area":"制作编排","skill":"director","mode":"method","scope":"先核清单结构，再核实际文件是否存在和是否允许交付。","limit":"结构正确不代表素材已获许可。"},
     {"name":"克拉尼粒子场","repo":"vibe-motion/3D-Chladni","file":"app/index.html","area":"粒子与空间","skill":"motion","mode":"trial","scope":"对照 buildFieldGrid、updateField 和密度函数，测试聚散中段的局部偏移。","limit":"代码 Apache-2.0；媒体另按 CC BY-NC 4.0，音乐再核。递推状态需预烘焙或重放。"},
     {"name":"克拉尼素材边界","repo":"vibe-motion/3D-Chladni","file":"ASSET_LICENSE.md","area":"制作编排","skill":"director","mode":"method","scope":"把代码、展示媒体、第三方音轨分别标注，独立保留授权依据。","limit":"仓库许可索引不涵盖素材。示例 GIF、视频不作为通用素材。"},
