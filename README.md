@@ -61,6 +61,16 @@ node studio.mjs verify 验收目录 --digest 清单摘要 --deep
 
 `verify` 核对固定文件清单、摘要及依赖关系；`--deep` 重算所有源帧、海报、声音和实际成片对照，要求报告与证据逐字节相符。请用相同版本与运行依赖，跨平台差异要复查。把 `digest` 通过可信渠道单独保存，再用 `--digest` 比对；没有外部摘要时只验证内部一致性，不是数字签名、作者证明、授权审核或人工审片。
 
+### 多画幅参考库
+
+用 `node studio.mjs sources --area 多画幅编排 --pinned` 查看固定提交、引用文件、许可提示与使用边界。也可 `node studio.mjs preview --sources` 离线筛选，按 `Skill`、`SDK`、`安全区` 或 `AutoFlip` 缩小范围。固定版本是为了复查方法，不是源码或素材授权。新增参考时先在可信主库 `python3 -B tools/pin-sources.py --propose`，逐条复查文件、署名和授权；确认后用 `--accept-new 候选路径 候选SHA256` 只接收新增的参考路径。它重新联网核实全部固定对象，不跟随旧条目的最新分支，不接受改名删除、运行依赖或试装。
+
+| 开发问题 | 先看哪些资料 | 如何取舍 |
+|---|---|---|
+| 同片不同构图 | Remotion Skills、ShotCraft、Motion Canvas、Rive | 分镜与时钟固定，画幅只改变画面布局。沿用本地 SVG 和混音，不引入另一套运行时。 |
+| 适配文字和主体 | W3C SVG、Lottie、Yoga、HyperFrames、Blender | 字形和主体等比容纳，背景延展；区分动作边界和阅读边界。第三方遮挡数据不作为平台承诺。 |
+| 复查与后续扩展 | 花叔动效、iArt、AutoFlip、Shotstack、FFmpeg | 先验分镜、边界和实际成片。未来仅在缺少源图层时研究自动跟踪；不将私有素材发往外部服务。 |
+
 ### 创作修订与候选
 
 从 `deliver` 生成的内嵌 `@reel` 验收目录开始（不是裸视频或 `screen.html`）。用 `takes list` 对照镜头 ID、素材本地帧以及本片允许的字段。以下示例中镜头和组号须按实际输出替换。若给出 `--ledger`，后续沿用同一份会审；不带会审也可调参。

@@ -28,6 +28,13 @@ test('来源检索：上游版本锚定并保留旧目录，筛选可复现',()=
   assert.equal(querySources(['--area','不存在']).length,0);assert.throws(()=>querySources(['--mode','invalid']));
   assert.equal(cli('sources','--skill','missing').status,1);
 });
+test('多画幅资料可按技能、SDK 和方法查询，不能将外部资料标为本地实现',()=>{
+  const picks=querySources(['--area','多画幅编排','--pinned']);
+  assert(picks.length>=18&&new Set(picks.map(p=>p.repo)).size>=16);
+  assert(picks.every(p=>p.use==='research-only'&&p.url.endsWith(p.file)&&p.limit));
+  for(const term of ['Skill','SDK','安全区','AutoFlip','视口'])assert(matchSources(picks,{query:term}).length);
+  for(const p of picks.filter(p=>p.licenseHint==='UNKNOWN'))assert.equal(p.mode,'restricted');
+});
 test('没有许可信息时不能标成可引入；拒绝失配路径、悬空指纹及重复条目',()=>{
   const l=lock(),k=Object.keys(l.entries)[0];l.entries[k].commit='x';assert.throws(()=>sourceIndex(catalog,l));
   const c=structuredClone(catalog);c.picks.find(x=>x.repo==='vibe-motion/skills').mode='trial';assert.throws(()=>sourceIndex(c,lock()));

@@ -1,6 +1,114 @@
 {
   "schema": 1,
   "entries": {
+    "remotion-dev/skills/skills/remotion-best-practices/remotion-markup/calculate-metadata.md": {
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+      "blob": "b66aedbe80a3ba7eb97ffbaf3c1439d1dc76ea07",
+      "licenseHint": "UNKNOWN",
+      "archived": false
+    },
+    "remotion-dev/skills/skills/remotion-best-practices/remotion-markup/measuring-text.md": {
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+      "blob": "8faca937ad4bce150e238d7ffa946af3da23b30a",
+      "licenseHint": "UNKNOWN",
+      "archived": false
+    },
+    "Vincentwei1021/video-shotcraft/SKILL.md": {
+      "commit": "16e66b021d9d33096c06a45afcfe5615e581dc72",
+      "blob": "826f37ca1b778e0c82541fe80ef037b7a8f0ab74",
+      "licenseHint": "Apache-2.0",
+      "archived": false
+    },
+    "iart-ai/tiktok-video-skills/skills/caption-animation/SKILL.md": {
+      "commit": "51e1a78c4b9dd268fd2415e83a6db6d1892807e5",
+      "blob": "f648cbdf7e2bb9b0f96c8537da39ee9c5e0d9908",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "remotion-dev/remotion/packages/template-recorder/remotion/layout/get-layout.ts": {
+      "commit": "8a5448d24580cd523fdfdf364f85917f7a9b8873",
+      "blob": "bde3490c7a748d4c920a2c2f387ade50839bb3f9",
+      "licenseHint": "NOASSERTION",
+      "archived": false
+    },
+    "heygen-com/hyperframes/packages/core/src/safeAreas.ts": {
+      "commit": "d7a34dcb74ee5625ac976ea6ca76dabce8307357",
+      "blob": "e3eec98eea1a8de1262fc32619dde0df172da091",
+      "licenseHint": "Apache-2.0",
+      "archived": false
+    },
+    "alchaincyf/huashu-motion/cli/lib/check.js": {
+      "commit": "eae3d7ff7195b03eba2c386e9c5f163696abc28e",
+      "blob": "295ca2e5b59952b842ec6c2fdff36755d6eb81ae",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "motion-canvas/motion-canvas/packages/2d/src/lib/components/Layout.ts": {
+      "commit": "7b91435c301d530351dcf5ebb91dd139c002e405",
+      "blob": "d5baf71d179791a5681583acdf68a61df5929392",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "rive-app/rive-wasm/js/src/rive.ts": {
+      "commit": "e86028b07343ef074deb2f30317abb262567f5ab",
+      "blob": "8a98451856e697fecd58de9b285c5425c6cf560c",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "airbnb/lottie-web/player/js/renderers/SVGRendererBase.js": {
+      "commit": "bede03d25d232826e0c9dca1733d542d8a7754fb",
+      "blob": "c947eccf59c80c822460776c2277bb84a5ab03c7",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "w3c/svgwg/master/coords.bs": {
+      "commit": "d34127e2c13bd29b46735ec152617db995210cd6",
+      "blob": "cef6fbae7aa6335a899867cf6ffb7e4e238d75d0",
+      "licenseHint": "NOASSERTION",
+      "archived": false
+    },
+    "react/yoga/website/docs/styling/aspect-ratio.mdx": {
+      "commit": "b38f93241eed496eeceeec049f4f9da6c4b86a86",
+      "blob": "ec9db3ee240580205bff3829aa88b7dd44ae1ed4",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "google-ai-edge/mediapipe/mediapipe/examples/desktop/autoflip/calculators/scene_cropping_calculator.cc": {
+      "commit": "9421a965f6c2b16f73e21fcaaaed966246def5e3",
+      "blob": "9e66e248945e51b0a157460f8057e0a2fe3e5e05",
+      "licenseHint": "Apache-2.0",
+      "archived": false
+    },
+    "google-ai-edge/mediapipe/mediapipe/examples/desktop/autoflip/quality/kinematic_path_solver.cc": {
+      "commit": "9421a965f6c2b16f73e21fcaaaed966246def5e3",
+      "blob": "9fd5441de66db1ab4833d1a897146e3688bbc060",
+      "licenseHint": "Apache-2.0",
+      "archived": false
+    },
+    "blender/blender/scripts/presets/safe_areas/16_colon_9.py": {
+      "commit": "a9e140c3805306978660bf76b3a082c085248715",
+      "blob": "221b8db84bd95dda8d6816c3ce0a083c31067063",
+      "licenseHint": "NOASSERTION",
+      "archived": false
+    },
+    "sakethk105/vertical-video-safe-zones/safe-zones.json": {
+      "commit": "23b6b7d0e4487cb52d539f3b8643706b9fad8e1d",
+      "blob": "87226c25a83b480fc5f1326752e0f9fdc7a8d7ff",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "shotstack/shotstack-sdk-node/src/model/Output.js": {
+      "commit": "c471512ebdf10a078e5f7f846288531d92991c28",
+      "blob": "dacd79f39d5dc002cc5d1b13123bf5f098423d81",
+      "licenseHint": "UNKNOWN",
+      "archived": false
+    },
+    "FFmpeg/FFmpeg/libavfilter/vf_crop.c": {
+      "commit": "2a475454f8a995d0ce2aee733c09ddc711376c5c",
+      "blob": "f25e0564aa7b78a27caa1f764f0cee2e974f8d63",
+      "licenseHint": "NOASSERTION",
+      "archived": false
+    },
     "immerjs/immer/website/docs/patches.mdx": {
       "commit": "b80ac34777bbab332d0aa3ded8dc81dc246c1eb9",
       "blob": "bda37aafd1acb96854e38a1662981db1051e57e9",
