@@ -1,0 +1,21 @@
+{
+  "format": "melo-captions/1",
+  "fps": 24,
+  "frames": 504,
+  "clock": "612452f386a9ccaba622dd3364c88b1b0c0e8a94fd10f88caf5b677d98f50ab6",
+  "style": "night",
+  "maxCps": 9,
+  "minSeconds": 1,
+  "views": {
+    "wide": {"size": 34, "columns": 16, "dock": "auto"},
+    "square": {"size": 32, "columns": 13, "dock": "auto"},
+    "tall": {"size": 38, "columns": 11, "dock": "auto"}
+  },
+  "cues": [
+    {"id":"cloud","from":18,"to":85,"mode":"line","beats":[[18,"一滴墨，在纸上慢慢醒来。"]]},
+    {"id":"flight","from":88,"to":144,"mode":"word","beats":[[88,"云从"],[96,"纸上"],[106,"飞起，"],[119,"抖开"],[129,"一双翅膀。"]]},
+    {"id":"bell","from":177,"to":230,"mode":"glyph","beats":[[177,"风"],[181,"过"],[184,"，"],[186,"铃"],[191,"声"],[198,"落"],[204,"入"],[210,"水"],[216,"中"],[222,"。"]]},
+    {"id":"sail","from":262,"to":350,"mode":"word","beats":[[262,"循着"],[276,"岸边的"],[292,"灯火，"],[310,"小船"],[323,"驶入"],[336,"星河。"]]},
+    {"id":"night","from":390,"to":481,"mode":"line","beats":[[390,"一只蝴蝶，把夜色轻轻合上。"]]}
+  ]
+}

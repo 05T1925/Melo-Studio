@@ -24,6 +24,7 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
   new 作品名 [--template orbit|mark|seal|winter|letter|nova|halo|fjord|flight|chimes|voyage]  在 work/ 下创建独立场景
   deliver 配方.json --film 成片.mp4 [--receipt render.json] [--from N --count N --frame N]
           [--png 海报.png] [--wav 混音.wav | --mute]  建立本地逐帧验收目录
+  caption plan 剪辑.json --track 字幕轨.json [--short 720 | --layout 画幅计划.json] [--strict]  字幕分行、读速和遮挡
   aspect plan 剪辑.json [--short 720 | --layout 画幅计划.json] [--strict]  三画幅配方和逐镜安全区
   aspect edit 剪辑.json [--short 720 | --layout 画幅计划.json]  离线三联调节、按帧对照
   aspect render 剪辑.json [--short 720 | --layout 画幅计划.json] [--pack]  安全区通过后编码三版并复核
@@ -71,6 +72,7 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
 async function main(){
   if(['help','--help','-h'].includes(op))return usage;
   if(op==='notes')return (await import('./lib/notes.mjs')).notesCLI(argv);
+  if(op==='caption')return (await import('./lib/caption-cli.mjs')).captionCLI(argv);
   if(op==='aspect')return (await import('./lib/aspect-cli.mjs')).aspectCLI(argv);
   if(op==='takes')return (await import('./lib/take-cli.mjs')).takeCLI(argv);
   if(op==='rounds')return (await import('./lib/round-cli.mjs')).roundCLI(argv);
