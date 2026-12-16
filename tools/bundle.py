@@ -29,7 +29,8 @@ files = ['.gitignore','catalog.json','package.json','package-lock.json','studio.
          'lib/composite.mjs','lib/cut-panel.mjs','lib/cut-check.mjs','tools/reel.test.mjs',
          'lib/inspector.mjs','lib/delivery.mjs','tools/delivery.test.mjs',
          'lib/suite.mjs','lib/screening.mjs','tools/pack_delivery.py','tools/screening.test.mjs',
-         'lib/annotations.mjs','lib/notes.mjs','tools/annotations.test.mjs']
+         'lib/annotations.mjs','lib/notes.mjs','tools/annotations.test.mjs',
+         'lib/annotation-panel.mjs','lib/evidence-view.mjs','lib/revision.mjs','tools/revision.test.mjs']
 for skill in catalog['skills']:
     if not re.fullmatch('melo-[a-z0-9-]+',skill['id']):
         raise ValueError('Invalid skill ID')

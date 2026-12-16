@@ -38,6 +38,9 @@ def package(options):
             hashes[name] = sha256(data).hexdigest()
         put('index.json', index)
         put('screen.html', load(out / 'screen.html', meta['page']))
+        if meta['format'] == 'melo-set/2':
+            put('notes.json', load(out / 'notes.json', meta['notes']))
+            put('revision.json', load(out / 'revision.json', meta['revision']))
         for i, entry in enumerate(meta['versions']):
             directory = Path(options['dirs'][i])
             prefix = f'v{i + 1}/'

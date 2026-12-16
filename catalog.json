@@ -6,7 +6,7 @@
     {"id":"melo-vector","name":"矢量绘图","tag":"VECTOR","command":"outline examples/flight.json --layer title --join","prompt":"保留分层笔迹与抬笔关系；手绘压感不足时用速度估宽。分别交付合成静帧、可编辑配方和可重用轮廓。"},
     {"id":"melo-motion","name":"时间设计","tag":"MOTION","command":"morph examples/flight.json --frame 126 --join","prompt":"先核对同名笔画的抬笔段和开闭关系，再让原笔迹按弧长映射到目标轮廓。检查交接帧并抽取中间态转为粒子。"},
     {"id":"melo-video","name":"视频导出","tag":"VIDEO","command":"sound examples/chimes.json","prompt":"按画面动作安排声部、声像与尾音，输出独立 WAV 和 H.264 影片，解码核对事件位置。无声需求保留动作且不写音轨，外部素材先确认授权。"},
-    {"id":"melo-review","name":"成片验收","tag":"PROOF","command":"deliver examples/voyage.json --film 影片.mp4 --receipt 渲染记录.json","prompt":"把指定配方、实际成片、海报、混音和渲染记录关联到同一帧段。逐帧核对声画，区分提示与错误，深验后再生成离线审片页和可迁移交付包。"}
+    {"id":"melo-review","name":"成片验收","tag":"PROOF","command":"screen 原版验收目录 修订验收目录 --notes 批注.json","prompt":"核对母版和成片，按素材摘要与源帧定位批注，区分自动检查与人工复核。对照前后版本并记录修订依据，不明确的匹配交给人工定位。"}
   ],
   "picks":[
     {"name":"镜头时间标记","repo":"AcademySoftwareFoundation/OpenTimelineIO","file":"src/opentimelineio/marker.h","area":"时间与分镜","skill":"review","mode":"method","scope":"分别记录批注指向的素材帧和剪辑帧，版本变化时重新核对对应关系。","limit":"仅参考时间标记模型，不导入第三方工程或复用其实现。"},

@@ -11,7 +11,7 @@ const fjord=join(root,'examples/fjord.json');
 const flight=join(root,'examples/flight.json');
 const chimes=join(root,'examples/chimes.json');
 const voyage=join(root,'examples/voyage.json');
-const usage=`Melo Studio · 本地创作库 1.9
+const usage=`Melo Studio · 本地创作库 1.10
 首次使用：从包根执行 npm ci --ignore-scripts --no-audit --no-fund --cache .cache/npm
 node studio.mjs 命令（作品路径相对于当前工作目录；默认示例为远山有信）
   list | skill 技能名 | sources | check     查技能、来源或环境
@@ -29,7 +29,8 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
   notes bind 验收目录 --notes 批注.json --id 名称 --frame N --reason 重定位依据
   notes check 验收目录 ... --notes 批注.json [--strict]  按源帧迁移并汇总各版本复核状态
   verify 验收目录 [--digest 清单SHA256] [--deep]  验文件；深验重算源帧和音画
-  screen 验收目录 [另一验收目录 ...] [--pack]  生成离线对照页；打包前逐版深验
+  screen 验收目录 [另一验收目录 ...] [--notes 批注.json] [--pack] [--require-reviewed]
+          生成离线批注页；打包前逐版深验，可要求最后一版意见全数已复核
   verify-set 解包后的目录 [--digest 总清单SHA256] [--deep]  核对整套交付
   cut 剪辑.json [--frame N] [--pack] [--mix]  时间轴、对应源帧、内嵌母版和混音
   sound 场景.json [--preset auto|ink|winter] [--from N --count N]  导出立体声 WAV 与逐帧能量报告

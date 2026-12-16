@@ -6,7 +6,7 @@
 
 [快速开始](#快速开始) · [选择示例](#选择示例) · [创作流程](#创作流程) · [技能索引](#技能索引) · [开发路线](#开发路线) · [开发与版本交接规范](AGENTS.md)
 
-> 以下示例以 [v1.9.0](https://github.com/05T1925/Melo-Studio/tree/v1.9.0) 为基准。放映室默认展示《一纸入夜》剪辑台。普通播放初始静音，点「有声试听」开启。已有影片请看[跨媒介交付与复核](#跨媒介交付与复核)：从配方、海报和混音追溯到实际成片，按素材源帧对照不同版本。
+> 以下示例以 [v1.10.0](https://github.com/05T1925/Melo-Studio/tree/v1.10.0) 为基准。放映室默认展示《一纸入夜》剪辑台。普通播放初始静音，点「有声试听」开启。已有影片先做[跨媒介交付与复核](#跨媒介交付与复核)，再到[帧级批注和修订记录](#帧级批注和修订记录)按源帧定位、标注区域并复核修订。
 
 ## 快速开始
 
@@ -62,6 +62,20 @@ node studio.mjs verify 验收目录 --digest 清单摘要 --deep
 `verify` 核对固定文件清单、摘要及依赖关系；`--deep` 重算所有源帧、海报、声音和实际成片对照，要求报告与证据逐字节相符。请用相同版本与运行依赖，跨平台差异要复查。把 `digest` 通过可信渠道单独保存，再用 `--digest` 比对；没有外部摘要时只验证内部一致性，不是数字签名、作者证明、授权审核或人工审片。
 
 ### 帧级批注和修订记录
+
+```sh
+node studio.mjs screen 原版目录 修订版目录
+node studio.mjs screen 原版目录 修订版目录 --notes notes.json --pack
+node studio.mjs screen 原版目录 修订版目录 --notes notes.json --pack --require-reviewed
+```
+
+打开第一条命令生成的 `screen.html`，选版本和帧，点「新建批注」，按需在画面拖框，也可键入百分比。保存后点「导出批注」。**编辑只在当前页面的内存中生效**，不会覆盖离线页或交付包。导入 JSON 时按编号合并，只接受相同记录或同一历史的新后缀；发现分歧整次停止。不要将他人的意见当作自己已复核的记录。
+
+选择意见查看状态和历史；点击版本按钮到对应位置。素材已变或原帧不在目标中时，先人工确认后点「绑定当前帧」。新位置仍待复看。对已定位的批注可在填写理由后依次标记修订、确认复核或退回。同一意见在不同版本的结论互不覆盖。跨版对照会区分完整的同源映射和明确标注的人工对齐。
+
+`--notes` 才会将指定批注加入本地审片页或作品 ZIP。带批注的包在顶层另存 `notes.json` 和 `revision.json`，必须包含历史中提及的全部版本。实际解码差异取自对应帧缩小后的区域（最长 192 × 144 网格）及单帧音频 RMS；同一区域比较原锚点和前一输入版本，不按时长比例补位。亮度和 RMS 差异不能代替主观确认。改变绑定后应重新导出，再用 `screen --notes` 重算。
+
+`--pack` 的技术验收通过不等于所有意见都已处理。`--require-reviewed` 要求最后一个输入版本有批注且全部已复核，未满足时不生成严格交付；旧版仍可保留待处理状态。`verify-set --deep` 会重新检查意见记录、版本范围、真实解码差值和页面，兼容原 v1.9.0 成套交件。共享前另行核实批注隐私与素材许可。
 
 批注附在已生成的 `deliver` 验收目录之外，不改动成片、母版或原始验收记录。下列命令中的目录、帧号和文件名应替换为实际值；每次变更返回新的 `file`，下一步传入该文件，不覆盖旧记录。
 
@@ -327,7 +341,7 @@ Skill 说明如何做创作判断，CLI 负责可重复的计算。可以直接�
 | [melo-vector](skills/melo-vector/SKILL.md) | 如何控制笔锋、提取字形与保留可编辑图层？ | `still`、`outline`、`morph` |
 | [melo-motion](skills/melo-motion/SKILL.md) | 如何安排笔序、运镜、风场与循环？ | `trace`、`anchors`、`cloud`、`lens`、`field`、`preview` |
 | [melo-video](skills/melo-video/SKILL.md) | 如何配音、混音或静音，并交付视频与独立声轨？ | `sound`、`frames`、`movie`、`encode`、`probe` |
-| [melo-review](skills/melo-review/SKILL.md) | 实际成片能否追溯到配方、原画和混音？ | `probe`、`sheet`、`diff`、`blink`、`deliver`、`verify`、`screen`、`verify-set` |
+| [melo-review](skills/melo-review/SKILL.md) | 成片与素材是否对应？批注在新剪中如何定位和复核？ | `probe`、`sheet`、`diff`、`blink`、`deliver`、`verify`、`screen`、`notes`、`verify-set` |
 
 ### 可选：在 WorkBuddy 项目中使用
 
@@ -349,6 +363,8 @@ Skill 说明如何做创作判断，CLI 负责可重复的计算。可以直接�
 | [lib/particles.mjs](lib/particles.mjs) · [lib/particle-panel.mjs](lib/particle-panel.mjs) | 空间点集、近邻编译、逐帧求值和离线控制面板 |
 | [lib/cut.mjs](lib/cut.mjs) · [lib/reel.mjs](lib/reel.mjs) · [lib/composite.mjs](lib/composite.mjs) | 剪辑清单、素材解析、转场与混音 |
 | [lib/inspector.mjs](lib/inspector.mjs) · [lib/delivery.mjs](lib/delivery.mjs) | 流式逐帧检查、文件关系、交付目录与重建核验 |
+| [lib/annotations.mjs](lib/annotations.mjs) · [lib/notes.mjs](lib/notes.mjs) · [lib/evidence-view.mjs](lib/evidence-view.mjs) | 批注与源帧对应、独立命令及版本历史 |
+| [lib/annotation-panel.mjs](lib/annotation-panel.mjs) · [lib/revision.mjs](lib/revision.mjs) | 区域框选、历史复看、真实解码修订差异 |
 | [lib/screening.mjs](lib/screening.mjs) · [lib/suite.mjs](lib/suite.mjs) · [tools/pack_delivery.py](tools/pack_delivery.py) | 离线审片、版本对照与白名单作品交付包 |
 | [lib/cut-panel.mjs](lib/cut-panel.mjs) · [lib/cut-check.mjs](lib/cut-check.mjs) | 离线编排与解码交接帧检查 |
 | [lib/sound.mjs](lib/sound.mjs) · [lib/sound-panel.mjs](lib/sound-panel.mjs) · [lib/audio-check.mjs](lib/audio-check.mjs) | 立体声合成、离线试听、帧级混音与实际解码检查 |
@@ -380,6 +396,7 @@ python3 -B tools/bundle.py # 可选：用 Python 3 生成可迁移源码包
 | 已发布 · [v1.7.0](https://github.com/05T1925/Melo-Studio/tree/v1.7.0) | 程序合成、分轨试听、起落包络、片段混音、静音导出、解码核对及原创示例《月下听铃》。 |
 | 已发布 · [v1.8.0](https://github.com/05T1925/Melo-Studio/tree/v1.8.0) | 多镜头剪辑、裁切重排、五种交接、跨镜混音和成片交接帧比对，原创剪辑《一纸入夜》。 |
 | 已发布 · [v1.9.0](https://github.com/05T1925/Melo-Studio/tree/v1.9.0) | 跨媒介逐帧核对、原始交件关联、离线审片与同源帧对照，交付集移机深验。 |
-| 下一阶段 · v1.10 | 先复检 v1.9，再推进审片批注与修订复核：以素材摘要和帧号关联意见，区分已复核、待复看和素材已替换。 |
+| 已发布 · [v1.10.0](https://github.com/05T1925/Melo-Studio/tree/v1.10.0) | 帧级批注、区域标记、跨剪辑迁移、人工重新定位、逐版复核和修订差异重建。 |
+| 下一阶段 · v1.11 | 先复检 v1.10，再推进多轮审片合并：区分不同审阅者的意见、处理分歧并保留各轮记录。 |
 
 长期的分工是：**创作方法写进技能，通用算法放进工具，风格保存为配方，项目特有的交互和素材留在原项目。**
