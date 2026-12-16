@@ -5,7 +5,7 @@
     {"id":"melo-storyboard","name":"分镜策划","tag":"STORY","command":"cut examples/voyage.json --frame 156","prompt":"为每镜标清主体和素材入出点，计算转场占用与总帧数，保留阅读时间，检查剪辑边界两侧的画面和声音。"},
     {"id":"melo-vector","name":"矢量绘图","tag":"VECTOR","command":"outline examples/flight.json --layer title --join","prompt":"保留分层笔迹与抬笔关系；手绘压感不足时用速度估宽。分别交付合成静帧、可编辑配方和可重用轮廓。"},
     {"id":"melo-motion","name":"时间设计","tag":"MOTION","command":"aspect edit examples/voyage.json","prompt":"让同一剪辑的横、方、竖画面分别构图并对齐到同一帧。保留每镜时间与混音，逐版复核文字和主体余量；不裁旧成片代替源图层重排。"},
-    {"id":"melo-video","name":"视频导出","tag":"VIDEO","command":"sound examples/chimes.json","prompt":"按画面动作安排声部、声像与尾音，输出独立 WAV 和 H.264 影片，解码核对事件位置。无声需求保留动作且不写音轨，外部素材先确认授权。"},
+    {"id":"melo-video","name":"视频导出","tag":"VIDEO","command":"caption edit examples/voyage.json --track examples/captions.json","prompt":"以作者确认的词句帧号为准，按横、方、竖画幅换行和避让。检查读速与文字轮廓，分别输出实际影片和 SRT、WebVTT；不从音效猜测对白。"},
     {"id":"melo-review","name":"成片验收","tag":"PROOF","command":"takes edit 原版验收目录 --ledger 会审.json","prompt":"核对实片与母版，从会审意见定位素材帧，只在副本上试调，保留前后值与不同意见。将重新编码和深验后的候选交回会审，不代替人工签收。"}
   ],
   "picks":[

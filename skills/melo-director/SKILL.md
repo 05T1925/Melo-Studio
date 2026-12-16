@@ -8,6 +8,10 @@ agent_created: true
 
 **先定做到哪里为止。** 只安排需要的技能，不替专业技能做创作判断。把一项委托翻译成一份简报和一张待办图，而非固定的五步流水线。本入口只读、只输出计划，不执行图中的动作。套件根运行 `node studio.mjs route scene still preview movie`；查看 `route list`、`route demo` 或 `route check`。`plan` 仍只校验场景。
 
+## 字幕交接（v1.14）
+
+先分清作者题词、有声对白、外置字幕与烧录影片。没有词级时间戳时，使用整句或请作者标记，不声称完成听写。查 `sources --area 字幕与阅读 --pinned`。先核对母版和画幅计划，再安排 `caption edit` 与 `caption plan --strict`；制作方按确认过的轨道输出，审片方分别复核实片和旁挂文件。配乐、字体与字幕原文授权独立。
+
 ## 多画幅编排（v1.13）
 
 优先 `sources --area 多画幅编排 --pinned` 了解分层适配、标题测量和输出契约。项目可直接复用的是本地绘图、剪辑、混音、验收与 `aspect` 命令；外部 Skill、SDK 与预设只作参考。对已有分层剪辑，先安排 `melo-motion` 按镜头和目标比例处理取景，再由 `melo-video` 逐版输出、`melo-review` 回看最紧帧。只有成片、缺少图层时，不能声称已完成同等重排。

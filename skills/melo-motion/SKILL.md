@@ -6,6 +6,10 @@ agent_created: true
 
 # 时间设计 · 固定帧
 
+## 词句节拍（v1.14）
+
+从 `caption edit examples/voyage.json --track examples/captions.json` 开始。句段使用总片绝对帧，首字或首词的起帧等于句首，右端不含。`word` 按词组、`glyph` 按单个字符移动强调色，`line` 整句保持，均不逐字改变版面。词句和主题跨画幅共享，字号、行长、停靠分别调整。一个转场只在总片合成后绘制一次。保留导出轨道和未烧录母版。
+
 ## 分镜多画幅（v1.13）
 
 在内嵌水墨、风铃或粒子剪辑上运行 `aspect edit examples/voyage.json`，分开设置横、方、竖每个镜头的取景与标题位置。用同一帧号对照，重叠时两镜都要检查。先调主体再调文字，只让环境铺满画布，不缩放整条成片。切换画幅不改入出点和混音；共享素材只有在设置不同的镜头间才会拆分。导出计划后对同一原稿运行 `aspect plan examples/voyage.json --layout layout.json --strict`。本页可逐镜预览，整段结论以扫描报告为准。

@@ -6,6 +6,10 @@ agent_created: true
 
 # 成片验收 · 从证据做判断
 
+## 字幕阅读复核（v1.14）
+
+`caption plan 原剪辑.json --track 字幕轨.json --strict`，非零时先核对句 ID、帧段、每秒非空白字符数、字形、行宽及冲突图层。复看首末帧、标点两侧、强调切换与转场。位置在整句期间固定；检测仅涵盖已测主体包围盒与指定水墨元素，不替代人工查看背景细节。对照三版 `*-reading.json`、SRT 和 WebVTT 时刻与文字，旁挂轨配无字幕片。原作者节拍与真实对白词级对齐必须分开说明。
+
 ## 三画幅复核（v1.13）
 
 用 `aspect plan 原稿.json --layout layout.json --strict`。按各版 `*-bounds.json` 的 worst 和 local 回访最紧总片帧、原素材帧及相邻帧。题款按可见字形、云鹤按主笔线宽估算、风铃按铃体和纸签包络、粒子按点心测量。留白由作者决定，不能当作目标平台的官方安全区。复查印章、亮晕、飞雪、镜头重叠及边缘遮挡。重排后用 `aspect render 原稿.json --layout layout.json --pack`，复核三份影片的尺寸、时钟和混音及逐帧记录。归档 `verify-set --deep` 只证明技术复现，不代表人工认可。

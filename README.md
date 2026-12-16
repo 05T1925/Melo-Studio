@@ -6,7 +6,7 @@
 
 [快速开始](#快速开始) · [选择示例](#选择示例) · [创作流程](#创作流程) · [技能索引](#技能索引) · [开发路线](#开发路线) · [开发与版本交接规范](AGENTS.md)
 
-> 以下示例以 [v1.13.0](https://github.com/05T1925/Melo-Studio/tree/v1.13.0) 为基准。默认展示《一纸入夜》剪辑台。可从[三画幅编排](#镜头级多画幅)开始，也可进入[成片交付](#跨媒介交付与复核)、[按帧批注](#帧级批注和修订记录)、[多人会审](#多轮会审与合并)或[试调候选](#创作修订与候选)。
+> 以下示例以 [v1.14.0](https://github.com/05T1925/Melo-Studio/tree/v1.14.0) 为基准。默认展示《一纸入夜》剪辑台。可从[三画幅编排](#镜头级多画幅)、[字幕与阅读](#跨画幅字幕与阅读节奏)开始，或进入[成片交付](#跨媒介交付与复核)、[按帧批注](#帧级批注和修订记录)、[多人会审](#多轮会审与合并)和[试调候选](#创作修订与候选)。
 
 ## 快速开始
 
@@ -64,8 +64,14 @@ node studio.mjs verify 验收目录 --digest 清单摘要 --deep
 ### 跨画幅字幕与阅读节奏
 
 ```sh
+node studio.mjs caption edit examples/voyage.json --track examples/captions.json
 node studio.mjs caption plan examples/voyage.json --track examples/captions.json --strict
+node studio.mjs caption render examples/voyage.json --track examples/captions.json --pack
 ```
+
+在字幕页选画幅、点句子定位。逐行填入「起帧 空格 文字」，调整到达时刻、结束帧、强调模式、全局配色或该画幅的字号与行长，点击「应用修改」。导出轨道保存，以上命令的 `--track` 改为导出路径。页面不会持久保存；有超限可导出轨道继续修订，未通过的版本不提供成片配方下载。修改画面或剪辑请回到原母版重新编排。
+
+`render` 在帧段、原画幅和字幕检查全部通过后才编码。带 `--pack` 的技术包包含三版可重建的烧录配方与成片；制作目录另存独立的 SRT、WebVTT、字幕轨、逐句报告和 `renders.json` 摘要，外置文件不在 `verify-set` 的核验范围内。要复现无字幕版本请用 `aspect render`。
 
 从未烧录的剪辑开始，可选 `--layout layout.json` 或 `--short 720`。轨道使用总片绝对帧 `[from,to)`，每个 `beats` 项是 `[起帧,文本]`，首项与句首同帧，每项持续到下项或句尾。`line` 整句显示、`word` 逐词强调、`glyph` 按单字强调，全句在这段时间始终可读。字词时刻由作者提供，不是语音转写。每条以小写字母开头的唯一编号最多 32 位，可含数字、连字符。时长、帧率必须与剪辑相同，首次自建可将 `clock` 设为 `null`，随后使用输出的 `captions.json` 锁定剪辑时钟。
 
@@ -473,6 +479,8 @@ Skill 说明如何做创作判断，CLI 负责可重复的计算。可以直接�
 | [lib/cut.mjs](lib/cut.mjs) · [lib/reel.mjs](lib/reel.mjs) · [lib/composite.mjs](lib/composite.mjs) | 剪辑清单、素材解析、转场与混音 |
 | [lib/inspector.mjs](lib/inspector.mjs) · [lib/delivery.mjs](lib/delivery.mjs) | 流式逐帧检查、文件关系、交付目录与重建核验 |
 | [lib/annotations.mjs](lib/annotations.mjs) · [lib/notes.mjs](lib/notes.mjs) · [lib/evidence-view.mjs](lib/evidence-view.mjs) | 批注与源帧对应、独立命令及版本历史 |
+| [lib/captions.mjs](lib/captions.mjs) · [lib/caption-cli.mjs](lib/caption-cli.mjs) | 词句时钟、中文断行、整句避让和旁挂导出 |
+| [lib/caption-panel.mjs](lib/caption-panel.mjs) · [examples/captions.json](examples/captions.json) | 三联字幕编辑与可复现样例 |
 | [lib/aspects.mjs](lib/aspects.mjs) · [lib/adapt.mjs](lib/adapt.mjs) | 画幅布局、逐镜头检查及三版时钟约束 |
 | [lib/aspect-panel.mjs](lib/aspect-panel.mjs) · [lib/aspect-render.mjs](lib/aspect-render.mjs) | 离线联看、独立调节、三版编码与归档 |
 | [lib/takes.mjs](lib/takes.mjs) · [lib/take-cli.mjs](lib/take-cli.mjs) | 局部调参、共享素材拆分、候选与回退 |
@@ -515,6 +523,7 @@ python3 -B tools/bundle.py # 可选：用 Python 3 生成可迁移源码包
 | 已发布 · [v1.11.0](https://github.com/05T1925/Melo-Studio/tree/v1.11.0) | 多人独立投稿、多轮合并、冲突保留与处置、分组进度及交付复核。 |
 | 已发布 · [v1.12.0](https://github.com/05T1925/Melo-Studio/tree/v1.12.0) | 从会审源帧试调独立候选，离线同帧对比、选用回退、批量渲染和重新送审。 |
 | 已发布 · [v1.13.0](https://github.com/05T1925/Melo-Studio/tree/v1.13.0) | 三画幅分镜重排、文字与动作边界、同帧编辑、批量成片与技术复核；新增可查的多画幅方法索引。 |
-| 下一阶段 · v1.14 | 先复检 v1.13，再推进跨画幅字幕与阅读节奏：共享词句时钟、按画幅换行与避让，检查字形碰撞和可读时长。 |
+| 已发布 · [v1.14.0](https://github.com/05T1925/Melo-Studio/tree/v1.14.0) | 三画幅字幕编辑、词句节拍、字形测量与整句避让、阅读检查及旁挂输出。 |
+| 下一阶段 · v1.15 | 先复检 v1.14，再推进外部字幕导入与时间校准：SRT、WebVTT 往返，保留原始毫秒，检查切点、偏移与校对记录。 |
 
 长期的分工是：**创作方法写进技能，通用算法放进工具，风格保存为配方，项目特有的交互和素材留在原项目。**
