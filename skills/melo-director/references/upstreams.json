@@ -1,6 +1,18 @@
 {
   "schema": 1,
   "entries": {
+    "immerjs/immer/website/docs/patches.mdx": {
+      "commit": "b80ac34777bbab332d0aa3ded8dc81dc246c1eb9",
+      "blob": "bda37aafd1acb96854e38a1662981db1051e57e9",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "reduxjs/redux/docs/usage/ImplementingUndoHistory.md": {
+      "commit": "82edd722b27385c2a42713d4ce4b30c8cf512b5b",
+      "blob": "be8a4780aefff99dd8f13933d73aa90b71631e6b",
+      "licenseHint": "MIT",
+      "archived": false
+    },
     "automerge/automerge/javascript/src/conflicts.ts": {
       "commit": "d38fa0e14b66488c164d0372d50f6369f31f9a33",
       "blob": "8f80c9ca512ebb48be30fcfe4292d72800e0c0fa",

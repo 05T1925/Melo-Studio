@@ -9,6 +9,8 @@
     {"id":"melo-review","name":"成片验收","tag":"PROOF","command":"screen 原版验收目录 修订验收目录 --meeting","prompt":"核对实际成片与母版，按素材帧追溯每位审阅者各轮意见。标明重复与分歧，保留原文和决定依据；分别报告技术验收、未决组和人工复核进度。"}
   ],
   "picks":[
+    {"name":"编辑差异回放","repo":"immerjs/immer","file":"website/docs/patches.mdx","area":"画质验收","skill":"review","mode":"method","scope":"记录选定字段的新旧值，只对出发母版重放修改。","limit":"白名单参数自行实现，不执行通用补丁，不引入依赖。"},
+    {"name":"撤销与历史状态","repo":"reduxjs/redux","file":"docs/usage/ImplementingUndoHistory.md","area":"画质验收","skill":"review","mode":"method","scope":"将当前选择与过去选择分开管理，回退后保留所有候选。","limit":"仅参考状态历史方法，不复制代码或引入状态库。"},
     {"name":"并行意见保留","repo":"automerge/automerge","file":"javascript/src/conflicts.ts","area":"画质验收","skill":"review","mode":"method","scope":"区分同一键的不同提交，保留冲突各方的来源，不按最后导入顺序直接覆盖。","limit":"仅借鉴冲突表达的思路，不引入同步依赖，不宣称实现实时协同或完整 CRDT。"},
     {"name":"分叉合并反例","repo":"automerge/automerge","file":"javascript/test/conflicts.ts","area":"画质验收","skill":"review","mode":"method","scope":"使用独立分支、重复导入和相反处置验证合并行为，确认所有原意见仍可追溯。","limit":"测试夹具和归并规则自行实现，不复制上游测试或示例数据。"},
     {"name":"镜头时间标记","repo":"AcademySoftwareFoundation/OpenTimelineIO","file":"src/opentimelineio/marker.h","area":"时间与分镜","skill":"review","mode":"method","scope":"分别记录批注指向的素材帧和剪辑帧，版本变化时重新核对对应关系。","limit":"仅参考时间标记模型，不导入第三方工程或复用其实现。"},

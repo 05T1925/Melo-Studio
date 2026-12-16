@@ -61,6 +61,21 @@ node studio.mjs verify 验收目录 --digest 清单摘要 --deep
 
 `verify` 核对固定文件清单、摘要及依赖关系；`--deep` 重算所有源帧、海报、声音和实际成片对照，要求报告与证据逐字节相符。请用相同版本与运行依赖，跨平台差异要复查。把 `digest` 通过可信渠道单独保存，再用 `--digest` 比对；没有外部摘要时只验证内部一致性，不是数字签名、作者证明、授权审核或人工审片。
 
+### 创作修订与候选
+
+从 `deliver` 生成的内嵌 `@reel` 验收目录开始（不是裸视频或 `screen.html`）。用 `takes list` 对照镜头 ID、素材本地帧以及本片允许的字段。以下示例中镜头和组号须按实际输出替换。若给出 `--ledger`，后续沿用同一份会审；不带会审也可调参。
+
+```sh
+node studio.mjs takes list 原版目录 --ledger 会审.json
+node studio.mjs takes add 原版目录 --ledger 会审.json --id soft --link g2 --set moon.gain=0.45 --reason "比较风铃尾音"
+node studio.mjs takes add 原版目录 --ledger 会审.json --history 第一次.json --id bright --parent soft --set shore.environment.snow=0.24 --reason "增加雪粒参照"
+node studio.mjs takes use 原版目录 --ledger 会审.json --history 第二次.json --id bright --reason "送审前先选用"
+node studio.mjs takes undo 原版目录 --ledger 会审.json --history 选用后.json --reason "回到上次选择"
+node studio.mjs takes check 原版目录 --ledger 会审.json --history 回退后.json
+```
+
+每次操作另存 `takes.json`（下一步的 `--history`）与完整 `recipe.json`。`add` 输出新候选但不改变选择，默认从 `base` 分支；`use` 和 `undo` 输出当前选用版本。回退只退选择，不删分支。可用 `check --digest` 校验独立保存的历史文件 SHA-256；记录不是签名。每份历史上限 24 个候选、128 次操作、4 MiB。只接受列出的可调字段，保留时长、机位轨迹、种子和转场；同源复用只拆分被改画面的镜头，超过素材上限会停止。`--link` 和 `--set` 可重复，未定位组须显式指定 `--link g6:148` 并写明依据。这只建立试调参照，不重写审阅者的定位、处置或复核结论。
+
 ### 多轮会审与合并
 
 ```sh
