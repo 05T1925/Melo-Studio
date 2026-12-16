@@ -9,6 +9,10 @@
     {"id":"melo-review","name":"成片验收","tag":"PROOF","command":"check","prompt":"核查成片实际解码帧数、时长、音轨和首尾变化，生成九宫格并区分实测与未确认项。"}
   ],
   "picks":[
+    {"name":"平铺噪声与解析梯度","repo":"stegu/psrdnoise","file":"src/psrdnoise2.glsl","area":"粒子与空间","skill":"motion","mode":"method","scope":"分别验证空间平铺与时间闭合。基础场以整数频率波叠加独立实现，偏导生成旋转场。","limit":"仅对照周期与导数原理，不复制 GLSL，不将频谱场称作单纯形噪声。"},
+    {"name":"多频噪声参数","repo":"Auburn/FastNoiseLite","file":"JavaScript/src/FastNoiseLite.ts","area":"粒子与空间","skill":"motion","mode":"method","scope":"区分基础频率、各层幅度和短波衰减，独立测试密度与风速。","limit":"仅参考参数分层；运行时未安装该库。"},
+    {"name":"流动水面相位","repo":"mrdoob/three.js","ref":"r187","file":"examples/jsm/objects/Water2.js","area":"色彩与光影","skill":"motion","mode":"method","scope":"水面流向、振幅与循环相位分离，参照连续边界而非递推计时。","limit":"不携带流图、法线贴图或渲染器。"},
+    {"name":"天空与地平线","repo":"mrdoob/three.js","ref":"r187","file":"examples/jsm/objects/Sky.js","area":"色彩与光影","skill":"vector","mode":"method","scope":"分离天空亮度梯度、地平线雾和局部光源的控制。","limit":"原理参考，矢量分层不等同大气散射模拟。"},
     {"name":"KDBush 静态星网","repo":"mourner/kdbush","ref":"fd8deb4a173b1db1d90a47bed759d71cb9a399d9","file":"index.js","area":"粒子与空间","skill":"motion","mode":"installed","scope":"固定 4.1.0。编译时按球面点的 XY 查询半径内候选，再按三维距离和分段限定邻接，逐帧不重建索引。","limit":"二维检索不是三维距离；保留 ISC 声明。离线播放器只带点和边。"},
     {"name":"鱼群局部协同","repo":"vibe-motion/threejs-boids","file":"src/fish-school-simulation.js","area":"粒子与空间","skill":"motion","mode":"method","scope":"研究近邻影响范围。将局部关系冻结为可复查的星网，避免按屏幕位置逐帧连错点。","limit":"只借鉴局部性；不移植递推鱼群实现或案例素材。"},
     {"name":"群体随机源","repo":"vibe-motion/threejs-boids","file":"src/random.js","area":"粒子与空间","skill":"motion","mode":"method","scope":"隔离视觉随机源；本套件按 seed、点号和参数通道取样，跳帧不改变粒子身份。","limit":"未确认统一分发条款，仅参考方法，不带上游源码。"},

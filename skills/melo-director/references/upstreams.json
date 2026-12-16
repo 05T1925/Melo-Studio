@@ -1,6 +1,30 @@
 {
   "schema": 1,
   "entries": {
+    "stegu/psrdnoise/src/psrdnoise2.glsl": {
+      "commit": "419175a270862ce7ae692038fafafb42ec0427e9",
+      "blob": "7a5b50c21642a4bc972216f52dac4501341a3604",
+      "licenseHint": "UNKNOWN",
+      "archived": false
+    },
+    "Auburn/FastNoiseLite/JavaScript/src/FastNoiseLite.ts": {
+      "commit": "785f37a9ad76e283586a379675085f2063ae03f7",
+      "blob": "5790e7c79f694e0dcda219a08c5e398645019bb4",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "mrdoob/three.js/examples/jsm/objects/Water2.js": {
+      "commit": "7e89746a687bb88271253698fa108b1dd59825d0",
+      "blob": "abc37809e13c6b9a5b3adb63b648ff948a2d2733",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "mrdoob/three.js/examples/jsm/objects/Sky.js": {
+      "commit": "7e89746a687bb88271253698fa108b1dd59825d0",
+      "blob": "fcb405581b58e8594d3ed52045dc866bb087c9a5",
+      "licenseHint": "MIT",
+      "archived": false
+    },
     "mourner/kdbush/index.js": {
       "commit": "fd8deb4a173b1db1d90a47bed759d71cb9a399d9",
       "blob": "ffd440c2e75108178fbe594062aeeb16558114f6",

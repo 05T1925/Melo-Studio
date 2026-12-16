@@ -22,6 +22,7 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
   plan [场景.json]                          校验分镜与路径，不执行绘图模块
   trace 场景.json [--frame 0]               输出每笔长度、完成度及笔尖坐标
   anchors 场景.json --stroke 笔画名 [--points 24]  输出可供粒子系统使用的原始设计线坐标
+  field 场景.json [--frame N|--scan]        读取种子对应的归一化风场，或检查周期边界
   lens 场景.json [--frame N|--scan]         查看镜头姿态、焦点和全片粒子中心取景余量
   cloud 场景.json [--stroke 笔画名] [--points 256] [--frame 0]  粒子母版默认原参数；其他配方需指定笔画
   particleize 场景.json --stroke 笔画名 [--points 256]  只读取笔迹数据，另存可播放的空间粒子配方
@@ -41,7 +42,7 @@ async function main(){
     const {cli}=await import('./skills/melo-director/scripts/plan.mjs');
     return cli(argv.length===1 && argv[0]==='check'?['check',root]:argv);
   }
-  const flags={preview:['sources'],deploy:['update','dry-run','verify'],new:['template'],anchors:['stroke','points'],lens:['frame','scan'],cloud:['stroke','points','frame'],particleize:['stroke','points'],trace:['frame'],timeline:['frame'],movie:['from','count','audio'],frames:['from','count'],encode:['fps','audio'],still:['frame']}[op]??[];
+  const flags={preview:['sources'],deploy:['update','dry-run','verify'],new:['template'],anchors:['stroke','points'],field:['frame','scan'],lens:['frame','scan'],cloud:['stroke','points','frame'],particleize:['stroke','points'],trace:['frame'],timeline:['frame'],movie:['from','count','audio'],frames:['from','count'],encode:['fps','audio'],still:['frame']}[op]??[];
   const {positionals:pos,values:v}=parseArgs({args:argv,allowPositionals:true,options:Object.fromEntries(flags.map(k=>[k,{type:['update','dry-run','verify','sources','scan'].includes(k)?'boolean':'string'}]))});
   if(pos.length>1||(['check','deploy','list'].includes(op)&&pos.length))throw Error('多余位置参数，见 help');
   for(const k of ['fps','from','count','frame','points']) if(v[k]!==undefined){if(!/^\d+$/.test(v[k])||!Number.isSafeInteger(Number(v[k])))throw Error(`无效选项 ${k}`);v[k]=Number(v[k]);}
@@ -66,6 +67,12 @@ async function main(){
   if(op==='new')return scaffold(arg,v.template);
   const src=arg?resolve(arg):examples[2];
   if(op==='plan')return plan(src);
+  if(op==='field'){
+    if(!arg)throw Error('需要场景路径');
+    if(v.scan&&v.frame!==undefined)throw Error('请选择 --frame 或 --scan 中的一个');
+    const {probeField}=await import('./lib/field.mjs');
+    return probeField(plan(src),v.frame??0,v.scan);
+  }
   if(op==='lens'){
     if(!arg)throw Error('需要含镜头的场景路径');
     const s=plan(src),frame=v.frame??s.poster??0;frameRange(s,frame,1);

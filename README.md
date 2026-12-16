@@ -97,6 +97,15 @@ node studio.mjs movie work/firefly/scene.json
 
 `pan` 和 `focus` 使用粒子空间的短边单位，`roll` 为逆时针角度，`bend` 是前往下一站时相对弦长的有符号弧高。平移按弧长重新采样，缩放按比例插值；`smooth` 在站点减速，`linear` 适用于分段等弧长检查。焦点与取景中心独立。循环首尾姿态相同，最后一键是未输出的 `frames`；非循环最后一键是 `frames-1`。镜头不改写 `cloud` 的三维坐标，也不移动屏幕上的文字。
 
+### 检查周期噪声和风场
+
+```sh
+node studio.mjs field examples/halo.json --frame 36
+node studio.mjs field examples/halo.json --scan
+```
+
+只读取配方的种子和时间轴生成 8 × 6 诊断网格，不执行绘图模块。`noise` 是多频标量，`windX`、`windY` 是其偏导构成的旋转场，均为无量纲；X 向右，Y 向上。空间和时间都按单位周期平铺，帧号可乱序访问。`closed` 比较虚拟终点与第零帧，`seamStep` 比较最后实际帧与首帧。该检查不代表旧作已启用自然环境，也不能代替成片验收。
+
 ### 查上游与审片
 
 ```sh
