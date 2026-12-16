@@ -6,7 +6,7 @@
 
 [快速开始](#快速开始) · [选择示例](#选择示例) · [创作流程](#创作流程) · [技能索引](#技能索引) · [开发路线](#开发路线) · [开发与版本交接规范](AGENTS.md)
 
-> 以下示例以 [v1.11.0](https://github.com/05T1925/Melo-Studio/tree/v1.11.0) 为基准。放映室默认展示《一纸入夜》剪辑台，普通播放初始静音。已有影片先做[跨媒介交付与复核](#跨媒介交付与复核)，个人意见可[按帧批注](#帧级批注和修订记录)，多份独立意见可进入[多轮会审](#多轮会审与合并)。
+> 以下示例以 [v1.12.0](https://github.com/05T1925/Melo-Studio/tree/v1.12.0) 为基准。放映室默认展示《一纸入夜》剪辑台，普通播放初始静音。先做[成片交付](#跨媒介交付与复核)，再[按帧批注](#帧级批注和修订记录)、[多人会审](#多轮会审与合并)或[试调候选](#创作修订与候选)。
 
 ## 快速开始
 
@@ -75,6 +75,18 @@ node studio.mjs takes check 原版目录 --ledger 会审.json --history 回退�
 ```
 
 每次操作另存 `takes.json`（下一步的 `--history`）与完整 `recipe.json`。`add` 输出新候选但不改变选择，默认从 `base` 分支；`use` 和 `undo` 输出当前选用版本。回退只退选择，不删分支。可用 `check --digest` 校验独立保存的历史文件 SHA-256；记录不是签名。每份历史上限 24 个候选、128 次操作、4 MiB。只接受列出的可调字段，保留时长、机位轨迹、种子和转场；同源复用只拆分被改画面的镜头，超过素材上限会停止。`--link` 和 `--set` 可重复，未定位组须显式指定 `--link g6:148` 并写明依据。这只建立试调参照，不重写审阅者的定位、处置或复核结论。
+
+#### 离线对照与送审
+
+在候选台上选择左右参考版，拖动画面分界线。点击意见或跳帧在相同时间点试听两侧；右侧可试调当前镜头，可切换镜头继续。新建分支前选择要关联的意见，填写编号与修改依据。编辑只在内存中，导出历史才能重新打开；导出右侧配方可以独立渲染。预览是本地母版绘制，不是解码验收。包含署名和原文的文件仅发送给有权接收的审阅者。
+
+```sh
+node studio.mjs takes edit 原版目录 --ledger 会审.json --history 第二次.json
+node studio.mjs takes render 原版目录 --ledger 会审.json --history 第二次.json --id soft --id bright
+node studio.mjs takes send 原版目录 --ledger 会审.json --history 第二次.json --id soft --delivery 新版目录 --pack
+```
+
+`render` 不指定编号时用已选候选，原稿不自动替代。一次 1–4 版，共用至多 64 MiB 的相同源帧缓存；按原验收区间和音轨模式编码，返回 `results[].delivery.dir`。所有输出仍逐帧复核。`send` 只在本地生成审片页，不上传；若原会审引用更早的版本，用 `--prior 早期目录` 按时间顺序逐个补齐（最多两个）。`--pack` 会重新深验并生成独立会审包。`submission.json` 及 `takes.json` 在包外，供制作端留存；包内保持原投稿，原素材已换时请重新定位。带上新交件的版本是新目标，不沿用上一版处置。无会审时省略 `--ledger`，使用普通技术对照页。
 
 ### 多轮会审与合并
 
@@ -387,7 +399,7 @@ Skill 说明如何做创作判断，CLI 负责可重复的计算。可以直接�
 | [melo-vector](skills/melo-vector/SKILL.md) | 如何控制笔锋、提取字形与保留可编辑图层？ | `still`、`outline`、`morph` |
 | [melo-motion](skills/melo-motion/SKILL.md) | 如何安排笔序、运镜、风场与循环？ | `trace`、`anchors`、`cloud`、`lens`、`field`、`preview` |
 | [melo-video](skills/melo-video/SKILL.md) | 如何配音、混音或静音，并交付视频与独立声轨？ | `sound`、`frames`、`movie`、`encode`、`probe` |
-| [melo-review](skills/melo-review/SKILL.md) | 如何核对实际成片、迁移批注、归并多轮意见并验证交件？ | `probe`、`sheet`、`diff`、`blink`、`deliver`、`verify`、`screen`、`notes`、`rounds`、`verify-set` |
+| [melo-review](skills/melo-review/SKILL.md) | 如何核对实际成片、迁移批注、归并意见并复查新候选？ | `probe`、`sheet`、`diff`、`blink`、`deliver`、`verify`、`screen`、`notes`、`rounds`、`takes`、`verify-set` |
 
 ### 可选：在 WorkBuddy 项目中使用
 
@@ -410,6 +422,8 @@ Skill 说明如何做创作判断，CLI 负责可重复的计算。可以直接�
 | [lib/cut.mjs](lib/cut.mjs) · [lib/reel.mjs](lib/reel.mjs) · [lib/composite.mjs](lib/composite.mjs) | 剪辑清单、素材解析、转场与混音 |
 | [lib/inspector.mjs](lib/inspector.mjs) · [lib/delivery.mjs](lib/delivery.mjs) | 流式逐帧检查、文件关系、交付目录与重建核验 |
 | [lib/annotations.mjs](lib/annotations.mjs) · [lib/notes.mjs](lib/notes.mjs) · [lib/evidence-view.mjs](lib/evidence-view.mjs) | 批注与源帧对应、独立命令及版本历史 |
+| [lib/takes.mjs](lib/takes.mjs) · [lib/take-cli.mjs](lib/take-cli.mjs) | 局部调参、共享素材拆分、候选与回退 |
+| [lib/take-panel.mjs](lib/take-panel.mjs) · [lib/resubmit.mjs](lib/resubmit.mjs) | 同帧试听对照、复用源帧和再送审 |
 | [lib/rounds.mjs](lib/rounds.mjs) · [lib/round-cli.mjs](lib/round-cli.mjs) | 投稿摘要、轮次、分歧与处置历史 |
 | [lib/round-panel.mjs](lib/round-panel.mjs) · [lib/panel-review.mjs](lib/panel-review.mjs) | 多人离线会审、分组进度与归档重算 |
 | [lib/annotation-panel.mjs](lib/annotation-panel.mjs) · [lib/revision.mjs](lib/revision.mjs) | 区域框选、历史复看、真实解码修订差异 |
@@ -446,6 +460,7 @@ python3 -B tools/bundle.py # 可选：用 Python 3 生成可迁移源码包
 | 已发布 · [v1.9.0](https://github.com/05T1925/Melo-Studio/tree/v1.9.0) | 跨媒介逐帧核对、原始交件关联、离线审片与同源帧对照，交付集移机深验。 |
 | 已发布 · [v1.10.0](https://github.com/05T1925/Melo-Studio/tree/v1.10.0) | 帧级批注、区域标记、跨剪辑迁移、人工重新定位、逐版复核和修订差异重建。 |
 | 已发布 · [v1.11.0](https://github.com/05T1925/Melo-Studio/tree/v1.11.0) | 多人独立投稿、多轮合并、冲突保留与处置、分组进度及交付复核。 |
-| 下一阶段 · v1.12 | 先复检 v1.11，再推进创作修订：从待办定位源镜头，在副本上试调画面与声音，比较候选并保留原稿。 |
+| 已发布 · [v1.12.0](https://github.com/05T1925/Melo-Studio/tree/v1.12.0) | 从会审源帧试调独立候选，离线同帧对比、选用回退、批量渲染和重新送审。 |
+| 下一阶段 · v1.13 | 先复检 v1.12，再推进镜头级多画幅编排：为横、方、竖版分别调取景与主体安全区，沿用同一叙事与声音时钟。 |
 
 长期的分工是：**创作方法写进技能，通用算法放进工具，风格保存为配方，项目特有的交互和素材留在原项目。**

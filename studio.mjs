@@ -11,7 +11,7 @@ const fjord=join(root,'examples/fjord.json');
 const flight=join(root,'examples/flight.json');
 const chimes=join(root,'examples/chimes.json');
 const voyage=join(root,'examples/voyage.json');
-const usage=`Melo Studio · 本地创作库 1.11
+const usage=`Melo Studio · 本地创作库 1.12
 首次使用：从包根执行 npm ci --ignore-scripts --no-audit --no-fund --cache .cache/npm
 node studio.mjs 命令（作品路径相对于当前工作目录；默认示例为远山有信）
   list | skill 技能名 | sources | check     查技能、来源或环境
@@ -24,6 +24,9 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
   new 作品名 [--template orbit|mark|seal|winter|letter|nova|halo|fjord|flight|chimes|voyage]  在 work/ 下创建独立场景
   deliver 配方.json --film 成片.mp4 [--receipt render.json] [--from N --count N --frame N]
           [--png 海报.png] [--wav 混音.wav | --mute]  建立本地逐帧验收目录
+  takes edit 验收目录 [--ledger 会审.json] [--history 候选.json]  离线同帧试调
+  takes render 原版目录 --history 候选.json [--ledger 会审.json] [--id 代号 ...]  编码并逐帧验收
+  takes send 原版目录 --history 候选.json --delivery 新版目录 [--id 代号] [--ledger 会审.json] [--prior 早期目录] [--pack]
   takes list 验收目录 [--ledger 会审.json]  列出待办、对应源帧和可调参数
   takes add 验收目录 --id 代号 [--parent base] --set 镜头.参数=值 [--link g2] --reason 依据
   takes use|undo|check 验收目录 --history 候选.json [--id 代号] [--reason 依据]
