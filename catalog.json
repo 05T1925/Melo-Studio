@@ -3,12 +3,14 @@
   "skills":[
     {"id":"melo-director","name":"创作编排","tag":"DIRECTOR","command":"route scene still preview movie","prompt":"从我的输入和交付目标倒推最短路线，指出共用步骤、需确认项和各自的验收要求。只做计划时不渲染。","resources":["assets/brief.json","references/routes.json","references/upstreams.json","scripts/plan.mjs"]},
     {"id":"melo-storyboard","name":"分镜策划","tag":"STORY","command":"plan examples/winter.json","prompt":"把我的主题拆成一组镜头，先定焦点、画幅、节拍和交接帧，再输出可校验的 scene.json。"},
-    {"id":"melo-vector","name":"矢量绘图","tag":"VECTOR","command":"still examples/seal.json --frame 132","prompt":"把主题做成带命名图层的原创矢量插画，保留可编辑 SVG，并导出等尺寸 PNG。"},
-    {"id":"melo-motion","name":"时间设计","tag":"MOTION","command":"field examples/fjord.json --scan","prompt":"用同一时间轴组织自然环境和粒子聚散，保持笔画点序与雪花身份。按实际画幅复核风场闭合、镜头焦点、倒影和循环接缝。"},
+    {"id":"melo-vector","name":"矢量绘图","tag":"VECTOR","command":"outline examples/flight.json --layer title --join","prompt":"保留分层笔迹与抬笔关系；手绘压感不足时用速度估宽。分别交付合成静帧、可编辑配方和可重用轮廓。"},
+    {"id":"melo-motion","name":"时间设计","tag":"MOTION","command":"morph examples/flight.json --frame 126 --join","prompt":"先核对同名笔画的抬笔段和开闭关系，再让原笔迹按弧长映射到目标轮廓。检查交接帧并抽取中间态转为粒子。"},
     {"id":"melo-video","name":"视频导出","tag":"VIDEO","command":"movie examples/winter.json","prompt":"按照项目帧率输出 H.264 MP4，优先保留构图和节拍，未指定配乐时保持无声。"},
     {"id":"melo-review","name":"成片验收","tag":"PROOF","command":"check","prompt":"核查成片实际解码帧数、时长、音轨和首尾变化，生成九宫格并区分实测与未确认项。"}
   ],
   "picks":[
+    {"name":"闭环起点匹配","repo":"veltman/flubber","file":"src/rotate.js","area":"绘图与路径","skill":"motion","mode":"method","scope":"比较闭环起点偏移的对应代价；先对齐绕向，再匹配弧长位置。","limit":"独立计算，不假设不同子路径可以自由互换。"},
+    {"name":"轮廓归一与分段","repo":"veltman/flubber","file":"src/normalize.js","area":"绘图与路径","skill":"motion","mode":"method","scope":"对照轮廓归一策略。保留原始折角和目标折角，不跨抬笔段连线。","limit":"形变只面向一一对应的轮廓，不会识别图像或拆分拓扑。"},
     {"name":"变宽轮廓与收锋","repo":"steveruizok/perfect-freehand","file":"packages/perfect-freehand/src/getStrokeOutlinePoints.ts","area":"绘图与路径","skill":"vector","mode":"method","scope":"对照运笔方向与笔宽解耦的方法。分段计算左右轮廓，让抬笔后的新线段重新起锋。","limit":"独立实现采样与轮廓，不带入上游代码或媒体。"},
     {"name":"速度与笔宽响应","repo":"szimek/signature_pad","file":"src/signature_pad.ts","area":"绘图与路径","skill":"vector","mode":"method","scope":"参考按移动距离和时间计算速度，并在没有压力输入时用速度控制笔宽。","limit":"速度是回退值，不能当作设备测出的压力。"},
     {"name":"平铺噪声与解析梯度","repo":"stegu/psrdnoise","file":"src/psrdnoise2.glsl","area":"粒子与空间","skill":"motion","mode":"method","scope":"分别验证空间平铺与时间闭合。基础场以整数频率波叠加独立实现，偏导生成旋转场。","limit":"仅对照周期与导数原理，不复制 GLSL，不将频谱场称作单纯形噪声。"},

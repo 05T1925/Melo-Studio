@@ -8,7 +8,8 @@ const examples=['seal','mark','winter','orbit','letter'].map(n=>join(root,`examp
 const nova=join(root,'examples/nova.json');
 const halo=join(root,'examples/halo.json');
 const fjord=join(root,'examples/fjord.json');
-const usage=`Melo Studio · 本地创作库 1.5
+const flight=join(root,'examples/flight.json');
+const usage=`Melo Studio · 本地创作库 1.6
 首次使用：从包根执行 npm ci --ignore-scripts --no-audit --no-fund --cache .cache/npm
 node studio.mjs 命令（作品路径相对于当前工作目录；默认示例为远山有信）
   list | skill 技能名 | sources | check     查技能、来源或环境
@@ -18,10 +19,12 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
   blink 帧目录 [--swing 30] [--motion 0.03] [--min-pixels N] [--radius 3]  定位低运动窗口中的短时亮度反转
   deploy [--update] [--dry-run|--verify]    预检或核验技能及资源，拒绝覆盖私改
   route list|demo|check|brief 文件.json      只规划；例如 route scene still preview movie
-  new 作品名 [--template orbit|mark|seal|winter|letter|nova|halo|fjord]  在 work/ 下创建场景，mark、letter、nova、halo、fjord 只需 JSON
+  new 作品名 [--template orbit|mark|seal|winter|letter|nova|halo|fjord|flight]  在 work/ 下创建独立场景
   timeline 场景.json [--frame 48]           查看图层关键帧和文字可读区间
   plan [场景.json]                          校验分镜与路径，不执行绘图模块
-  trace 场景.json [--frame 0]               输出每笔长度、完成度及笔尖坐标
+  trace 场景.json [--frame 0]               输出每笔长度、完成度、笔尖及变宽来源
+  morph 场景.json [--frame N] [--join]       另存形变姿态中心线，可合并为 subject
+  outline 场景.json --layer 文字层名 [--join]  另存排版后的完整字形轮廓，可合并为 subject
   anchors 场景.json --stroke 笔画名 [--points 24]  输出可供粒子系统使用的原始设计线坐标
   field 场景.json [--frame N|--scan]        读取种子对应的归一化风场，或检查周期边界
   lens 场景.json [--frame N|--scan]         查看镜头姿态、焦点和全片粒子中心取景余量
@@ -43,8 +46,8 @@ async function main(){
     const {cli}=await import('./skills/melo-director/scripts/plan.mjs');
     return cli(argv.length===1 && argv[0]==='check'?['check',root]:argv);
   }
-  const flags={preview:['sources'],deploy:['update','dry-run','verify'],new:['template'],anchors:['stroke','points'],field:['frame','scan'],lens:['frame','scan'],cloud:['stroke','points','frame'],particleize:['stroke','points'],trace:['frame'],timeline:['frame'],movie:['from','count','audio'],frames:['from','count'],encode:['fps','audio'],still:['frame']}[op]??[];
-  const {positionals:pos,values:v}=parseArgs({args:argv,allowPositionals:true,options:Object.fromEntries(flags.map(k=>[k,{type:['update','dry-run','verify','sources','scan'].includes(k)?'boolean':'string'}]))});
+  const flags={preview:['sources'],deploy:['update','dry-run','verify'],new:['template'],anchors:['stroke','points'],field:['frame','scan'],lens:['frame','scan'],cloud:['stroke','points','frame'],particleize:['stroke','points'],morph:['frame','join'],outline:['layer','join'],trace:['frame'],timeline:['frame'],movie:['from','count','audio'],frames:['from','count'],encode:['fps','audio'],still:['frame']}[op]??[];
+  const {positionals:pos,values:v}=parseArgs({args:argv,allowPositionals:true,options:Object.fromEntries(flags.map(k=>[k,{type:['update','dry-run','verify','sources','scan','join'].includes(k)?'boolean':'string'}]))});
   if(pos.length>1||(['check','deploy','list'].includes(op)&&pos.length))throw Error('多余位置参数，见 help');
   for(const k of ['fps','from','count','frame','points']) if(v[k]!==undefined){if(!/^\d+$/.test(v[k])||!Number.isSafeInteger(Number(v[k])))throw Error(`无效选项 ${k}`);v[k]=Number(v[k]);}
   const [arg]=pos;
@@ -92,6 +95,32 @@ async function main(){
     return {title:s.title,frame,fps:s.fps,layers:s.layers.map(l=>({...types.sample(s,l,frame,false).view,keys:l.keys}))};
   }
   if(op==='trace')return trace(arg?src:examples[1],v.frame);
+  if(op==='morph'||op==='outline'){
+    if(!arg)throw Error('需要场景路径');
+    const s=plan(src);let data,frame;
+    if(op==='morph'){
+      const {bake}=await import('./lib/morph.mjs');
+      frame=v.frame??s.morph?.end??0;frameRange(s,frame,1);data=bake(s,frame);
+    }else{
+      const {types}=await import('./lib/timeline.mjs');
+      const {default:svgpath}=await import('svgpath');
+      const layer=s.layers?.find(q=>q.id===v.layer);if(!layer)throw Error('需要有效的 --layer 文字层名');
+      const {letters,cx,cy,scale,left,right,top,bottom}=types.layout(s,layer);
+      const {width,height,frames,seed,fps,palette,shots}=s;
+      const strokes=letters.map((g,i)=>({id:'glyph-'+(i+1),width:2,color:layer.color,start:layer.keys[0],end:layer.keys[1],tip:false,
+        d:svgpath(g.d).scale(scale).translate(cx+(g.x-(right+left)/2)*scale,cy-(top+bottom)*scale/2).round(4).toString()}));
+      data={title:s.title+' · '+layer.id,art:'@ink',width,height,frames,seed,fps,palette,shots,loop:false,strokes};
+    }
+    if(v.join){
+      const parts=data.strokes,d=parts.map(b=>b.d).join(' ');
+      if(d.length>32000)throw Error('合并轮廓过长，请去掉 --join 或缩短文字');
+      data.strokes=[{id:'subject',d,width:2,color:parts[0].color,tip:false,
+        start:Math.min(...parts.map(b=>b.start)),end:Math.max(...parts.map(b=>b.end))}];
+    }
+    const {compileInk}=await import('./lib/ink.mjs');const geometry=compileInk(data);
+    const file=join(resultDir(op),'scene.json');writeFileSync(file,JSON.stringify(data,null,2)+'\n',{flag:'wx'});
+    return {file,frame,strokes:data.strokes.map((q,i)=>({id:q.id,parts:geometry[i].parts.length}))};
+  }
   if(op==='cloud'||op==='particleize'){
     if(!arg)throw Error('需要场景路径');
     const s=plan(src),frame=v.frame??0;frameRange(s,frame,1);
@@ -123,7 +152,7 @@ async function main(){
     writeFileSync(file,JSON.stringify(data,null,2)+'\n',{flag:'wx'});
     return {file,points:data.positions.length,parts:data.subpaths.length,space:data.space};
   }
-  if(op==='preview')return (await import('./lib/preview.mjs')).preview(await Promise.all((arg?[src]:[fjord,halo,nova,examples.at(-1),...examples.slice(0,-1)]).map(load)),v.sources);
+  if(op==='preview')return (await import('./lib/preview.mjs')).preview(await Promise.all((arg?[src]:[flight,fjord,halo,nova,examples.at(-1),...examples.slice(0,-1)]).map(load)),v.sources);
   if(!['still','board','frames','movie'].includes(op))throw Error(usage);
   const job=await load(src),{s,draw,sourceHash}=job;
   if(op==='board')return board(job,resultDir('board'));

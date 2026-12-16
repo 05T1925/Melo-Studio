@@ -6,6 +6,12 @@ agent_created: true
 
 # 时间设计 · 固定帧
 
+## 同拓扑形变（v1.6）
+
+在非循环 `@ink` 场景中配置 `morph`。一个目标 ID 只对应一笔，子路径数量、开闭类型、抬笔顺序须一致；目标只能给 d 或 points。`align: auto` 编译时比较方向和闭环起点，`order` 保留给定点序。最多 32 个目标、128 个抬笔段、源和目标合计 16000 个采样区间。起始帧不能早于所选笔画完成帧，结束帧须在片内；ease 选择 smooth 或 linear，dust 为 0–1。节拍编辑不改文字和装饰层，需分别审查交接。过渡的宽度信号取自源笔画，目标 width 可改变基准宽度；未配笔锋时仍可单独形变。
+
+先用 `node studio.mjs trace examples/flight.json --frame 97` 看形变进度、笔尖和线宽，再查起止两侧及反向跳转。`morph` 命令只另存完整中心线，不代表合成静帧。形变不是任意图像的自动语义匹配，遇到拓扑变化请先分笔，不任意补桥。
+
 ## 自然环境（v1.5）
 
 在套件根运行 `node studio.mjs new harbour --template fjord`，用 `preview work/harbour/scene.json` 进入放映室。实底粒子模板可选极光初雪、静湖薄雾、逆风飞雪。`environment` 的 wind 是 −1 至 1 的横向漂移，aurora、mist、snow、water 是 0–1 的极光、雾、雪量与水波。切换预设会替换五个参数；关闭环境回到原星网背景，重置恢复原配方。导出时保存当前状态，切换画幅后用导出的文件重新生成成片。透明底先移除环境。

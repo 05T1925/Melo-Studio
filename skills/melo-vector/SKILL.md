@@ -6,6 +6,12 @@ agent_created: true
 
 # 矢量画室 · 可编辑母版
 
+## 变宽笔锋与可编辑轮廓（v1.6）
+
+`node studio.mjs new cloudbird --template flight` 创建独立线稿。`pen.brush` 的 mode 为 auto、pressure、speed 或 uniform；taper 取 0–0.5，amount 和 smooth 取 0–1。pressure 与 time 是每笔与 points 等长的可选数组；压力范围 0–1，相对毫秒从 0 开始、非递减。自动模式优先压力，缺失时根据速度估宽，再退回等宽基底，不给鼠标伪造笔压。闭合笔迹不收锋，开放路径每次提笔单独起收。`trace` 检查 widthSource 和 widthRange。抬笔后以上述设置渲染最终轮廓，回放帧数仍按路径长度分配。
+
+`node studio.mjs outline examples/flight.json --layer title --join` 提取完整排版的字形外缘，不是文字书写中心线。`node studio.mjs morph examples/flight.json --frame 126 --join` 只提取参与形变的设计线。如果需要粒子，把返回的 `file` 送给 `particleize`，使用 `--stroke subject --points 900`。不合并则按返回的独立笔画 ID 处理。手绘板只恢复本板支持的笔迹，不用它重开带文字、形变或铺色的作品，改用 `preview 配方路径`。
+
 ## 路径标志与手绘（v1.1）
 
 - 对独立线稿，执行 `node studio.mjs new my-mark --template mark`。此模板用 `art: "@ink"`，仅编辑 `scene.json` 就能出片。把已获授权的路径 `d` 放入 `strokes`，不是粘贴整个 XML。先将坐标变换烘焙为画布坐标；不要把粗线条外轮廓误当作中心线。支持 M/L/H/V/Q/T/C/S/A/Z 及对应小写。多次 M 是抬笔，不跨段连接。

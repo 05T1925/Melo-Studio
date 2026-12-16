@@ -1,6 +1,18 @@
 {
   "schema": 1,
   "entries": {
+    "veltman/flubber/src/rotate.js": {
+      "commit": "0cadadf3eb15cd5b2ec7c45c70601ff88b76a6c3",
+      "blob": "6fac0ba4e7a32f0ff61d20f7dc6b309297e00422",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "veltman/flubber/src/normalize.js": {
+      "commit": "0cadadf3eb15cd5b2ec7c45c70601ff88b76a6c3",
+      "blob": "264800e7d4207a318fcf1dc5fb44a547efd201a5",
+      "licenseHint": "MIT",
+      "archived": false
+    },
     "steveruizok/perfect-freehand/packages/perfect-freehand/src/getStrokeOutlinePoints.ts": {
       "commit": "176e00f2399f4969e1b0965c5921d96a3e50ce9f",
       "blob": "ec5f75caf09a8cf499441bf5eb889b9a18d0a172",
