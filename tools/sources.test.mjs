@@ -28,6 +28,12 @@ test('来源检索：上游版本锚定并保留旧目录，筛选可复现',()=
   assert.equal(querySources(['--area','不存在']).length,0);assert.throws(()=>querySources(['--mode','invalid']));
   assert.equal(cli('sources','--skill','missing').status,1);
 });
+test('字幕资料覆盖断行、字形、时间和旁挂格式，且不声明安装',()=>{
+  const rows=querySources(['--area','字幕与阅读','--pinned']);
+  assert(rows.length>=18&&new Set(rows.map(x=>x.repo)).size>=16);
+  for(const term of ['Skill','SDK','禁则','字形','读速','避让','WebVTT','SRT','词级'])assert(matchSources(rows,{query:term}).length);
+  assert(rows.every(x=>x.use==='research-only'&&x.url.includes(x.commit)&&x.limit));
+});
 test('多画幅资料可按技能、SDK 和方法查询，不能将外部资料标为本地实现',()=>{
   const picks=querySources(['--area','多画幅编排','--pinned']);
   assert(picks.length>=18&&new Set(picks.map(p=>p.repo)).size>=16);

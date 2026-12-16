@@ -1,6 +1,114 @@
 {
   "schema": 1,
   "entries": {
+    "remotion-dev/skills/skills/remotion-best-practices/remotion-captions/display-captions.md": {
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+      "blob": "15326d17852e753ee408f5d033b3cd2017bcbf1d",
+      "licenseHint": "UNKNOWN",
+      "archived": false
+    },
+    "remotion-dev/remotion/packages/captions/src/create-tiktok-style-captions.ts": {
+      "commit": "8a5448d24580cd523fdfdf364f85917f7a9b8873",
+      "blob": "4748d4c47d4b90f92dc657f2c3d3c11c9cf6c373",
+      "licenseHint": "NOASSERTION",
+      "archived": false
+    },
+    "remotion-dev/remotion/packages/captions/src/serialize-srt.ts": {
+      "commit": "8a5448d24580cd523fdfdf364f85917f7a9b8873",
+      "blob": "57db64a559e9fe4e27054dc0ae1a68be9f9586e9",
+      "licenseHint": "NOASSERTION",
+      "archived": false
+    },
+    "iart-ai/tiktok-video-skills/skills/caption-animation/references/word-timed-captions.md": {
+      "commit": "51e1a78c4b9dd268fd2415e83a6db6d1892807e5",
+      "blob": "b68ea5de028506efaa93833e309fd2d0df3388bb",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "bozhouDev/video-skills-toolkit/skills/audio-to-subtitles/SKILL.md": {
+      "commit": "4766a164ced10ace6e5ef60d42db5bbfa6ed6284",
+      "blob": "76d5ce34ff92cae89e7794afcac26b08f82798b7",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "kaiteJiang/jl-oral-linebreaks/SKILL.md": {
+      "commit": "133cde9a6353e6f88e90376fc2a2e95ac380d3f7",
+      "blob": "e71cae37da3da0f5593c2f941c9e5f4f1e233701",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "w3c/clreq/index.html": {
+      "commit": "1b2ea2ca0bf7e75c51577bc05a9e86059cb00ee1",
+      "blob": "a5adcda5dda15982a34c2c3c07e67865870335ec",
+      "licenseHint": "NOASSERTION",
+      "archived": false
+    },
+    "unicode-org/icu/icu4c/source/data/brkitr/rules/line.txt": {
+      "commit": "a6c9713a9ad1ea98d08f2ccc075fda31efa2ed73",
+      "blob": "ff3945a45f681006c24f8b159ed06ddc0c2c7151",
+      "licenseHint": "NOASSERTION",
+      "archived": false
+    },
+    "foliojs/linebreak/src/linebreaker.js": {
+      "commit": "58d394cf997747d74f20f97bdd7634b9cb89dd87",
+      "blob": "2a20515a1a1052eeabc6f922a44063f3b090f253",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "opentypejs/opentype.js/src/glyph.mjs": {
+      "commit": "3d9b274507f1b0ea70d4724dabbcf0bbdd02d662",
+      "blob": "a18b63a82917750785c113db3f1ad66320d8fc61",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "vidstack/captions/src/vtt/overlay/position-cue.ts": {
+      "commit": "95eea28195942ea8fafbf86103b6cef16dfeef4e",
+      "blob": "33ae380f46d2702e4a468b5e4d4fc4e8d45fad51",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "libass/libass/libass/ass_render.c": {
+      "commit": "e8d515ae1b7021fa2c888daec730b7a90bd6f276",
+      "blob": "72775e3122cc1759bbf3b4bab92a65fab8a92a69",
+      "licenseHint": "ISC",
+      "archived": false
+    },
+    "SubtitleEdit/subtitleedit/src/libse/Common/TextLengthCalculator/CalcNoSpaceCpsOnly.cs": {
+      "commit": "afbb3fa6fb64c0eb0241678f6b7faba0e12e8aca",
+      "blob": "35c435efa5477205dde4af86d4c1c151ab4d855d",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "SubtitleEdit/subtitleedit/src/seconv/Core/SubtitleLinter.cs": {
+      "commit": "afbb3fa6fb64c0eb0241678f6b7faba0e12e8aca",
+      "blob": "89ba005423714dc3f86618a857afd7f588157a9f",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "cdown/srt/srt.py": {
+      "commit": "ff96458d16e8e9f28315687fbed2bb23b013c6b0",
+      "blob": "905e334555400c7e5958919f8fa4b698ddd64739",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "shaka-project/shaka-player/lib/text/vtt_text_parser.js": {
+      "commit": "7b4cddd151afe6d887d7f51f9d71b25423f18552",
+      "blob": "4160fcc5b1236fe85d3fec28888d4caf633f9bc3",
+      "licenseHint": "Apache-2.0",
+      "archived": false
+    },
+    "m-bain/whisperX/whisperx/alignment.py": {
+      "commit": "8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365",
+      "blob": "378a24f8cc156c7a67aa8552b47c54a3d8e4c050",
+      "licenseHint": "BSD-2-Clause",
+      "archived": false
+    },
+    "SYSTRAN/faster-whisper/faster_whisper/transcribe.py": {
+      "commit": "6cb639e70786aea42b9233006ae60eaf07190bdb",
+      "blob": "d44fef739f3ac165a7146c5f1c1d9d7d4f18a3aa",
+      "licenseHint": "MIT",
+      "archived": false
+    },
     "remotion-dev/skills/skills/remotion-best-practices/remotion-markup/calculate-metadata.md": {
       "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "blob": "b66aedbe80a3ba7eb97ffbaf3c1439d1dc76ea07",

@@ -79,6 +79,17 @@ node studio.mjs aspect render examples/voyage.json --layout layout.json --pack
 
 `*-bounds.json` 按两镜各自的完整入出区间检查重叠帧，给出图层、总片帧、本地帧及最紧余量。测量可见字形框、主笔采样线加笔宽估计、铃体和纸签外框、粒子点心；不包含全部笔锋、泛光和装饰，不做语义识别，也不保证任一客户端无遮挡。未测得主体或检测越界时应复看；`--strict` 用退出码 2 表示应修订，原始数据不覆盖。
 
+### 字幕与阅读参考库
+
+`node studio.mjs sources --area 字幕与阅读 --pinned` 列出固定文件、版本、许可提示、适用边界。离线参考库可组合检索 `字幕与阅读 Skill`、`字幕与阅读 SDK`、`禁则`、`读速`、`避让`。不安装外部技能或运行其脚本。
+
+| 关注点 | 参考路径 | 本库的取舍 |
+|---|---|---|
+| 时间与分页 | Remotion、iArt、音频转字幕技能 | 区分词时间和页面；无声画外题词用作者节拍，不假造识别时刻。 |
+| 中文换行 | [中文排版需求](https://www.w3.org/TR/clreq/)、ICU、Linebreak、OpenType.js | 先排除禁断点，再按实际字形和短语边界评估。仅覆盖本地字库支持的简体中文与简单拉丁文字。 |
+| 遮挡和读速 | Vidstack、libass、Subtitle Edit、[简体中文定时文本指南](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215986007-Chinese-Simplified-Timed-Text-Style-Guide) | 同句固定位置；按项目需求明确计数与读速预算。参考指南不等于通过该平台认证。 |
+| 格式与今后扩展 | SRT、Shaka Player、WhisperX、faster-whisper | 时间码按绝对帧换算；模型接入与素材授权需另行评估。 |
+
 ### 多画幅参考库
 
 用 `node studio.mjs sources --area 多画幅编排 --pinned` 查看固定提交、引用文件、许可提示与使用边界。也可 `node studio.mjs preview --sources` 离线筛选，按 `Skill`、`SDK`、`安全区` 或 `AutoFlip` 缩小范围。固定版本是为了复查方法，不是源码或素材授权。新增参考时先在可信主库 `python3 -B tools/pin-sources.py --propose`，逐条复查文件、署名和授权；确认后用 `--accept-new 候选路径 候选SHA256` 只接收新增的参考路径。它重新联网核实全部固定对象，不跟随旧条目的最新分支，不接受改名删除、运行依赖或试装。
