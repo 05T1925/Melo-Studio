@@ -1,6 +1,18 @@
 {
   "schema": 1,
   "entries": {
+    "Tonejs/Tone.js/Tone/component/envelope/Envelope.ts": {
+      "commit": "ce3ee8004b378ccaa507638e47d86f9b704ce11a",
+      "blob": "280972b001acf4475c40aa0157db4ea621f4cf99",
+      "licenseHint": "MIT",
+      "archived": false
+    },
+    "Tonejs/Tone.js/Tone/component/channel/Panner.ts": {
+      "commit": "ce3ee8004b378ccaa507638e47d86f9b704ce11a",
+      "blob": "93194d1821cba3c3ce7650a836ec142ab10aaff1",
+      "licenseHint": "MIT",
+      "archived": false
+    },
     "veltman/flubber/src/rotate.js": {
       "commit": "0cadadf3eb15cd5b2ec7c45c70601ff88b76a6c3",
       "blob": "6fac0ba4e7a32f0ff61d20f7dc6b309297e00422",

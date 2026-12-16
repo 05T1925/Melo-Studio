@@ -44,6 +44,17 @@ node studio.mjs preview
 
 ## 创作流程
 
+### 先做可复现的声轨
+
+```sh
+node studio.mjs sound examples/flight.json --preset ink
+node studio.mjs sound examples/fjord.json --preset winter --from 20 --count 24
+```
+
+`sound` 为带声音的配方导出 48 kHz、16 位双声道 PCM WAV、逐帧 RMS 与事件报告、完整 `sound.json`。使用内置 `@` 母版时还会另存完整 `scene.json`；脚本类配方按原目录读取，不搬运脚本。预设 `auto`、`ink`、`winter` 按当前画面节拍生成一份声音快照，不改输入。改笔序或镜头后按需重新生成。帧切片只裁音频和报告，保留混音中的延音；不会对片段重新归一化。
+
+`sound.master`、各轨 `gain`、各事件 `gain` 取 0–1。轨道需 `id`、`name` 和 `events`。每个事件指定 `at` 起始帧、`len` 长度帧数、`kind`（bell / pluck / pad / wind / brush / spark）、`hz`（40–3000）、`pan`（−1 至 1）、`attack` 和 `release`（时长占比，合计不超过 1）。循环可让尾音跨缝，非循环不得越过片尾。时长不超过 120 秒、8 轨、384 个事件和 300 声部秒。每帧边界由绝对帧号换算，避免逐帧舍入误差。报告中的 RMS 是能量指标，不是响度认证。
+
 ### 从变宽笔触到轮廓形变
 
 ```sh

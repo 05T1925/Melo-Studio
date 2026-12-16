@@ -9,6 +9,8 @@
     {"id":"melo-review","name":"成片验收","tag":"PROOF","command":"check","prompt":"核查成片实际解码帧数、时长、音轨和首尾变化，生成九宫格并区分实测与未确认项。"}
   ],
   "picks":[
+    {"name":"声音包络的起落","repo":"Tonejs/Tone.js","file":"Tone/component/envelope/Envelope.ts","area":"声音与字幕","skill":"video","mode":"method","scope":"区分起音、延续与释放；使用整帧边界换算采样位置，并用短窗保护两端。","limit":"仅参考时序设计，不带入音频样本或运行依赖。"},
+    {"name":"双声道声像","repo":"Tonejs/Tone.js","file":"Tone/component/channel/Panner.ts","area":"声音与字幕","skill":"video","mode":"method","scope":"参考左右定位语义。按正弦与余弦权重分配单声源，不在每段导出后单独归一化。","limit":"声像不等于三维声学模拟，不复用示例素材。"},
     {"name":"闭环起点匹配","repo":"veltman/flubber","file":"src/rotate.js","area":"绘图与路径","skill":"motion","mode":"method","scope":"比较闭环起点偏移的对应代价；先对齐绕向，再匹配弧长位置。","limit":"独立计算，不假设不同子路径可以自由互换。"},
     {"name":"轮廓归一与分段","repo":"veltman/flubber","file":"src/normalize.js","area":"绘图与路径","skill":"motion","mode":"method","scope":"对照轮廓归一策略。保留原始折角和目标折角，不跨抬笔段连线。","limit":"形变只面向一一对应的轮廓，不会识别图像或拆分拓扑。"},
     {"name":"变宽轮廓与收锋","repo":"steveruizok/perfect-freehand","file":"packages/perfect-freehand/src/getStrokeOutlinePoints.ts","area":"绘图与路径","skill":"vector","mode":"method","scope":"对照运笔方向与笔宽解耦的方法。分段计算左右轮廓，让抬笔后的新线段重新起锋。","limit":"独立实现采样与轮廓，不带入上游代码或媒体。"},

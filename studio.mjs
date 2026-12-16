@@ -20,6 +20,7 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
   deploy [--update] [--dry-run|--verify]    预检或核验技能及资源，拒绝覆盖私改
   route list|demo|check|brief 文件.json      只规划；例如 route scene still preview movie
   new 作品名 [--template orbit|mark|seal|winter|letter|nova|halo|fjord|flight]  在 work/ 下创建独立场景
+  sound 场景.json [--preset auto|ink|winter] [--from N --count N]  导出立体声 WAV 与逐帧能量报告
   timeline 场景.json [--frame 48]           查看图层关键帧和文字可读区间
   plan [场景.json]                          校验分镜与路径，不执行绘图模块
   trace 场景.json [--frame 0]               输出每笔长度、完成度、笔尖及变宽来源
@@ -46,7 +47,7 @@ async function main(){
     const {cli}=await import('./skills/melo-director/scripts/plan.mjs');
     return cli(argv.length===1 && argv[0]==='check'?['check',root]:argv);
   }
-  const flags={preview:['sources'],deploy:['update','dry-run','verify'],new:['template'],anchors:['stroke','points'],field:['frame','scan'],lens:['frame','scan'],cloud:['stroke','points','frame'],particleize:['stroke','points'],morph:['frame','join'],outline:['layer','join'],trace:['frame'],timeline:['frame'],movie:['from','count','audio'],frames:['from','count'],encode:['fps','audio'],still:['frame']}[op]??[];
+  const flags={sound:['from','count','preset'],preview:['sources'],deploy:['update','dry-run','verify'],new:['template'],anchors:['stroke','points'],field:['frame','scan'],lens:['frame','scan'],cloud:['stroke','points','frame'],particleize:['stroke','points'],morph:['frame','join'],outline:['layer','join'],trace:['frame'],timeline:['frame'],movie:['from','count','audio'],frames:['from','count'],encode:['fps','audio'],still:['frame']}[op]??[];
   const {positionals:pos,values:v}=parseArgs({args:argv,allowPositionals:true,options:Object.fromEntries(flags.map(k=>[k,{type:['update','dry-run','verify','sources','scan','join'].includes(k)?'boolean':'string'}]))});
   if(pos.length>1||(['check','deploy','list'].includes(op)&&pos.length))throw Error('多余位置参数，见 help');
   for(const k of ['fps','from','count','frame','points']) if(v[k]!==undefined){if(!/^\d+$/.test(v[k])||!Number.isSafeInteger(Number(v[k])))throw Error(`无效选项 ${k}`);v[k]=Number(v[k]);}
@@ -71,6 +72,21 @@ async function main(){
   if(op==='new')return scaffold(arg,v.template);
   const src=arg?resolve(arg):examples[2];
   if(op==='plan')return plan(src);
+  if(op==='sound'){
+    if(!arg)throw Error('需要场景路径');
+    const {sound}=await import('./lib/sound.mjs');
+    const s=plan(src);if(v.preset!==undefined)s.sound=sound.preset(s,v.preset);
+    const {pcm,report}=sound.render(s,v.from,v.count);
+    const out=resultDir('sound'),file=join(out,'mix.wav'),analysis=join(out,'mix.json');
+    writeFileSync(file,sound.wav(pcm),{flag:'wx'});writeFileSync(analysis,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
+    const {bins,cues,...meta}=report;
+    const score=join(out,'sound.json');writeFileSync(score,JSON.stringify(s.sound,null,2)+'\n',{flag:'wx'});
+    let scene;
+    if(s.art.startsWith('@')){
+      const {seconds,...data}=s;scene=join(out,'scene.json');writeFileSync(scene,JSON.stringify(data,null,2)+'\n',{flag:'wx'});
+    }
+    return {file,analysis,score,scene,...meta,cues:cues.length};
+  }
   if(op==='field'){
     if(!arg)throw Error('需要场景路径');
     if(v.scan&&v.frame!==undefined)throw Error('请选择 --frame 或 --scan 中的一个');
