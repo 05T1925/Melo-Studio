@@ -24,6 +24,7 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
   new 作品名 [--template orbit|mark|seal|winter|letter|nova|halo|fjord|flight|chimes|voyage]  在 work/ 下创建独立场景
   deliver 配方.json --film 成片.mp4 [--receipt render.json] [--from N --count N --frame N]
           [--png 海报.png] [--wav 混音.wav | --mute]  建立本地逐帧验收目录
+  aspect plan 剪辑.json [--short 720 | --layout 画幅计划.json] [--strict]  三画幅配方和逐镜安全区
   takes edit 验收目录 [--ledger 会审.json] [--history 候选.json]  离线同帧试调
   takes render 原版目录 --history 候选.json [--ledger 会审.json] [--id 代号 ...]  编码并逐帧验收
   takes send 原版目录 --history 候选.json --delivery 新版目录 [--id 代号] [--ledger 会审.json] [--prior 早期目录] [--pack]
@@ -68,6 +69,7 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
 async function main(){
   if(['help','--help','-h'].includes(op))return usage;
   if(op==='notes')return (await import('./lib/notes.mjs')).notesCLI(argv);
+  if(op==='aspect')return (await import('./lib/aspect-cli.mjs')).aspectCLI(argv);
   if(op==='takes')return (await import('./lib/take-cli.mjs')).takeCLI(argv);
   if(op==='rounds')return (await import('./lib/round-cli.mjs')).roundCLI(argv);
   if(op==='deliver'||op==='verify')return (await import('./lib/delivery.mjs')).deliveryCLI(op,argv);
