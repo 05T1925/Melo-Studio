@@ -11,7 +11,7 @@ const fjord=join(root,'examples/fjord.json');
 const flight=join(root,'examples/flight.json');
 const chimes=join(root,'examples/chimes.json');
 const voyage=join(root,'examples/voyage.json');
-const usage=`Melo Studio · 本地创作库 1.10
+const usage=`Melo Studio · 本地创作库 1.11
 首次使用：从包根执行 npm ci --ignore-scripts --no-audit --no-fund --cache .cache/npm
 node studio.mjs 命令（作品路径相对于当前工作目录；默认示例为远山有信）
   list | skill 技能名 | sources | check     查技能、来源或环境
@@ -26,7 +26,7 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
           [--png 海报.png] [--wav 混音.wav | --mute]  建立本地逐帧验收目录
   rounds submit 批注.json --reviewer 编号 --round N [--name 显示名]  独立署名投稿
   rounds merge 投稿或会审.json ...                 合并、去重并保留分支
-  rounds check 验收目录 ... --ledger 会审.json [--strict]  按版本汇总
+  rounds check 验收目录 ... --ledger 会审.json [--through N] [--strict]  按版本与轮次汇总
   rounds decide 验收目录 --ledger 会审.json --group g1 --action keep|choose|reopen
           [--pick 1] --by 处置人编号 --round N --reason 依据
   notes add 验收目录 --frame N --text 意见 [--id 名称 --category picture --rect x,y,w,h --notes 旧批注.json]
@@ -34,8 +34,8 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
   notes bind 验收目录 --notes 批注.json --id 名称 --frame N --reason 重定位依据
   notes check 验收目录 ... --notes 批注.json [--strict]  按源帧迁移并汇总各版本复核状态
   verify 验收目录 [--digest 清单SHA256] [--deep]  验文件；深验重算源帧和音画
-  screen 验收目录 [另一验收目录 ...] [--notes 批注.json] [--pack] [--require-reviewed]
-          生成离线批注页；打包前逐版深验，可要求最后一版意见全数已复核
+  screen 验收目录 [另一验收目录 ...] [--notes 批注.json | --rounds 会审.json | --meeting]
+          [--pack] [--require-reviewed]  离线会审；严格模式检查最后一个输入版本
   verify-set 解包后的目录 [--digest 总清单SHA256] [--deep]  核对整套交付
   cut 剪辑.json [--frame N] [--pack] [--mix]  时间轴、对应源帧、内嵌母版和混音
   sound 场景.json [--preset auto|ink|winter] [--from N --count N]  导出立体声 WAV 与逐帧能量报告

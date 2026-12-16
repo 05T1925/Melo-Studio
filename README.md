@@ -6,7 +6,7 @@
 
 [快速开始](#快速开始) · [选择示例](#选择示例) · [创作流程](#创作流程) · [技能索引](#技能索引) · [开发路线](#开发路线) · [开发与版本交接规范](AGENTS.md)
 
-> 以下示例以 [v1.10.0](https://github.com/05T1925/Melo-Studio/tree/v1.10.0) 为基准。放映室默认展示《一纸入夜》剪辑台。普通播放初始静音，点「有声试听」开启。已有影片先做[跨媒介交付与复核](#跨媒介交付与复核)，再到[帧级批注和修订记录](#帧级批注和修订记录)按源帧定位、标注区域并复核修订。
+> 以下示例以 [v1.11.0](https://github.com/05T1925/Melo-Studio/tree/v1.11.0) 为基准。放映室默认展示《一纸入夜》剪辑台，普通播放初始静音。已有影片先做[跨媒介交付与复核](#跨媒介交付与复核)，个人意见可[按帧批注](#帧级批注和修订记录)，多份独立意见可进入[多轮会审](#多轮会审与合并)。
 
 ## 快速开始
 
@@ -63,6 +63,18 @@ node studio.mjs verify 验收目录 --digest 清单摘要 --deep
 
 ### 多轮会审与合并
 
+```sh
+node studio.mjs screen 原版目录 修订目录 --meeting
+node studio.mjs screen 原版目录 修订目录 --rounds rounds.json
+node studio.mjs screen 原版目录 修订目录 --rounds rounds.json --pack --require-reviewed
+```
+
+`--meeting` 从空白会审开始；`--rounds` 读既有记录。两者和个人模式 `--notes` 互斥。编号和轮次在「填写身份」设置。用「合并文件」一次导入多个独立投稿或会审文件，旧格式 `notes.json` 需按各自作者分开导入。「提交意见」记录当前帧，区域可填 0–1 的四个数；需要在画面上拖框时可先从个人批注页导出。离线页计算摘要需要浏览器支持本地 Web Crypto；也可改用下方命令。没有服务器、自动同步或账号认证。**关闭前导出会审 JSON**，原文件不会被改写。
+
+「会审进度」按目标版本显示分组、待处置、已复核及每人的原始意见。「技术验收」独立显示声画结论。选中成员，填写依据后可以采纳、分别保留或重新讨论。更新个人意见时使用原作者的编号和更高的轮次。已有稿件的意见和处置历史保留在页面下方。不同人对同一处有不同表述，仅提示需要确认，不自动推断赞成或反对。
+
+会审归档另存原始 `rounds.json` 和可复算 `progress.json`。`notes.json` 和 `revision.json` 是对当前有效意见的逐条投影与差异，不是处置后的签收结论。技术包允许带未结事项，`--require-reviewed` 才强制最后一个输入版本无未决分歧，且每组保留意见都已复核。用 `verify-set 解包目录 --deep --digest 总清单摘要` 重新核对。分享前应检查所有登记姓名、历史意见、未采纳分支和源素材是否允许移交。
+
 每位审阅者从自己的 `notes.json` 提交；这份文件里的每条意见都会归到指定编号名下。不要把别人的整份历史当作自己的投稿。编号为小写字母开头的 1–32 位小写字母、数字或连字符，名称可用中文，同一编号保持同名。轮次为 1–9999，编号是自报的本地标识，不是登录身份、签名或访问控制。
 
 ```sh
@@ -70,10 +82,13 @@ node studio.mjs rounds submit 画面批注.json --reviewer picture --name 画面
 node studio.mjs rounds submit 声音批注.json --reviewer sound --name 声音席 --round 1
 node studio.mjs rounds merge 画面投稿.json 声音投稿.json
 node studio.mjs rounds check 目标验收目录 --ledger 会审.json
+node studio.mjs rounds check 目标验收目录 --ledger 会审.json --through 1
 node studio.mjs rounds decide 目标验收目录 --ledger 会审.json --group g1 --action keep --by lead --round 2 --reason "两条建议分开跟进"
 ```
 
 每次写入都返回新的 `file`。同一投稿的摘要相同，重复导入只保留一份。归并的单位是审阅者编号和原批注编号；新一轮完整延续旧历史时，旧记录移入历史，缺项不等于撤销，倒退或分支全部保留。不同人的相同编号互不覆盖。只把同一目标帧、类别和区域的意见放在一起，全帧和局部不混同；文字只规范空白和 Unicode，不推测同义或立场。
+
+「截至 R…」和 `--through N` 只回看截至该轮的累计投稿与处置；历史快照只读。轮次按自报数字排序，不是可信时间戳。导入没有署名的批注时一次只接收一份。
 
 分组以本次 `check` 的目标版本和文件为准，合入新稿后请重新查看编号与成员顺序。`keep` 表示分别保留，`choose --pick 1` 选中该组从 1 开始的成员，`reopen` 重新讨论。旧决定只属于该版本和当时的成员，成员变动不沿用；并行处置需要再次确认。选择不删除其他投稿，不把待复核状态改成已复核。`rounds check 目录 --ledger 会审.json --strict` 只在有意见且各组无未决分歧、保留意见全部已复核时通过，否则返回 2。每份会审最多 48 份投稿、900 条原始记录、300 次处置；如需送入批注交付流程还要满足批注集容量限制。
 
@@ -357,7 +372,7 @@ Skill 说明如何做创作判断，CLI 负责可重复的计算。可以直接�
 | [melo-vector](skills/melo-vector/SKILL.md) | 如何控制笔锋、提取字形与保留可编辑图层？ | `still`、`outline`、`morph` |
 | [melo-motion](skills/melo-motion/SKILL.md) | 如何安排笔序、运镜、风场与循环？ | `trace`、`anchors`、`cloud`、`lens`、`field`、`preview` |
 | [melo-video](skills/melo-video/SKILL.md) | 如何配音、混音或静音，并交付视频与独立声轨？ | `sound`、`frames`、`movie`、`encode`、`probe` |
-| [melo-review](skills/melo-review/SKILL.md) | 成片与素材是否对应？批注在新剪中如何定位和复核？ | `probe`、`sheet`、`diff`、`blink`、`deliver`、`verify`、`screen`、`notes`、`verify-set` |
+| [melo-review](skills/melo-review/SKILL.md) | 如何核对实际成片、迁移批注、归并多轮意见并验证交件？ | `probe`、`sheet`、`diff`、`blink`、`deliver`、`verify`、`screen`、`notes`、`rounds`、`verify-set` |
 
 ### 可选：在 WorkBuddy 项目中使用
 
@@ -380,6 +395,8 @@ Skill 说明如何做创作判断，CLI 负责可重复的计算。可以直接�
 | [lib/cut.mjs](lib/cut.mjs) · [lib/reel.mjs](lib/reel.mjs) · [lib/composite.mjs](lib/composite.mjs) | 剪辑清单、素材解析、转场与混音 |
 | [lib/inspector.mjs](lib/inspector.mjs) · [lib/delivery.mjs](lib/delivery.mjs) | 流式逐帧检查、文件关系、交付目录与重建核验 |
 | [lib/annotations.mjs](lib/annotations.mjs) · [lib/notes.mjs](lib/notes.mjs) · [lib/evidence-view.mjs](lib/evidence-view.mjs) | 批注与源帧对应、独立命令及版本历史 |
+| [lib/rounds.mjs](lib/rounds.mjs) · [lib/round-cli.mjs](lib/round-cli.mjs) | 投稿摘要、轮次、分歧与处置历史 |
+| [lib/round-panel.mjs](lib/round-panel.mjs) · [lib/panel-review.mjs](lib/panel-review.mjs) | 多人离线会审、分组进度与归档重算 |
 | [lib/annotation-panel.mjs](lib/annotation-panel.mjs) · [lib/revision.mjs](lib/revision.mjs) | 区域框选、历史复看、真实解码修订差异 |
 | [lib/screening.mjs](lib/screening.mjs) · [lib/suite.mjs](lib/suite.mjs) · [tools/pack_delivery.py](tools/pack_delivery.py) | 离线审片、版本对照与白名单作品交付包 |
 | [lib/cut-panel.mjs](lib/cut-panel.mjs) · [lib/cut-check.mjs](lib/cut-check.mjs) | 离线编排与解码交接帧检查 |
@@ -413,6 +430,7 @@ python3 -B tools/bundle.py # 可选：用 Python 3 生成可迁移源码包
 | 已发布 · [v1.8.0](https://github.com/05T1925/Melo-Studio/tree/v1.8.0) | 多镜头剪辑、裁切重排、五种交接、跨镜混音和成片交接帧比对，原创剪辑《一纸入夜》。 |
 | 已发布 · [v1.9.0](https://github.com/05T1925/Melo-Studio/tree/v1.9.0) | 跨媒介逐帧核对、原始交件关联、离线审片与同源帧对照，交付集移机深验。 |
 | 已发布 · [v1.10.0](https://github.com/05T1925/Melo-Studio/tree/v1.10.0) | 帧级批注、区域标记、跨剪辑迁移、人工重新定位、逐版复核和修订差异重建。 |
-| 下一阶段 · v1.11 | 先复检 v1.10，再推进多轮审片合并：区分不同审阅者的意见、处理分歧并保留各轮记录。 |
+| 已发布 · [v1.11.0](https://github.com/05T1925/Melo-Studio/tree/v1.11.0) | 多人独立投稿、多轮合并、冲突保留与处置、分组进度及交付复核。 |
+| 下一阶段 · v1.12 | 先复检 v1.11，再推进创作修订：从待办定位源镜头，在副本上试调画面与声音，比较候选并保留原稿。 |
 
 长期的分工是：**创作方法写进技能，通用算法放进工具，风格保存为配方，项目特有的交互和素材留在原项目。**
