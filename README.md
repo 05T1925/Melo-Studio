@@ -6,7 +6,7 @@
 
 [快速开始](#快速开始) · [选择示例](#选择示例) · [创作流程](#创作流程) · [技能索引](#技能索引) · [开发路线](#开发路线) · [开发与版本交接规范](AGENTS.md)
 
-> 以下示例以 [v1.6.0](https://github.com/05T1925/Melo-Studio/tree/v1.6.0) 为基准。放映室打开《云起成鹤》海报，点击「播放」看手写的云字展开为鹤。用「原笔迹」「中间态」「目标轮廓」对照同一组笔画。原有八个示例仍可使用。
+> 以下示例以 [v1.7.0](https://github.com/05T1925/Melo-Studio/tree/v1.7.0) 为基准。放映室打开《月下听铃》海报。点击「有声试听」听三只铃与拨弦，普通播放默认静音。切换《云起成鹤》选「笔墨」即可为原有线稿配音。
 
 ## 快速开始
 
@@ -28,10 +28,11 @@ node studio.mjs preview
 
 ## 选择示例
 
-九套示例均为 24 fps。单击作品名可查看原始场景配置。
+十套示例均为 24 fps。单击作品名可查看原始场景配置。
 
 | 示例 | 画幅与时长 | 适合从这里开始 |
 | --- | --- | --- |
+| [月下听铃](examples/chimes.json) | 1280 × 720 · 8 秒 | 三只琉璃铃按左右声像响应，拨弦、和声与夜风共四轨，尾音跨循环衔接 |
 | [云起成鹤](examples/flight.json) | 1280 × 720 · 8 秒 | 四笔写云，再舒翼成鹤。调整起收锋、变形起止帧和飞墨，导出中间姿态 |
 | [极光归帆](examples/fjord.json) | 1280 × 720 · 8 秒 | 切换风、雪、极光和湖雾，观察星帆倒影与镜头衔接 |
 | [流萤蝶影](examples/halo.json) | 1280 × 720 · 9 秒 | 粒子聚成蝴蝶，追光从左翼越过蝶身移至右翼。可编辑机位、焦点与横竖画幅 |
@@ -43,6 +44,22 @@ node studio.mjs preview
 | [潮汐唱片](examples/orbit.json) | 1080 × 1080 · 4 秒 | 用同一周期控制几何图形的转动和回位 |
 
 ## 创作流程
+
+### 试听、输出与音画核对
+
+```sh
+node studio.mjs new evening --template chimes
+node studio.mjs preview work/evening/scene.json
+node studio.mjs sound work/evening/scene.json
+node studio.mjs movie work/evening/scene.json
+node studio.mjs movie work/evening/scene.json --mute
+```
+
+点击「有声试听」启动声音，普通播放初始为静音。选择事件会暂停并跳到对应画面；修改起始帧后点「应用并定位」。调节轨道音量后按「播放」继续。浏览器没有音频设备或禁止音频时退回静音，不影响 WAV 下载。**试听开关不是导出开关。** 总音量为零时仍保留静默音轨；`movie --mute` 无音轨，保留铃光的时序。移除声轨会同时去掉依赖铃声事件的光圈；用「恢复原声」撤回。切换预设或编辑声轨后先导出配方，重新渲染时使用新路径。
+
+《月下听铃》以 `bell` 事件作为铃光触发点，声像小于 −0.25 对应左铃，大于 0.25 对应右铃，其余对应中铃。铃响不是用压缩成片的音量反推。其他模板可以按笔画、形变和粒子关键帧配音，原有无声配方直接导出仍然无声。
+
+用 `node studio.mjs probe 成片.mp4 --against work/evening/scene.json` 解码 AAC，比较配方混音和实际音轨。若影片从第 91 帧开始截取，核对时也加 `--from 91`。报告给出起点差、尾部填充、零偏移双声道相关系数和最差逐帧 RMS 差异。音轨格式、长度或时钟不兼容时报错；相似性未达约定（非静音相关系数至少 0.95 且最大 RMS 差小于 0.04）退出码为 2。该检查不自动识别画面、不能代替听审，不用于外部配乐。
 
 ### 先做可复现的声轨
 
@@ -219,7 +236,7 @@ node studio.mjs preview work/my-mark/scene.json
 | --- | --- |
 | 透明动画母版 | 让场景输出透明背景，再用 `node studio.mjs frames work/my-mark/scene.json` 保留连号 PNG。`@ink` 可设置 `transparent: true`。 |
 | 已有连号 PNG | `node studio.mjs encode "帧目录" --fps 24`，将 `24` 换成素材的实际帧率。要求同一系列、连续编号、尺寸一致。 |
-| 已授权的本地音轨 | 在 `movie` 或 `encode` 后加 `--audio "配乐.wav"`。音轨按输出时长裁切或补静音。 |
+| 已授权的本地音轨 | `movie` 或 `encode` 加 `--audio "配乐.wav" --credit "作者、来源和许可依据"`。外部 WAV **替换**合成声轨，从文件起点按输出时长裁切或补静音；署名可选，仅写入本地 render.json，无法自动确认授权。 |
 | 粒子系统需要路径坐标 | `node studio.mjs anchors examples/seal.json --stroke crown --points 24`。按 `subpaths` 分段读取 `positions`，不要把抬笔处连起来。 |
 
 当前 MP4 使用 H.264 / yuv420p，要求宽高均为偶数、画面完全不透明。需要透明母版和视频时，保留 PNG 序列，另做一份实底合成再编码。
@@ -238,7 +255,7 @@ Skill 说明如何做创作判断，CLI 负责可重复的计算。可以直接�
 | [melo-storyboard](skills/melo-storyboard/SKILL.md) | 每个镜头的主动作是什么，何时交接？ | `new`、`plan` |
 | [melo-vector](skills/melo-vector/SKILL.md) | 如何控制笔锋、提取字形与保留可编辑图层？ | `still`、`outline`、`morph` |
 | [melo-motion](skills/melo-motion/SKILL.md) | 如何安排笔序、运镜、风场与循环？ | `trace`、`anchors`、`cloud`、`lens`、`field`、`preview` |
-| [melo-video](skills/melo-video/SKILL.md) | 从场景还是已有帧编码，是否保留透明通道？ | `frames`、`movie`、`encode` |
+| [melo-video](skills/melo-video/SKILL.md) | 如何配音、混音或静音，并交付视频与独立声轨？ | `sound`、`frames`、`movie`、`encode`、`probe` |
 | [melo-review](skills/melo-review/SKILL.md) | 实际成片是否符合交付规格？ | `probe`、`sheet`、`diff`、`blink` |
 
 ### 可选：在 WorkBuddy 项目中使用
@@ -259,6 +276,7 @@ Skill 说明如何做创作判断，CLI 负责可重复的计算。可以直接�
 | [lib/field.mjs](lib/field.mjs) · [lib/weather.mjs](lib/weather.mjs) · [lib/weather-panel.mjs](lib/weather-panel.mjs) | 周期场、分层环境、室内外光点和天气预设 |
 | [lib/lens.mjs](lib/lens.mjs) · [lib/lens-panel.mjs](lib/lens-panel.mjs) | 按弧长取景、焦点投影、画幅检查和机位编辑 |
 | [lib/particles.mjs](lib/particles.mjs) · [lib/particle-panel.mjs](lib/particle-panel.mjs) | 空间点集、近邻编译、逐帧求值和离线控制面板 |
+| [lib/sound.mjs](lib/sound.mjs) · [lib/sound-panel.mjs](lib/sound-panel.mjs) · [lib/audio-check.mjs](lib/audio-check.mjs) | 立体声合成、离线试听、帧级混音与实际解码检查 |
 | [lib/media.mjs](lib/media.mjs) · [lib/registry.mjs](lib/registry.mjs) | 编码与解码验证、环境检查、项目级部署 |
 | `work/` · `outputs/` | 本地作品源文件与每次导出的结果，均不纳入 Git；重要作品请另行备份 |
 
@@ -284,7 +302,8 @@ python3 -B tools/bundle.py # 可选：用 Python 3 生成可迁移源码包
 | 已发布 · [v1.4.0](https://github.com/05T1925/Melo-Studio/tree/v1.4.0) | 弧长运镜、焦点交接、局部追光、离焦柔化、多画幅与全片取景检查。 |
 | 已发布 · [v1.5.0](https://github.com/05T1925/Melo-Studio/tree/v1.5.0) | 周期噪声、旋转风场、极光与雪幕、湖面倒影、环境预设及原创作品《极光归帆》。 |
 | 已发布 · [v1.6.0](https://github.com/05T1925/Melo-Studio/tree/v1.6.0) | 手绘压感与速度笔锋、同拓扑形变、文字与姿态转轮廓、原创示例《云起成鹤》。 |
-| 下一阶段 · v1.7 | 先复检 v1.6，再推进声音设计，优先验证音画对齐、音量包络和静音回退。 |
-| 后续探索 | 多镜头剪辑与跨媒介审片。 |
+| 已发布 · [v1.7.0](https://github.com/05T1925/Melo-Studio/tree/v1.7.0) | 程序合成、分轨试听、起落包络、片段混音、静音导出、解码核对及原创示例《月下听铃》。 |
+| 下一阶段 · v1.8 | 先复检 v1.7，再推进多镜头剪辑，优先验证镜头拼接、转场和音频边界。 |
+| 后续探索 | 跨媒介审片与交付。 |
 
 长期的分工是：**创作方法写进技能，通用算法放进工具，风格保存为配方，项目特有的交互和素材留在原项目。**

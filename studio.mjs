@@ -9,7 +9,8 @@ const nova=join(root,'examples/nova.json');
 const halo=join(root,'examples/halo.json');
 const fjord=join(root,'examples/fjord.json');
 const flight=join(root,'examples/flight.json');
-const usage=`Melo Studio · 本地创作库 1.6
+const chimes=join(root,'examples/chimes.json');
+const usage=`Melo Studio · 本地创作库 1.7
 首次使用：从包根执行 npm ci --ignore-scripts --no-audit --no-fund --cache .cache/npm
 node studio.mjs 命令（作品路径相对于当前工作目录；默认示例为远山有信）
   list | skill 技能名 | sources | check     查技能、来源或环境
@@ -19,7 +20,7 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
   blink 帧目录 [--swing 30] [--motion 0.03] [--min-pixels N] [--radius 3]  定位低运动窗口中的短时亮度反转
   deploy [--update] [--dry-run|--verify]    预检或核验技能及资源，拒绝覆盖私改
   route list|demo|check|brief 文件.json      只规划；例如 route scene still preview movie
-  new 作品名 [--template orbit|mark|seal|winter|letter|nova|halo|fjord|flight]  在 work/ 下创建独立场景
+  new 作品名 [--template orbit|mark|seal|winter|letter|nova|halo|fjord|flight|chimes]  在 work/ 下创建独立场景
   sound 场景.json [--preset auto|ink|winter] [--from N --count N]  导出立体声 WAV 与逐帧能量报告
   timeline 场景.json [--frame 48]           查看图层关键帧和文字可读区间
   plan [场景.json]                          校验分镜与路径，不执行绘图模块
@@ -35,9 +36,10 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
   still [场景.json] [--frame 0]             可编辑 SVG 和无损 PNG
   board [场景.json]                        九格分镜预览
   frames [场景.json] [--from 0 --count 12]  连号 PNG
-  movie [场景.json] [--from N --count N --audio 文件.wav]
-  encode 帧目录 --fps 24 [--audio 文件.wav]
-  probe 文件.mp4 | sheet 文件.mp4           解码检查 / 实际成片九宫格
+  movie [场景.json] [--from N --count N] [--mute | --audio 文件.wav --credit 许可说明]
+  encode 帧目录 --fps 24 [--audio 文件.wav --credit 许可说明]
+  probe 文件.mp4 [--against 场景.json --from N]  读回音视频，按配方比较实际解码声轨
+  sheet 文件.mp4                            从成片解码九宫格
 源包复用：python3 -B tools/bundle.py，仅打包技能、通用示例、源码、依赖锁与放映室。\n所有作品输出到本库 outputs/ 独立子目录；只对可信的本地脚本执行渲染。`;
 async function main(){
   if(['help','--help','-h'].includes(op))return usage;
@@ -47,8 +49,8 @@ async function main(){
     const {cli}=await import('./skills/melo-director/scripts/plan.mjs');
     return cli(argv.length===1 && argv[0]==='check'?['check',root]:argv);
   }
-  const flags={sound:['from','count','preset'],preview:['sources'],deploy:['update','dry-run','verify'],new:['template'],anchors:['stroke','points'],field:['frame','scan'],lens:['frame','scan'],cloud:['stroke','points','frame'],particleize:['stroke','points'],morph:['frame','join'],outline:['layer','join'],trace:['frame'],timeline:['frame'],movie:['from','count','audio'],frames:['from','count'],encode:['fps','audio'],still:['frame']}[op]??[];
-  const {positionals:pos,values:v}=parseArgs({args:argv,allowPositionals:true,options:Object.fromEntries(flags.map(k=>[k,{type:['update','dry-run','verify','sources','scan','join'].includes(k)?'boolean':'string'}]))});
+  const flags={sound:['from','count','preset'],preview:['sources'],deploy:['update','dry-run','verify'],new:['template'],anchors:['stroke','points'],field:['frame','scan'],lens:['frame','scan'],cloud:['stroke','points','frame'],particleize:['stroke','points'],morph:['frame','join'],outline:['layer','join'],trace:['frame'],timeline:['frame'],movie:['from','count','audio','mute','credit'],frames:['from','count'],probe:['against','from'],encode:['fps','audio','credit'],still:['frame']}[op]??[];
+  const {positionals:pos,values:v}=parseArgs({args:argv,allowPositionals:true,options:Object.fromEntries(flags.map(k=>[k,{type:['update','dry-run','verify','sources','scan','join','mute'].includes(k)?'boolean':'string'}]))});
   if(pos.length>1||(['check','deploy','list'].includes(op)&&pos.length))throw Error('多余位置参数，见 help');
   for(const k of ['fps','from','count','frame','points']) if(v[k]!==undefined){if(!/^\d+$/.test(v[k])||!Number.isSafeInteger(Number(v[k])))throw Error(`无效选项 ${k}`);v[k]=Number(v[k]);}
   const [arg]=pos;
@@ -63,10 +65,19 @@ async function main(){
   }
   if(op==='list')return catalog.skills;
   if(op==='skill'){const item=descriptions().find(x=>x.id===arg);if(!item)throw Error('技能不在目录中');return item.text;}
-  if(op==='sheet'||op==='probe')return (await import('./lib/media.mjs'))[op](arg);
+  if(op==='sheet'||op==='probe'){
+    if(v.from!==undefined&&!v.against)throw Error('--from 需搭配 --against');
+    const meta=(await import('./lib/media.mjs'))[op](arg);
+    if(v.against!==undefined){
+      const {plan}=await import('./lib/scene.mjs'),{compareAudio}=await import('./lib/audio-check.mjs');
+      meta.sync=compareAudio(arg,meta,plan(v.against),v.from??0);
+      if(!meta.sync.match)process.exitCode=2;
+    }
+    return meta;
+  }
   if(op==='encode'){
     const {sequence,encode}=await import('./lib/media.mjs');const rows=sequence(arg);
-    return encode({count:rows.length,fps:v.fps,audio:v.audio,source:(function*(){for(const item of rows)yield readFileSync(item.file);})()});
+    return encode({count:rows.length,fps:v.fps,audio:v.audio,credit:v.credit,source:(function*(){for(const item of rows)yield readFileSync(item.file);})()});
   }
   const {load,plan,trace,scaffold,picture,raster,frameRange,writeFrame,board}=await import('./lib/scene.mjs');
   if(op==='new')return scaffold(arg,v.template);
@@ -168,14 +179,16 @@ async function main(){
     writeFileSync(file,JSON.stringify(data,null,2)+'\n',{flag:'wx'});
     return {file,points:data.positions.length,parts:data.subpaths.length,space:data.space};
   }
-  if(op==='preview')return (await import('./lib/preview.mjs')).preview(await Promise.all((arg?[src]:[flight,fjord,halo,nova,examples.at(-1),...examples.slice(0,-1)]).map(load)),v.sources);
+  if(op==='preview')return (await import('./lib/preview.mjs')).preview(await Promise.all((arg?[src]:[chimes,flight,fjord,halo,nova,examples.at(-1),...examples.slice(0,-1)]).map(load)),v.sources);
   if(!['still','board','frames','movie'].includes(op))throw Error(usage);
   const job=await load(src),{s,draw,sourceHash}=job;
   if(op==='board')return board(job,resultDir('board'));
   const ids=op==='still'?frameRange(s,v.frame??0,1):frameRange(s,v.from,v.count);
   if(op==='movie'){
     const {encode}=await import('./lib/media.mjs');
-    return encode({count:ids.length,fps:s.fps,audio:v.audio,details:{title:s.title,sourceHash,from:ids[0]},source:(function*(){for(const i of ids)yield raster(picture(s,draw,i));})()});
+    if(v.mute&&v.audio!==undefined)throw Error('--mute 和 --audio 不能同时选择');
+    const mix=s.sound&&!v.mute&&v.audio===undefined?(await import('./lib/sound.mjs')).sound.render(s,ids[0],ids.length):undefined;
+    return encode({count:ids.length,fps:s.fps,audio:v.audio,credit:v.credit,mix,details:{title:s.title,sourceHash,from:ids[0]},source:(function*(){for(const i of ids)yield raster(picture(s,draw,i));})()});
   }
   const out=resultDir(op),frames=ids.map(i=>writeFrame(job,i,out,op==='still'));
   writeFileSync(join(out,'frames.json'),JSON.stringify({title:s.title,sourceHash,fps:s.fps,frames},null,2)+'\n',{flag:'wx'});

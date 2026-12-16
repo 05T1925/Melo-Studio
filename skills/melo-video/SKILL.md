@@ -8,6 +8,15 @@ agent_created: true
 
 在含有 `studio.mjs` 的套件目录运行；宿主项目内通常为 `.workbuddy/creative-skills/`。
 
+## 声音设计与交付（v1.7）
+
+1. 原稿不带 `sound` 时不自动加配乐。需要配音可用 `node studio.mjs sound examples/flight.json --preset ink`，粒子和雪景可用 `winter`，`auto` 根据当前母版选择。输出 48 kHz 立体声 WAV、事件和逐帧能量报告、声音配置；内置母版还返回可直接渲染的 `scene`。选择原稿中的关键帧生成快照，改动作后再核对。可以用 `node studio.mjs new evening --template chimes` 创建原创循环铃声模板。
+2. 在放映室点「有声试听」启动，普通播放初始静音。选轨调量、选事件修改帧号或生成新预设后导出配方。`sound.master`、轨道和事件增益均为 0–1，`pan` 取 −1 至 1，`at` 和 `len` 使用帧，`attack` 与 `release` 是事件长度占比。非循环事件不能延伸至片外；循环自动接回尾音。`bell`、`pluck`、`wind`、`brush`、`spark`、`pad` 都是合成音，不需要第三方录音。没有音频设备时仍可下载 WAV。
+3. 用 `movie` 渲染新配方，`--from` 加 `--count` 会按绝对帧裁切合成声音，不从片头重新起音。`--mute` 强制无音轨，和把总音量改为 0 不同。`--audio` 使用已授权的本地 WAV 替换而非叠加，从外部音轨起点开始；可加 `--credit` 记录作者、来源和授权依据。没有授权时只用程序音或保持静音。不要把用户的外部文件、个人地址和私有记录放进公开包。
+4. 先检查试片，再验整片。`probe 成片.mp4 --against 对应配方.json` 仅用于合成声轨，片段要再带上与导出相同的 `--from`。`sheet` 查解码画面。报告峰值、RMS、音轨时长和实际验证范围，勿以元数据替代耳听或替代实际声轨比较。
+
+## 视频输出
+
 - `node studio.mjs movie examples/winter.json`：将设计帧直接送入本地编码器，默认无声；先用 `--count 12` 作试片。`--from` 从零开始计数，不改变原时间轴。需要用户已授权的 WAV 音轨时加 `--audio 文件.wav`。按整段成片长度裁切或补静音；不自动调整声音内容或发布。不要把成片时间与动画原点混淆。
 - `node studio.mjs encode 帧目录 --fps 24`：只取同一系列连续编号 PNG，尺寸与编号不合规先停；不要借缩放或跳帧掩盖问题。透明作品用 `frames` 保存母版，普通 H.264 只交付不透明背景。
 - 站点适配器另存于使用方项目。圣诞树仅在已接入的宿主根运行 `node .workbuddy/aurora-lab/cli.mjs render --from 0 --count 48 --fps 24 --width 720 --height 1280`；不要把该项目的签名、海报和授权字体放进通用库。

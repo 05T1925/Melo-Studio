@@ -1,0 +1,42 @@
+{
+  "title":"月下听铃", "art":"@chimes", "width":1280, "height":720,
+  "frames":192, "fps":24, "seed":42019, "loop":true, "poster":102,
+  "palette":["#09172F","#154464","#348D99","#8CDCD2","#EDB96E","#FFF1CF","#F18768","#B2B5EF"],
+  "shots":[{"from":0,"to":48,"label":"风来"},{"from":48,"to":96,"label":"月上"},{"from":96,"to":144,"label":"铃应"},{"from":144,"to":192,"label":"潮回"}],
+  "sound":{"master":0.81,"tracks":[
+    {"id":"glass","name":"琉璃铃","gain":0.77,"events":[
+      {"at":0,"len":45,"kind":"bell","hz":523.25,"pan":-0.57,"gain":0.6,"attack":0.006,"release":0.36},
+      {"at":18,"len":42,"kind":"bell","hz":659.25,"pan":0,"gain":0.49,"attack":0.009,"release":0.32},
+      {"at":30,"len":49,"kind":"bell","hz":783.99,"pan":0.58,"gain":0.47,"attack":0.007,"release":0.36},
+      {"at":48,"len":44,"kind":"bell","hz":880,"pan":0.58,"gain":0.51,"attack":0.008,"release":0.36},
+      {"at":66,"len":42,"kind":"bell","hz":783.99,"pan":0,"gain":0.37,"attack":0.009,"release":0.32},
+      {"at":78,"len":36,"kind":"bell","hz":587.33,"pan":-0.57,"gain":0.43,"attack":0.008,"release":0.36},
+      {"at":96,"len":56,"kind":"bell","hz":659.25,"pan":0,"gain":0.68,"attack":0.009,"release":0.36},
+      {"at":114,"len":37,"kind":"bell","hz":523.25,"pan":-0.57,"gain":0.5,"attack":0.007,"release":0.32},
+      {"at":126,"len":42,"kind":"bell","hz":440,"pan":-0.57,"gain":0.47,"attack":0.007,"release":0.36},
+      {"at":144,"len":53,"kind":"bell","hz":392,"pan":0,"gain":0.56,"attack":0.006,"release":0.36},
+      {"at":168,"len":49,"kind":"bell","hz":587.33,"pan":0.58,"gain":0.43,"attack":0.008,"release":0.32},
+      {"at":180,"len":30,"kind":"bell","hz":659.25,"pan":0,"gain":0.25,"attack":0.01,"release":0.32}
+    ]},
+    {"id":"strings","name":"拨弦","gain":0.68,"events":[
+      {"at":0,"len":47,"kind":"pluck","hz":130.81,"pan":0.18,"gain":0.54,"attack":0.008,"release":0.3},
+      {"at":24,"len":34,"kind":"pluck","hz":196,"pan":0.31,"gain":0.36,"attack":0.01,"release":0.3},
+      {"at":48,"len":45,"kind":"pluck","hz":110,"pan":-0.23,"gain":0.58,"attack":0.009,"release":0.3},
+      {"at":72,"len":36,"kind":"pluck","hz":164.81,"pan":0.14,"gain":0.38,"attack":0.015,"release":0.3},
+      {"at":96,"len":53,"kind":"pluck","hz":130.81,"pan":-0.15,"gain":0.55,"attack":0.008,"release":0.3},
+      {"at":120,"len":31,"kind":"pluck","hz":196,"pan":0.22,"gain":0.33,"attack":0.015,"release":0.3},
+      {"at":144,"len":52,"kind":"pluck","hz":98,"pan":-0.2,"gain":0.57,"attack":0.009,"release":0.3},
+      {"at":168,"len":41,"kind":"pluck","hz":146.83,"pan":-0.28,"gain":0.34,"attack":0.015,"release":0.3}
+    ]},
+    {"id":"horizon","name":"和声","gain":0.43,"events":[
+      {"at":177,"len":75,"kind":"pad","hz":261.63,"pan":0.26,"gain":0.36,"attack":0.34,"release":0.45},
+      {"at":37,"len":79,"kind":"pad","hz":220,"pan":-0.18,"gain":0.37,"attack":0.36,"release":0.48},
+      {"at":84,"len":75,"kind":"pad","hz":329.63,"pan":0.36,"gain":0.29,"attack":0.34,"release":0.48},
+      {"at":128,"len":78,"kind":"pad","hz":196,"pan":-0.23,"gain":0.35,"attack":0.34,"release":0.42}
+    ]},
+    {"id":"breeze","name":"夜风","gain":0.42,"events":[
+      {"at":0,"len":192,"kind":"wind","hz":216,"pan":-0.43,"gain":0.21,"attack":0.27,"release":0.37},
+      {"at":88,"len":192,"kind":"wind","hz":314,"pan":0.46,"gain":0.18,"attack":0.32,"release":0.34}
+    ]}
+  ]}
+}

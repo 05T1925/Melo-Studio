@@ -5,7 +5,7 @@
     {"id":"melo-storyboard","name":"分镜策划","tag":"STORY","command":"plan examples/winter.json","prompt":"把我的主题拆成一组镜头，先定焦点、画幅、节拍和交接帧，再输出可校验的 scene.json。"},
     {"id":"melo-vector","name":"矢量绘图","tag":"VECTOR","command":"outline examples/flight.json --layer title --join","prompt":"保留分层笔迹与抬笔关系；手绘压感不足时用速度估宽。分别交付合成静帧、可编辑配方和可重用轮廓。"},
     {"id":"melo-motion","name":"时间设计","tag":"MOTION","command":"morph examples/flight.json --frame 126 --join","prompt":"先核对同名笔画的抬笔段和开闭关系，再让原笔迹按弧长映射到目标轮廓。检查交接帧并抽取中间态转为粒子。"},
-    {"id":"melo-video","name":"视频导出","tag":"VIDEO","command":"movie examples/winter.json","prompt":"按照项目帧率输出 H.264 MP4，优先保留构图和节拍，未指定配乐时保持无声。"},
+    {"id":"melo-video","name":"视频导出","tag":"VIDEO","command":"sound examples/chimes.json","prompt":"按画面动作安排声部、声像与尾音，输出独立 WAV 和 H.264 影片，解码核对事件位置。无声需求保留动作且不写音轨，外部素材先确认授权。"},
     {"id":"melo-review","name":"成片验收","tag":"PROOF","command":"check","prompt":"核查成片实际解码帧数、时长、音轨和首尾变化，生成九宫格并区分实测与未确认项。"}
   ],
   "picks":[
