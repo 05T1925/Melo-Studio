@@ -7,7 +7,8 @@ const [op='help',...argv]=process.argv.slice(2);
 const examples=['seal','mark','winter','orbit','letter'].map(n=>join(root,`examples/${n}.json`));
 const nova=join(root,'examples/nova.json');
 const halo=join(root,'examples/halo.json');
-const usage=`Melo Studio · 本地创作库 1.4
+const fjord=join(root,'examples/fjord.json');
+const usage=`Melo Studio · 本地创作库 1.5
 首次使用：从包根执行 npm ci --ignore-scripts --no-audit --no-fund --cache .cache/npm
 node studio.mjs 命令（作品路径相对于当前工作目录；默认示例为远山有信）
   list | skill 技能名 | sources | check     查技能、来源或环境
@@ -17,7 +18,7 @@ node studio.mjs 命令（作品路径相对于当前工作目录；默认示例�
   blink 帧目录 [--swing 30] [--motion 0.03] [--min-pixels N] [--radius 3]  定位低运动窗口中的短时亮度反转
   deploy [--update] [--dry-run|--verify]    预检或核验技能及资源，拒绝覆盖私改
   route list|demo|check|brief 文件.json      只规划；例如 route scene still preview movie
-  new 作品名 [--template orbit|mark|seal|winter|letter|nova|halo]  在 work/ 下创建场景，mark、letter、nova、halo 只需 JSON
+  new 作品名 [--template orbit|mark|seal|winter|letter|nova|halo|fjord]  在 work/ 下创建场景，mark、letter、nova、halo、fjord 只需 JSON
   timeline 场景.json [--frame 48]           查看图层关键帧和文字可读区间
   plan [场景.json]                          校验分镜与路径，不执行绘图模块
   trace 场景.json [--frame 0]               输出每笔长度、完成度及笔尖坐标
@@ -122,7 +123,7 @@ async function main(){
     writeFileSync(file,JSON.stringify(data,null,2)+'\n',{flag:'wx'});
     return {file,points:data.positions.length,parts:data.subpaths.length,space:data.space};
   }
-  if(op==='preview')return (await import('./lib/preview.mjs')).preview(await Promise.all((arg?[src]:[halo,nova,examples.at(-1),...examples.slice(0,-1)]).map(load)),v.sources);
+  if(op==='preview')return (await import('./lib/preview.mjs')).preview(await Promise.all((arg?[src]:[fjord,halo,nova,examples.at(-1),...examples.slice(0,-1)]).map(load)),v.sources);
   if(!['still','board','frames','movie'].includes(op))throw Error(usage);
   const job=await load(src),{s,draw,sourceHash}=job;
   if(op==='board')return board(job,resultDir('board'));

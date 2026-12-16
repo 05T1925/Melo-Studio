@@ -4,7 +4,7 @@
     {"id":"melo-director","name":"创作编排","tag":"DIRECTOR","command":"route scene still preview movie","prompt":"从我的输入和交付目标倒推最短路线，指出共用步骤、需确认项和各自的验收要求。只做计划时不渲染。","resources":["assets/brief.json","references/routes.json","references/upstreams.json","scripts/plan.mjs"]},
     {"id":"melo-storyboard","name":"分镜策划","tag":"STORY","command":"plan examples/winter.json","prompt":"把我的主题拆成一组镜头，先定焦点、画幅、节拍和交接帧，再输出可校验的 scene.json。"},
     {"id":"melo-vector","name":"矢量绘图","tag":"VECTOR","command":"still examples/seal.json --frame 132","prompt":"把主题做成带命名图层的原创矢量插画，保留可编辑 SVG，并导出等尺寸 PNG。"},
-    {"id":"melo-motion","name":"时间设计","tag":"MOTION","command":"lens examples/halo.json --scan","prompt":"从指定笔画生成可跳帧粒子，保留原始点序。独立设置取景和焦点的交接，逐画幅检查运镜、光域与留白。"},
+    {"id":"melo-motion","name":"时间设计","tag":"MOTION","command":"field examples/fjord.json --scan","prompt":"用同一时间轴组织自然环境和粒子聚散，保持笔画点序与雪花身份。按实际画幅复核风场闭合、镜头焦点、倒影和循环接缝。"},
     {"id":"melo-video","name":"视频导出","tag":"VIDEO","command":"movie examples/winter.json","prompt":"按照项目帧率输出 H.264 MP4，优先保留构图和节拍，未指定配乐时保持无声。"},
     {"id":"melo-review","name":"成片验收","tag":"PROOF","command":"check","prompt":"核查成片实际解码帧数、时长、音轨和首尾变化，生成九宫格并区分实测与未确认项。"}
   ],

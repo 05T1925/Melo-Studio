@@ -6,6 +6,12 @@ agent_created: true
 
 # 时间设计 · 固定帧
 
+## 自然环境（v1.5）
+
+在套件根运行 `node studio.mjs new harbour --template fjord`，用 `preview work/harbour/scene.json` 进入放映室。实底粒子模板可选极光初雪、静湖薄雾、逆风飞雪。`environment` 的 wind 是 −1 至 1 的横向漂移，aurora、mist、snow、water 是 0–1 的极光、雾、雪量与水波。切换预设会替换五个参数；关闭环境回到原星网背景，重置恢复原配方。导出时保存当前状态，切换画幅后用导出的文件重新生成成片。透明底先移除环境。
+
+用 `node studio.mjs field examples/fjord.json --scan` 复核基础场周期，用 `lens examples/fjord.json --scan` 复核点阵和焦点。雪花按稳定编号取相位，在画面外换行；相同种子不要用帧间状态补算。只改变雪量时不应重抽旧雪花。风力为零不等于冻结，保持帆形时湖面和极光仍然可以动。任意帧可回访，最终以实际导出与接缝验收为准。
+
 ## 取景与追光（v1.4）
 
 在套件根用 `node studio.mjs new firefly --template halo` 建独立配方。先定构图，再调光。`@particles` 可加 `lens`；用 2–32 个递增的 `keys`。每键含 frame、pan 两维、zoom（0.2–4）、roll（±180 度）和 focus 三维；可加 bend（±1）改变到下一站的弧高。取景与焦点 XY 用短边单位，范围 ±2，焦深 Z 为 ±0.8。循环最后一键为 frames，姿态与第一键相同；非循环为 frames−1。`smooth` 到站减速，`linear` 段内近似等弧长。不要用第二个时钟追赶焦点。

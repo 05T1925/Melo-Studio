@@ -20,7 +20,8 @@ files = ['.gitignore','catalog.json','package.json','package-lock.json','studio.
          'tools/director.test.mjs','tools/edition.test.mjs','tools/pin-sources.py','tools/sources.test.mjs',
          'lib/sources.mjs','lib/review.mjs','lib/particles.mjs','tools/particles.test.mjs',
          'lib/particle-panel.mjs','examples/nova.json','lib/lens.mjs','tools/lens.test.mjs',
-         'lib/lens-panel.mjs','examples/halo.json','lib/field.mjs','tools/weather.test.mjs']
+         'lib/lens-panel.mjs','examples/halo.json','lib/field.mjs','tools/weather.test.mjs',
+         'lib/weather.mjs','lib/weather-panel.mjs','examples/fjord.json']
 for skill in catalog['skills']:
     if not re.fullmatch('melo-[a-z0-9-]+',skill['id']):
         raise ValueError('Invalid skill ID')

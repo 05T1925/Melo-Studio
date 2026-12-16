@@ -6,7 +6,7 @@
 
 [快速开始](#快速开始) · [选择示例](#选择示例) · [创作流程](#创作流程) · [技能索引](#技能索引) · [开发路线](#开发路线) · [开发与版本交接规范](AGENTS.md)
 
-> 以下示例以 [v1.4.0](https://github.com/05T1925/Melo-Studio/tree/v1.4.0) 为基准。放映室打开《流萤蝶影》的中段海报。按「播放」从球面开始，选一个机位试试追光。原有六套示例仍可使用，导演台只做交付规划。
+> 以下示例以 [v1.5.0](https://github.com/05T1925/Melo-Studio/tree/v1.5.0) 为基准。放映室打开《极光归帆》的中段海报，按「播放」从第一帧开始。试试自然环境中的「静湖薄雾」和「逆风飞雪」。原有七套示例仍可使用，导演台只做交付规划。
 
 ## 快速开始
 
@@ -26,10 +26,11 @@ node studio.mjs preview
 
 ## 选择示例
 
-七套示例均为 24 fps。单击作品名可查看原始场景配置。
+八套示例均为 24 fps。单击作品名可查看原始场景配置。
 
 | 示例 | 画幅与时长 | 适合从这里开始 |
 | --- | --- | --- |
+| [极光归帆](examples/fjord.json) | 1280 × 720 · 8 秒 | 切换风、雪、极光和湖雾，观察星帆倒影与镜头衔接 |
 | [流萤蝶影](examples/halo.json) | 1280 × 720 · 9 秒 | 粒子聚成蝴蝶，追光从左翼越过蝶身移至右翼。可编辑机位、焦点与横竖画幅 |
 | [星潮鲸歌](examples/nova.json) | 1280 × 720 · 8 秒 | 从球面聚合为 18 段鲸形星图，编辑纵深、圈数和关键帧，再回到起点 |
 | [冬日有光](examples/letter.json) | 1280 × 720 · 7 秒 | 改中文文案、拖动缓动控制点，安排题记、标题、寄语和落款 |
@@ -96,6 +97,26 @@ node studio.mjs movie work/firefly/scene.json
 ```
 
 `pan` 和 `focus` 使用粒子空间的短边单位，`roll` 为逆时针角度，`bend` 是前往下一站时相对弦长的有符号弧高。平移按弧长重新采样，缩放按比例插值；`smooth` 在站点减速，`linear` 适用于分段等弧长检查。焦点与取景中心独立。循环首尾姿态相同，最后一键是未输出的 `frames`；非循环最后一键是 `frames-1`。镜头不改写 `cloud` 的三维坐标，也不移动屏幕上的文字。
+
+### 自然环境与可循环湖景
+
+```sh
+node studio.mjs new harbour --template fjord
+node studio.mjs preview work/harbour/scene.json
+node studio.mjs field work/harbour/scene.json --scan
+node studio.mjs lens work/harbour/scene.json --scan
+node studio.mjs movie work/harbour/scene.json
+```
+
+放映室的「极光初雪」「静湖薄雾」「逆风飞雪」会替换环境参数，不修改点位、镜头和色板。「关闭环境」切回星网背景，再次开启可恢复之前的调节；「重置环境」回到当前示例的初始值。选择横竖画幅后，**先导出配方，再用下载的文件路径替换上面命令中的 `work/harbour/scene.json`**；放映室不会自动改写原文件。
+
+在任意实底 `@particles` 配方顶层合并以下字段即可启用。`wind` 为 −1 至 1 的有符号横向漂移，负值向左；其他四项为 0–1 的极光、雾、雪量和水波。关闭某一层不改变其他层的随机序列。`water: 0` 停止水纹扰动，倒影仍会跟随主体；`wind: 0` 不停止落雪。要回到原背景，移除整个 `environment`。透明母版请勿添加此字段。
+
+```json
+{"environment":{"wind":0.39,"aurora":0.91,"mist":0.33,"snow":0.38,"water":0.67}}
+```
+
+自然场景是分层矢量插画，近岸、湖面、远山和雪幕以固定帧求值，不是物理流体或大气模拟。相机作用于主体与远近层的视差；雪花在成片画幅内运动。`lens --scan` 不对环境做防裁切保证，换画幅后还应检查岸线、月亮、船影和首尾接缝。
 
 ### 检查周期噪声和风场
 
@@ -180,7 +201,7 @@ Skill 说明如何做创作判断，CLI 负责可重复的计算。可以直接�
 | [melo-director](skills/melo-director/SKILL.md) | 已有素材要交付哪些产物、共用哪些步骤？ | `route`、`sources` |
 | [melo-storyboard](skills/melo-storyboard/SKILL.md) | 每个镜头的主动作是什么，何时交接？ | `new`、`plan` |
 | [melo-vector](skills/melo-vector/SKILL.md) | 如何保留可编辑图层，选哪一帧做海报？ | `still` |
-| [melo-motion](skills/melo-motion/SKILL.md) | 如何安排笔序、停顿、跟随、运镜、光影与循环？ | `trace`、`anchors`、`cloud`、`lens`、`preview` |
+| [melo-motion](skills/melo-motion/SKILL.md) | 如何安排笔序、运镜、风场与循环？ | `trace`、`anchors`、`cloud`、`lens`、`field`、`preview` |
 | [melo-video](skills/melo-video/SKILL.md) | 从场景还是已有帧编码，是否保留透明通道？ | `frames`、`movie`、`encode` |
 | [melo-review](skills/melo-review/SKILL.md) | 实际成片是否符合交付规格？ | `probe`、`sheet`、`diff`、`blink` |
 
@@ -198,6 +219,7 @@ Skill 说明如何做创作判断，CLI 负责可重复的计算。可以直接�
 | [skills/](skills/) · [examples/](examples/) | 专业技能说明与可复用场景 |
 | [lib/scene.mjs](lib/scene.mjs) · [lib/ink.mjs](lib/ink.mjs) | 场景校验、固定帧绘制、路径弧长采样 |
 | [lib/preview.mjs](lib/preview.mjs) · [lib/sketch.mjs](lib/sketch.mjs) | 离线放映室与手绘板 |
+| [lib/field.mjs](lib/field.mjs) · [lib/weather.mjs](lib/weather.mjs) · [lib/weather-panel.mjs](lib/weather-panel.mjs) | 周期场、分层环境、室内外光点和天气预设 |
 | [lib/lens.mjs](lib/lens.mjs) · [lib/lens-panel.mjs](lib/lens-panel.mjs) | 按弧长取景、焦点投影、画幅检查和机位编辑 |
 | [lib/particles.mjs](lib/particles.mjs) · [lib/particle-panel.mjs](lib/particle-panel.mjs) | 空间点集、近邻编译、逐帧求值和离线控制面板 |
 | [lib/media.mjs](lib/media.mjs) · [lib/registry.mjs](lib/registry.mjs) | 编码与解码验证、环境检查、项目级部署 |
@@ -223,7 +245,8 @@ python3 -B tools/bundle.py # 可选：用 Python 3 生成可迁移源码包
 | 已发布 · [v1.2.0](https://github.com/05T1925/Melo-Studio/tree/v1.2.0) | 加入导演编排、多文件技能部署与核验、动态中文、参考库、渐入彩色与同帧和序列审片。 |
 | 已发布 · [v1.3.0](https://github.com/05T1925/Melo-Studio/tree/v1.3.0) | 空间粒子、静态近邻、可寻址聚散、笔画转场景、离线调参与原创示例《星潮鲸歌》。 |
 | 已发布 · [v1.4.0](https://github.com/05T1925/Melo-Studio/tree/v1.4.0) | 弧长运镜、焦点交接、局部追光、离焦柔化、多画幅与全片取景检查。 |
-| 下一阶段 · v1.5 | 先复检 v1.4，再推进自然环境与生成艺术，优先验证可循环噪声和风场。 |
-| 后续探索 | 高级笔锋与形变、声音设计、多镜头剪辑与跨媒介审片。 |
+| 已发布 · [v1.5.0](https://github.com/05T1925/Melo-Studio/tree/v1.5.0) | 周期噪声、旋转风场、极光与雪幕、湖面倒影、环境预设及原创作品《极光归帆》。 |
+| 下一阶段 · v1.6 | 先复检 v1.5，再验证高级笔锋与形变，重点关注宽度过渡、抬笔和点序保持。 |
+| 后续探索 | 声音设计、多镜头剪辑与跨媒介审片。 |
 
 长期的分工是：**创作方法写进技能，通用算法放进工具，风格保存为配方，项目特有的交互和素材留在原项目。**
